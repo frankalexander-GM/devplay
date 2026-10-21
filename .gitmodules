@@ -1,0 +1,6 @@
+[submodule "frontend-web"]
+	path = frontend-web
+	url = https://github.com/frankalexander-GM/frontend-web.git
+[submodule "fastapi_devplay-main"]
+	path = fastapi_devplay-main
+	url = https://github.com/reempalago34/fastapi_devplay-main.git

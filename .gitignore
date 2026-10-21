@@ -46,7 +46,12 @@ local-*
 *.log
 dev.log
 dev.out.log
-test
+# Las carpetas de test de los subproyectos si se versionan.
+/test
+/frontend-web/test/
+!/frontend-web/test/**
+/fastapi_devplay-main/tests/
+!/fastapi_devplay-main/tests/**
 prompt
 
 server.log
@@ -64,3 +69,10 @@ server.log
 /examples/
 # Resultados temporales de herramientas
 tool-results/
+
+# --- Excepciones: los tests de los subproyectos sí se versionan ---
+# (deben ir al final: en .gitignore gana la última regla que coincide)
+!/frontend-web/test/
+!/frontend-web/test/**
+!/fastapi_devplay-main/tests/
+!/fastapi_devplay-main/tests/**
