@@ -141,9 +141,9 @@ export function PixelBuddy() {
           initial = { x: saved.x, y: window.innerWidth < 1024 ? FLOOR_Y_MOBILE : FLOOR_Y_DESKTOP }
         }
       }
-    } catch {}
+    } catch (error) { console.warn('operación opcional falló', error) }
     setPos(initial)
-    try { setMuted(localStorage.getItem('pixel-tips-muted') === '1') } catch {}
+    try { setMuted(localStorage.getItem('pixel-tips-muted') === '1') } catch (error) { console.warn('operación opcional falló', error) }
     const onR = () => setVp({ w: window.innerWidth, h: window.innerHeight })
     window.addEventListener('resize', onR)
     // Visual viewport: Pixel siempre encima del teclado del móvil 📱
@@ -180,7 +180,7 @@ export function PixelBuddy() {
   }, [vp.w, mascotSize, mounted, limits, floorY])
 
   const savePos = useCallback((p: { x: number; y: number }) => {
-    try { localStorage.setItem('pixel-pos', JSON.stringify(p)) } catch {}
+    try { localStorage.setItem('pixel-pos', JSON.stringify(p)) } catch (error) { console.warn('operación opcional falló', error) }
   }, [])
 
   // ===== Caminar por todo el suelo, de pared a pared 🚶 =====
@@ -271,9 +271,9 @@ export function PixelBuddy() {
   useEffect(() => {
     if (!mounted) return
     let greeted = false
-    try { greeted = sessionStorage.getItem('pixel-greeted') === '1' } catch {}
+    try { greeted = sessionStorage.getItem('pixel-greeted') === '1' } catch (error) { console.warn('operación opcional falló', error) }
     if (!greeted) {
-      try { sessionStorage.setItem('pixel-greeted', '1') } catch {}
+      try { sessionStorage.setItem('pixel-greeted', '1') } catch (error) { console.warn('operación opcional falló', error) }
       if (!muted) {
         setTip(timeGreeting())
         setBubbleVisible(true)
@@ -379,7 +379,7 @@ export function PixelBuddy() {
 
   function onPointerDown(e: React.PointerEvent) {
     if (collapsed) return
-    try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId) } catch {}
+    try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId) } catch (error) { console.warn('operación opcional falló', error) }
     const p = actualPos()
     // Detener caminata donde esté y fijar posición real
     setWalking(false)
@@ -518,7 +518,7 @@ export function PixelBuddy() {
 
   useEffect(() => {
     if (!storageKey || !loadedRef.current) return
-    try { localStorage.setItem(storageKey, JSON.stringify(messages.slice(-60))) } catch {}
+    try { localStorage.setItem(storageKey, JSON.stringify(messages.slice(-60))) } catch (error) { console.warn('operación opcional falló', error) }
   }, [messages, storageKey])
 
   useEffect(() => {
@@ -591,7 +591,7 @@ export function PixelBuddy() {
   }
   function deleteChat() {
     setMessages([])
-    if (storageKey) { try { localStorage.removeItem(storageKey) } catch {} }
+    if (storageKey) { try { localStorage.removeItem(storageKey) } catch (error) { console.warn('operación opcional falló', error) } }
     setMenuOpen(false)
     setChatOpen(false)
     showBubble('¡Puf! Todo limpiecito y como nuevo ✨')
@@ -606,7 +606,7 @@ export function PixelBuddy() {
   function toggleMute() {
     setMuted((v) => {
       const nv = !v
-      try { localStorage.setItem('pixel-tips-muted', nv ? '1' : '0') } catch {}
+      try { localStorage.setItem('pixel-tips-muted', nv ? '1' : '0') } catch (error) { console.warn('operación opcional falló', error) }
       return nv
     })
     setMenuOpen(false)

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { securityService } from '@/services/security-service'
 import { UserAvatar } from '@/components/devplay/shared/shared'
 import { toast } from 'sonner'
-import { Ban, X, Loader2, AlertTriangle, Check } from 'lucide-react'
+import { Ban, Loader2, AlertTriangle, Check } from 'lucide-react'
 
 export function BlockConfirmDialog({
   open,

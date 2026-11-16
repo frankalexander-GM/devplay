@@ -86,7 +86,6 @@ export async function DELETE(
   return NextResponse.json({ ok: true })
 }
 
-// PATCH = editar contenido de un post (solo autor)
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }

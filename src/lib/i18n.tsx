@@ -160,13 +160,13 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     try {
       const v = localStorage.getItem(LANG_KEY)
       if (v === 'es' || v === 'en') setLangState(v)
-    } catch {}
+    } catch (error) { console.warn('operación opcional falló', error) }
   }, [user?.id, user?.language, user?.isGuest]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const setLang = useCallback(
     (l: Lang) => {
       setLangState(l)
-      try { localStorage.setItem(LANG_KEY, l) } catch {}
+      try { localStorage.setItem(LANG_KEY, l) } catch (error) { console.warn('operación opcional falló', error) }
       // Cuentas reales: persistir en BD
       if (user && !user.isGuest) {
         fetch('/api/devplay/users/me/profile', {

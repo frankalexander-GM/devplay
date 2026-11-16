@@ -23,7 +23,7 @@ import {
   Repeat2,
   X,
 } from 'lucide-react'
-import { postService, betaService } from '@/services/devplay-service'
+import { postService } from '@/services/devplay-service'
 import { useCurrentUser } from '@/hooks/use-current-user'
 import { useUIStore } from '@/lib/stores'
 import { toast } from 'sonner'

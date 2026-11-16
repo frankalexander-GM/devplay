@@ -144,7 +144,7 @@ export async function GET(req: NextRequest) {
     try {
       const tags = JSON.parse(u.tags || '[]')
       tags.forEach((t: string) => tagCounts.set(t, (tagCounts.get(t) || 0) + 1))
-    } catch {}
+    } catch (error) { console.warn('operación opcional falló', error) }
   })
   const popularTags = Array.from(tagCounts.entries())
     .sort((a, b) => b[1] - a[1])

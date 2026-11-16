@@ -27,7 +27,6 @@ import type { SocialLinks } from '@/types/devplay'
 import { ThemeSwitcher } from '@/components/devplay/layout/theme-switcher'
 import { SecurityPanel } from '@/components/devplay/views/security-panel'
 import { BlockConfirmDialog, UnblockConfirmDialog } from '@/components/devplay/modals/block-confirm-dialog'
-import { securityService } from '@/services/security-service'
 import { ShareProfileModal } from '@/components/devplay/modals/share-profile-modal'
 
 type ProfileTab = 'inicio' | 'informacion' | 'publicaciones' | 'fotos' | 'favoritos' | 'compartidos' | 'logros' | 'estadisticas' | 'seguridad'

@@ -470,7 +470,7 @@ function RecommendedUserCard({ user, delay }: { user: any; delay: number }) {
         setFollowing(true)
         toast.success(`Siguiendo a @${user.username}`)
       }
-    } catch {}
+    } catch (error) { console.warn('operación opcional falló', error) }
     setLoading(false)
   }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { Plus, FileText, Gamepad, Video, BarChart3 } from 'lucide-react'
+import { Plus, Gamepad, Video, BarChart3 } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,

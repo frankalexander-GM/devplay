@@ -11,7 +11,7 @@ import { streamService } from '@/services/devplay-service'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCurrentUser } from '@/hooks/use-current-user'
 import { toast } from 'sonner'
-import { Radio, Twitch, Youtube, ExternalLink, Loader2, Video, Sparkles, Bell } from 'lucide-react'
+import { Radio, Twitch, Youtube, Loader2, Video, Sparkles, Bell } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const platforms = [

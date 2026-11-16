@@ -24,7 +24,6 @@ import {
   Trash2,
 } from 'lucide-react'
 import { UserAvatar } from '@/components/devplay/shared/shared'
-import { cn } from '@/lib/utils'
 
 const MAX_OPTIONS = 8
 const MIN_OPTIONS = 2

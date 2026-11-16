@@ -51,7 +51,7 @@ function buildEmbedUrl(platform: string, rawUrl: string): string {
       const parts = u.pathname.split('/').filter(Boolean)
       if (parts[0]) return `https://player.kick.com/${parts[0]}`
     }
-  } catch {}
+  } catch (error) { console.warn('operación opcional falló', error) }
   return rawUrl
 }
 

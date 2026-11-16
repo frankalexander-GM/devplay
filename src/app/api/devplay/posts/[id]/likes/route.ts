@@ -14,7 +14,6 @@ async function getAuthUserId(req: NextRequest): Promise<string | null> {
   return null
 }
 
-// POST = like, DELETE = unlike
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }

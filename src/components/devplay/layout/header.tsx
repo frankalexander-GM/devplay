@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { signOut } from 'next-auth/react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -74,7 +73,7 @@ export function Header() {
       const { notifications: n, unread: u } = await notificationService.list()
       setNotifications(n)
       setUnread(u)
-    } catch {}
+    } catch (error) { console.warn('operación opcional falló', error) }
   }, [])
 
   useEffect(() => {
@@ -103,7 +102,7 @@ export function Header() {
       try {
         await notificationService.markRead()
         setUnread(0)
-      } catch {}
+      } catch (error) { console.warn('operación opcional falló', error) }
     }
   }
 

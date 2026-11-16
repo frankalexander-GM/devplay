@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { postService } from '@/services/devplay-service'
 import { orderBetasByRichness } from '@/lib/beta-order'
 import { useUIStore } from '@/lib/stores'
-import { UserAvatar, BetaStatusBadge, formatBytes } from '@/components/devplay/shared/shared'
+import { UserAvatar, BetaStatusBadge } from '@/components/devplay/shared/shared'
 import { BETA_STATUSES, getBetaStatusMeta, type BetaStatus } from '@/types/devplay'
 import {
   Gamepad2, Download, Heart, Search, X, Filter, Star,

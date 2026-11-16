@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useTheme } from 'next-themes'
 import { signIn, signOut } from 'next-auth/react'
@@ -69,7 +69,7 @@ export function Header() {
       const { notifications: n, unread: u } = await api.getNotifications()
       setNotifications(n)
       setUnread(u)
-    } catch {}
+    } catch (error) { console.warn('operación opcional falló', error) }
   }
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export function Header() {
       try {
         await api.markNotificationsRead()
         setUnread(0)
-      } catch {}
+      } catch (error) { console.warn('operación opcional falló', error) }
     }
   }
 

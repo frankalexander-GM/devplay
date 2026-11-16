@@ -43,7 +43,7 @@ export function ShareProfileModal({
           url: shareUrl,
         })
         onClose()
-      } catch {}
+      } catch (error) { console.warn('operación opcional falló', error) }
     } else {
       copyLink()
     }

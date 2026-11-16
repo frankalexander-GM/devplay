@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { Megaphone } from 'lucide-react'
-import { adsEnabled, ADSENSE_CLIENT, ADSENSE_SLOT_FEED, SPONSOR_HOUSE_ADS, type HouseAd } from '@/lib/ads'
+import { adsEnabled, ADSENSE_CLIENT, ADSENSE_SLOT_FEED, SPONSOR_HOUSE_ADS, type  } from '@/lib/ads'
 import { pickHouseAd } from './ad-utils'
 
 /**

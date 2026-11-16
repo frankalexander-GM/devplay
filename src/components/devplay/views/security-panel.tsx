@@ -58,7 +58,6 @@ export function SecurityPanel() {
     let score = 40
     if (user && !user.isGuest) score += 30
     if (user?.isPrivate) score += 15
-    // if 2FA enabled would add 15
     return Math.min(score, 100)
   })()
 

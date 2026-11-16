@@ -9,7 +9,7 @@ import { useCurrentUser } from '@/hooks/use-current-user'
 import { postService, uploadService } from '@/services/devplay-service'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { ImagePlus, Video, X, Loader2, FileText, Send, Sparkles } from 'lucide-react'
+import { ImagePlus, Video, X, Loader2, FileText, Send } from 'lucide-react'
 import { UserAvatar } from '@/components/devplay/shared/shared'
 
 export function CreatePostModal() {

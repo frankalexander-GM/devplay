@@ -412,8 +412,6 @@ async function validateExternalUrl(url: string): Promise<{ valid: boolean; error
       })
       clearTimeout(timeout)
       if (!res.ok && res.status !== 405 && res.status !== 403) {
-        // 405 = Method Not Allowed (algunos sitios no soportan HEAD, pero la URL existe)
-        // 403 = Forbidden (la URL existe pero bloquea HEAD)
         return { valid: false, error: `La URL no responde correctamente (código ${res.status}). Verifica que el enlace sea público y accesible.` }
       }
     } catch (fetchErr: any) {
