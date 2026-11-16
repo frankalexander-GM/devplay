@@ -67,7 +67,6 @@ export async function PATCH(
   if (post.type !== 'BETA') return NextResponse.json({ error: 'No es una beta' }, { status: 400 })
   if (post.authorId !== userId) return NextResponse.json({ error: 'Sin permiso' }, { status: 403 })
 
-  // Update the beta
   const betaUpdate: any = {}
   if (data.title !== undefined) betaUpdate.title = data.title
   if (data.description !== undefined) betaUpdate.description = data.description
@@ -88,7 +87,6 @@ export async function PATCH(
   if (data.screenshots !== undefined) betaUpdate.screenshots = JSON.stringify(data.screenshots)
   if (data.externalPlatform !== undefined) betaUpdate.externalPlatform = data.externalPlatform
 
-  // Update post content if provided
   const postUpdate: any = {}
   if (data.content !== undefined) postUpdate.content = data.content
 
@@ -98,7 +96,6 @@ export async function PATCH(
     db.beta.update({ where: { postId: id }, data: betaUpdate }),
   ])
 
-  // Create a notification about the update
   await db.notification.create({
     data: {
       userId,

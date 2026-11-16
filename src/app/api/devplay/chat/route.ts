@@ -61,7 +61,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ message })
 }
 
-// DELETE mensajes propios (uno por id, o todos con { all: true })
 export async function DELETE(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })

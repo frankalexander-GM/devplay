@@ -21,7 +21,6 @@ async function getViewerId(req: NextRequest): Promise<string | null> {
   return req.cookies.get('devplay-guest-id')?.value ?? null
 }
 
-// GET /api/devplay/follow?userId=xxx  -> { following: bool, followersCount, followingCount }
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const targetId = searchParams.get('userId')
@@ -85,7 +84,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ following: true })
 }
 
-// DELETE { followeeId } -> unfollow
 export async function DELETE(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })

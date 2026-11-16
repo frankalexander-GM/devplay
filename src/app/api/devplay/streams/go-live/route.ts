@@ -99,7 +99,6 @@ export async function POST(req: NextRequest) {
     },
   })
 
-  // Create notifications for all followers
   const followers = await db.follow.findMany({
     where: { followeeId: userId },
     select: { followerId: true },

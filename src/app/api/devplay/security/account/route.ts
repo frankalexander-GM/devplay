@@ -64,7 +64,6 @@ export async function POST(req: NextRequest) {
     })
 
     // ==== Envío de correo ====
-    // Con SMTP (SMTP_HOST/SMTP_USER/SMTP_PASS en .env) llega el correo real;
     // sin SMTP se registra en el log y se devuelve como devCode (modo demo).
     let sent = false
     if (mailEnabled()) {

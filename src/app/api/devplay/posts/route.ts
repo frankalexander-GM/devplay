@@ -349,7 +349,6 @@ export async function POST(req: NextRequest) {
     },
   })
 
-  // If stream went live, create notifications for followers + broadcast handled by mini-service via DB polling
   if (data.type === 'STREAM' && post.stream) {
     const followers = await db.follow.findMany({
       where: { followeeId: userId },

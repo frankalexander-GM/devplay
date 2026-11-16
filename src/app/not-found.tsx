@@ -21,7 +21,6 @@ export default function NotFound() {
   const reduceMotion = useReducedMotion()
 
   const handleGoHome = () => {
-    // Update SPA view state (in case the user was already on "/")
     setView('explore')
     // Navegación DURA a "/": a diferencia de router.push(), una carga
     // completa siempre funciona — incluso si el router quedó en mal estado
