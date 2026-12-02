@@ -27,13 +27,11 @@ export async function POST(req: NextRequest) {
   const user = await db.user.findUnique({ where: { id: session.user.id } })
   if (!user) return NextResponse.json({ error: 'Usuario no encontrado' }, { status: 404 })
 
-  // Verificar contraseña actual
   const valid = await bcrypt.compare(currentPassword, user.passwordHash)
   if (!valid) {
     return NextResponse.json({ error: 'Contraseña actual incorrecta' }, { status: 400 })
   }
 
-  // Validar fortaleza de la nueva contraseña
   if (newPassword.length < 6) {
     return NextResponse.json({ error: 'La contraseña debe tener al menos 6 caracteres' }, { status: 400 })
   }
@@ -44,12 +42,11 @@ export async function POST(req: NextRequest) {
     data: { passwordHash: newHash },
   })
 
-  // Crear notificación de seguridad
   await db.notification.create({
     data: {
       userId: user.id,
       fromUserId: user.id,
-      type: 'LIKE', // reusing; ideally add SECURITY type
+      type: 'LIKE',
       message: '🔒 Tu contraseña fue cambiada correctamente. Si no fuiste tú, contacta soporte.',
       entityId: user.id,
     },

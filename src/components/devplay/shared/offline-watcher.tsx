@@ -4,11 +4,6 @@ import { useEffect, useState } from 'react'
 import { RefreshCw, WifiOff } from 'lucide-react'
 import { RetroScreen, RetroPrimaryButton } from '@/components/devplay/shared/retro-screen'
 
-/**
- * OfflineWatcher 📡 — cubre la app con la pantalla retro "Sin conexión"
- * cuando el usuario pierde internet (wifi/datos) y se regresa solo al
- * volver la conexión. Misma pantalla bonita que el 404 y el error.
- */
 export function OfflineWatcher() {
   const [offline, setOffline] = useState(false)
 

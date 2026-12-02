@@ -1,5 +1,5 @@
-// 💾 RESPALDO de posts de texto (tipo POST sin beta/poll/stream) → JSON reversible
-// Ejecutar ANTES de delete-text-posts.mjs
+
+
 import { PrismaClient } from '@prisma/client';
 import { mkdirSync, writeFileSync } from 'fs';
 

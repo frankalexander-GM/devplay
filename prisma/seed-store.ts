@@ -1,14 +1,10 @@
-/**
- * Seed — Tienda de DevPlay
- * Inserta ~12 artículos: power-ups, avatar, premium, bundles.
- * Ejecutar con: `bun prisma/seed-store.ts`
- */
+
 import { PrismaClient } from '@prisma/client'
 
 const db = new PrismaClient()
 
 const ITEMS = [
-  // ===== Power-ups =====
+
   {
     name: 'Super Post Boost',
     description: 'Impulsa una publicación al top del feed durante 24h. Más visibilidad para tu contenido.',
@@ -37,7 +33,6 @@ const ITEMS = [
     duration: 7,
   },
 
-  // ===== Avatar =====
   {
     name: 'Golden Frame',
     description: 'Marco dorado exclusivo para tu avatar. Brilla con estilo premium permanente.',
@@ -66,7 +61,6 @@ const ITEMS = [
     duration: null,
   },
 
-  // ===== Premium =====
   {
     name: 'Verified Badge',
     description: 'Insignia de verificación azul junto a tu nombre. Demuestra que eres un dev real.',
@@ -95,7 +89,6 @@ const ITEMS = [
     duration: null,
   },
 
-  // ===== Bundles =====
   {
     name: 'Starter Pack',
     description: 'Todo lo que necesitas para empezar: Super Post Boost + Neon Border + Custom Themes Pack. Ahorra 50 DevCoins.',

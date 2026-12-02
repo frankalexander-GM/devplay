@@ -12,18 +12,13 @@ import { useCurrentUser } from '@/hooks/use-current-user'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
-/**
- * Dock de creación 📍 — botón "Crear" flotante en la PARTE BAJA de la pantalla.
- * Reemplaza al botón de la esquina superior en móvil y tablet (< lg).
- * En desktop el Crear sigue viviendo en el header.
- */
 export function CreateDock() {
   const { t } = useT()
   const { user, isAuthed, isGuest } = useCurrentUser()
   const { openCreatePost, openCreateBeta, openCreatePoll, currentView } = useUIStore()
 
   const canCreate = isAuthed && !isGuest
-  // En el Chat Mundial se oculta: taparía la caja de escribir 💬
+
   if (!canCreate || currentView === 'chat') return null
 
   return (

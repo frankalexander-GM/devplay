@@ -74,13 +74,13 @@ export function ProfileView({ userId }: { userId: string }) {
         Volver al feed
       </Button>
 
-      {/* Profile header */}
+      { }
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="glass-card overflow-hidden"
       >
-        {/* Banner */}
+        { }
         <div className="h-32 bg-gradient-to-br from-primary/30 via-primary/10 to-background relative">
           {user.banner && (
             <img src={user.banner} alt="" className="w-full h-full object-cover" />
@@ -171,7 +171,7 @@ export function ProfileView({ userId }: { userId: string }) {
         </div>
       </motion.div>
 
-      {/* Tabs */}
+      { }
       <Tabs defaultValue="posts">
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="posts">Publicaciones ({normalPosts.length})</TabsTrigger>

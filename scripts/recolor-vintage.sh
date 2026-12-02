@@ -1,8 +1,4 @@
 #!/bin/bash
-# Recambio de paleta: violeta gaming → vintage editorial
-# Mapeo: violet/purple→wine · fuchsia/orange→bronze · rose→wine
-#        pink/teal/indigo/blue→sepia · emerald/green→olive
-# Se conservan: red (errores), amber/yellow (estrellas/ratings)
 
 cd /home/z/my-project
 

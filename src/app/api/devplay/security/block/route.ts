@@ -14,7 +14,6 @@ async function getAuthUserId(req: NextRequest): Promise<string | null> {
   return null
 }
 
-// POST { blockedId } = bloquear
 export async function POST(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
@@ -24,14 +23,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Inválido' }, { status: 400 })
   }
 
-  // Eliminar follow si existe
   await db.follow.deleteMany({ where: { followerId: userId, followeeId: blockedId } })
   await db.follow.deleteMany({ where: { followerId: blockedId, followeeId: userId } })
 
   try {
     await db.block.create({ data: { blockerId: userId, blockedId } })
   } catch {
-    // already blocked
+
   }
 
   return NextResponse.json({ blocked: true })

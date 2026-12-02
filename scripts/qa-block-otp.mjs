@@ -1,20 +1,9 @@
-/**
- * QA DevPlay (pedido del dueño: "verifica cada boton y evalua que funcione bien")
- *  1) Registro de 2 usuarios de prueba (example.com → el correo de bienvenida
- *     falla en silencio, no pasa nada)
- *  2) Login clásico (email+contraseña, camino 2 de authorize)
- *  3) Follow mutuo + contadores
- *  4) BLOQUEAR: POST block → verifica follow borrado, DM rechazada (403),
- *     feed filtrado, fila en Supabase
- *  5) DESBLOQUEAR: DELETE → verifica fila fuera y DM permitida
- *  6) OTP real: login-challenge → demoCode (SMTP falla con example.com) →
- *     código incorrecto rechazado → código correcto crea sesión (camino 1)
- */
+
 import pg from 'pg'
 import bcrypt from 'bcryptjs'
 
 const BASE = 'http://localhost:3000'
-const SUPA = process.env.DATABASE_URL // URL de Supabase — viene del .env (nunca hardcodear)
+const SUPA = process.env.DATABASE_URL
 
 const STAMP = Date.now().toString(36).slice(-5)
 const A = { email: `qa.a.${STAMP}@example.com`, username: `qaA${STAMP}`, password: 'devplay123' }
@@ -61,7 +50,6 @@ async function login(email, password, j, code) {
   return r3.json()
 }
 
-// ===== 1) Registros =====
 for (const u of [A, B]) {
   const r = await fetch(`${BASE}/api/devplay/auth/register`, {
     method: 'POST',
@@ -72,7 +60,6 @@ for (const u of [A, B]) {
   check(`registro ${u.username}`, r.ok, `id=${j?.id || '?'}`)
 }
 
-// ===== 2) Logins clásicos =====
 const jarA = jar(), jarB = jar()
 const sA = await login(A.email, A.password, jarA)
 const sB = await login(B.email, B.password, jarB)
@@ -85,7 +72,6 @@ if (!idA || !idB) {
   process.exit(1)
 }
 
-// ===== 3) Follow mutuo + contadores =====
 await fetch(`${BASE}/api/devplay/follow`, {
   method: 'POST', headers: { 'content-type': 'application/json', cookie: jarA.get() },
   body: JSON.stringify({ followeeId: idB }),
@@ -99,8 +85,6 @@ check('B sigue a A (isFollowing)', pA?.user?.isFollowing === true)
 check('A muestra followersCount=1', pA?.user?.followersCount === 1, `followers=${pA?.user?.followersCount}`)
 check('A muestra followingCount=1', pA?.user?.followingCount === 1, `following=${pA?.user?.followingCount}`)
 
-// ===== 4) BLOQUEAR =====
-// B publica un post para probar el filtro del feed
 const postRes = await fetch(`${BASE}/api/devplay/posts`, {
   method: 'POST', headers: { 'content-type': 'application/json', cookie: jarB.get() },
   body: JSON.stringify({ content: `post QA bloqueo ${STAMP}`, type: 'POST' }),
@@ -131,13 +115,11 @@ const dmBlocked = await fetch(`${BASE}/api/devplay/dm/${idA}`, {
 })
 check('DM B→A rechazada por bloqueo (403)', dmBlocked.status === 403, `status=${dmBlocked.status}`)
 
-// fila en Supabase
 const pgc = new pg.Client({ connectionString: SUPA, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 15000 })
 await pgc.connect()
 const rows = await pgc.query(`SELECT "blockerId","blockedId" FROM "Block" WHERE "blockerId"=$1 AND "blockedId"=$2`, [idA, idB])
 check('fila Block en Supabase', rows.rowCount === 1)
 
-// ===== 5) DESBLOQUEAR =====
 const ru = await fetch(`${BASE}/api/devplay/security/block?blockedId=${idB}`, {
   method: 'DELETE', headers: { cookie: jarA.get() },
 }).then(r => r.json())
@@ -152,7 +134,6 @@ const dm2 = await fetch(`${BASE}/api/devplay/dm/${idA}`, {
 })
 check('DM B→A permitida tras desbloquear', dm2.ok, `status=${dm2.status}`)
 
-// ===== 6) OTP real: challenge valida credenciales + crea LoginCode =====
 const ch = await fetch(`${BASE}/api/devplay/auth/login-challenge`, {
   method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ email: B.email, password: B.password }),
@@ -161,8 +142,6 @@ check('login-challenge valida y genera codigo', ch?.ok === true && !!ch?.sentTo,
 const lcB = await pgc.query(`SELECT id FROM "LoginCode" WHERE "userId"=$1 ORDER BY "createdAt" DESC LIMIT 1`, [idB])
 check('fila LoginCode creada en Supabase', lcB.rowCount === 1)
 
-// Camino OTP completo para A: insertamos un codigo hasheado conocido ('543210')
-// (el hash va con bcrypt igual que createLoginCode → prueba verifyLoginCode E2E)
 const codeHash = bcrypt.hashSync('543210', 8)
 await pgc.query(
   `INSERT INTO "LoginCode" ("id","userId","codeHash","expiresAt","attempts","createdAt") VALUES ($1,$2,$3,$4,0,NOW())`,

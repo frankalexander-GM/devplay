@@ -1,4 +1,4 @@
-// API helper functions for DevPlay
+
 const API_BASE = '/api/devplay'
 
 async function fetchJson<T = any>(
@@ -113,7 +113,7 @@ export interface CurrentUser {
 }
 
 export const api = {
-  // ===== Auth =====
+
   register: (data: { email: string; username: string; password: string; role?: string }) =>
     fetchJson<{ id: string; username: string; email: string; role: string }>(
       `${API_BASE}/auth/register`,
@@ -143,7 +143,6 @@ export const api = {
 
   logout: () => fetchJson(`/api/auth/signout`, { method: 'POST' }),
 
-  // ===== Posts =====
   getPosts: (params?: { type?: string; authorId?: string; live?: boolean }) => {
     const q = new URLSearchParams()
     if (params?.type) q.set('type', params.type)
@@ -170,7 +169,6 @@ export const api = {
   deletePost: (id: string) =>
     fetchJson(`${API_BASE}/posts/${id}`, { method: 'DELETE' }),
 
-  // ===== Comments =====
   getComments: (postId: string) =>
     fetchJson<{ comments: Comment[] }>(`${API_BASE}/posts/${postId}/comments`),
 
@@ -180,14 +178,12 @@ export const api = {
       body: JSON.stringify({ content }),
     }),
 
-  // ===== Likes =====
   like: (postId: string) =>
     fetchJson(`${API_BASE}/posts/${postId}/likes`, { method: 'POST' }),
 
   unlike: (postId: string) =>
     fetchJson(`${API_BASE}/posts/${postId}/likes`, { method: 'DELETE' }),
 
-  // ===== Follow =====
   getFollowStatus: (userId: string) =>
     fetchJson<{ following: boolean; followersCount: number; followingCount: number }>(
       `${API_BASE}/follow?userId=${userId}`
@@ -199,14 +195,12 @@ export const api = {
   unfollow: (followeeId: string) =>
     fetchJson(`${API_BASE}/follow?followeeId=${followeeId}`, { method: 'DELETE' }),
 
-  // ===== Notifications =====
   getNotifications: () =>
     fetchJson<{ notifications: NotificationItem[]; unread: number }>(`${API_BASE}/notifications`),
 
   markNotificationsRead: () =>
     fetchJson(`${API_BASE}/notifications`, { method: 'PATCH' }),
 
-  // ===== Streams =====
   getLiveStreams: () =>
     fetchJson<{ streams: any[] }>(`${API_BASE}/streams`),
 
@@ -216,7 +210,6 @@ export const api = {
   goOffline: () =>
     fetchJson(`${API_BASE}/streams/go-offline`, { method: 'POST' }),
 
-  // ===== Users =====
   getUser: (id: string) =>
     fetchJson<{ user: UserProfile; posts: Post[] }>(`${API_BASE}/users/${id}`),
 
@@ -229,11 +222,9 @@ export const api = {
       body: JSON.stringify(data),
     }),
 
-  // ===== Chat =====
   getChatMessages: () =>
     fetchJson<{ messages: any[] }>(`${API_BASE}/chat`),
 
-  // ===== Upload =====
   uploadFile: async (file: File, kind: 'media' | 'beta' | 'avatar' = 'media') => {
     const formData = new FormData()
     formData.append('file', file)
@@ -250,6 +241,5 @@ export const api = {
     return res.json()
   },
 
-  // ===== Beta download URL =====
   betaDownloadUrl: (postId: string) => `${API_BASE}/betas/${postId}/download`,
 }

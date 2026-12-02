@@ -1,11 +1,10 @@
-// QA: socket.io-client contra el PROXY de Next (:3000) con token VÁLIDO firmado
-// de verdad (generado con el mismo secreto REALTIME_SECRET del .env)
+
+
 import { io } from 'socket.io-client'
 import { readFileSync, existsSync } from 'fs'
 import { createHmac } from 'crypto'
 import { join } from 'path'
 
-// leer secreto del .env (mismo patrón que realtime-service)
 const envPath = join(process.cwd(), '.env')
 const env = readFileSync(envPath, 'utf-8')
 const m = env.match(/^REALTIME_SECRET=(.+)$/m)

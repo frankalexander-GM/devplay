@@ -96,7 +96,7 @@ export function SearchModal({
           <DialogDescription>Busca juegos, devs y publicaciones</DialogDescription>
         </DialogHeader>
 
-        {/* Search input */}
+        { }
         <div className="border-b border-border/50 p-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -120,12 +120,12 @@ export function SearchModal({
           </div>
         </div>
 
-        {/* Results / Suggestions */}
+        { }
         <div className="flex-1 overflow-y-auto custom-scroll p-3">
           {query.trim().length < 2 ? (
-            /* ===== Empty state: history + suggestions ===== */
+
             <div className="space-y-4">
-              {/* History */}
+              { }
               {history.length > 0 && (
                 <div>
                   <div className="flex items-center justify-between px-2 mb-1.5">
@@ -158,7 +158,7 @@ export function SearchModal({
                 </div>
               )}
 
-              {/* Trending suggestions */}
+              { }
               <div>
                 <p className="px-2 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                   <TrendingUp className="h-3 w-3" /> Tendencias
@@ -180,7 +180,7 @@ export function SearchModal({
                 </div>
               </div>
 
-              {/* Tip */}
+              { }
               <div className="text-center py-4">
                 <Search className="mx-auto mb-1.5 h-8 w-8 text-muted-foreground/30" />
                 <p className="text-xs text-muted-foreground">Escribe al menos 2 caracteres para buscar</p>
@@ -191,7 +191,7 @@ export function SearchModal({
               {[1,2,3].map(i => <Skeleton key={i} className="h-14 w-full rounded-md" />)}
             </div>
           ) : !hasResults ? (
-            /* ===== Sin resultados ===== */
+
             <div className="py-10 text-center">
               <Search className="mx-auto mb-2 h-12 w-12 text-muted-foreground/30" />
               <p className="font-semibold text-sm">No encontramos resultados para "{query}"</p>
@@ -203,9 +203,9 @@ export function SearchModal({
               </div>
             </div>
           ) : (
-            /* ===== Results ===== */
+
             <div className="space-y-4">
-              {/* Users */}
+              { }
               {users.length > 0 && (
                 <div>
                   <p className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -234,7 +234,7 @@ export function SearchModal({
                 </div>
               )}
 
-              {/* Posts / Betas */}
+              { }
               {posts.length > 0 && (
                 <div>
                   <p className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">

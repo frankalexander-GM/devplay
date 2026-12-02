@@ -1,24 +1,9 @@
-/**
- * seed-presentation.mjs — Llena DevPlay de gente y juegos REALES de itch.io
- * pa' la presentación. Todo con licencias libres:
- *   - Avatares: DiceBear "bottts" (gratis para uso comercial) via URL remota
- *   - Banners: SVG generados localmente (paleta Terracota & Crema 70s)
- *   - Juegos: betas reales y GRATIS de itch.io (enlaces reales al juego)
- *
- * Idempotente: si se corre dos veces, borra las personas sembradas y re-crea.
- * NO toca al dueño (alex) ni a los invitados.
- *
- * Correr con: DATABASE_URL=<supabase> bun scripts/seed-presentation.mjs
- */
+
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
-// ============================================================
-// 1. PERSONAS (30 devs/artistas/testers/streamers latinos)
-// ============================================================
-// [nombre, username, edad, ciudad, profesión, tags[], bio, esDev]
 const PERSONAS = [
   ['Luna Vera', 'lunavera', 24, 'Bogotá, Colombia', 'Dev de videojuegos', ['dev-2d', 'pixel-art', 'platformer'], 'Hago plataformas pixel art en Godot y me pierdo en los detalles jaja. Ahora mismo: metroidvania de luciérnagas 🌙', true],
   ['Juan Pico', 'piko_juan', 31, 'Medellín, Colombia', 'Programador', ['programmer', 'retro', 'roguelike'], 'Programador de día, roguelikes de noche. Los bugs me temen (mentira, yo a ellos jaja)', true],
@@ -52,10 +37,6 @@ const PERSONAS = [
   ['Hugo Martínez', 'hugo_m', 40, 'Zaragoza, España', 'Programador', ['programmer', 'godot', 'roguelike'], 'Padre de dos, dev de uno (mi juego). Duermo poco pero feliz jaja', true],
 ]
 
-// ============================================================
-// 2. CONTENIDO (posts, comentarios, chat, encuestas)
-// ============================================================
-// Posts comunitarios: [texto, índice de autor]
 const COMMUNITY_POSTS = [
   ['¿Godot o Unity pa\' un primer juego de plataformas? Ando perdido entre tutoriales 😅', 2],
   ['Llevo 3 semanas peleando con el sistema de guardado y POR FIN funciona jajaja 🎉 Nunca subestimen una coma', 1],
@@ -79,7 +60,6 @@ const COMMUNITY_POSTS = [
   ['Aprendiendo shader para hacer agua pixel art. Tutorial de 10 minutos dijo. Van 4 horas jaja 💦', 0],
 ]
 
-// Comentarios genéricos
 const COMMENTS = [
   'Brutal 🔥🔥',
   'Probado y me encantó jaja, el arte está increíble',
@@ -105,7 +85,6 @@ const COMMENTS = [
   'La estética 70s de la web me tiene flechado también ✌️',
 ]
 
-// Chat de la plaza (se sembrará con timestamps recientes)
 const CHAT = [
   'hola gente 👋',
   '¿alguien probó la demo de plataformas nueva? jaja buenísimo',
@@ -138,7 +117,6 @@ const POLL_2 = {
   authorIdx: 11,
 }
 
-// Promos de juego (6 plantillas rotativas)
 const PROMO_TEMPLATES = [
   '🎉 Salió la demo de «{title}»!! Corre pa\' itch.io, juega un rato y cuéntame qué te pareció 💜',
   'Nuevo build de {title} en línea 🛠️ Arreglé el salto (sí, por fin jaja). Pruébenlo y cuéntenme:',
@@ -148,7 +126,6 @@ const PROMO_TEMPLATES = [
   'Actualización de {title}: mejoré el sonido y el balance del nivel 2. Jueguenlo y me dicen 👇',
 ]
 
-// Descripciones genéricas ES pa' juegos sin descripción (rotativas)
 const GENERIC_DESCS = [
   'Demo gratis en itch.io. Bájala, juega un rato y suéltale feedback honesto al dev 🔥',
   'Un {genre} corto y gratis, perfecto pa\' una pausa de café ☕ Corre directo en el navegador',
@@ -157,9 +134,6 @@ const GENERIC_DESCS = [
   'Un {genre} hecho con cariño y muchos mates/caés jaja. Descarga gratis desde itch.io',
 ]
 
-// ============================================================
-// 3. HELPERS
-// ============================================================
 const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
 const DAYS = (n) => new Date(Date.now() - n * 24 * 3600 * 1000)
@@ -194,9 +168,6 @@ function socialsFor(username, esDev, esStreamer) {
   return Object.keys(s).length ? JSON.stringify(s) : null
 }
 
-// ============================================================
-// 4. BANNERS SVG (paleta Terracota & Crema, 70s)
-// ============================================================
 const BANNER_COLORS = [
   ['#C05B2E', '#D9A441'], ['#8A6FB4', '#C05B2E'], ['#D9A441', '#C97B63'],
   ['#7A8B5C', '#D9A441'], ['#B84A3A', '#E0B45A'], ['#9C5B8E', '#D97E4A'],
@@ -218,9 +189,6 @@ function bannerSvg([c1, c2]) {
 </svg>`
 }
 
-// ============================================================
-// 5. MAIN
-// ============================================================
 async function main() {
   console.log('🧹 Limpiando siembras anteriores (si las hay)...')
   const usernames = PERSONAS.map((p) => p[1])
@@ -269,10 +237,8 @@ async function main() {
   }
   console.log('   ✓ personas listas')
 
-  // Dueño
   const owner = await prisma.user.findUnique({ where: { username: 'alex' } })
 
-  // ===== JUEGOS (betas reales de itch.io) =====
   console.log('🎮 Creando betas desde itch-games.json...')
   const { games } = await Bun.file(new URL('./itch-games.json', import.meta.url).pathname).json()
   const jugables = games.filter((g) => g.cover)
@@ -330,7 +296,6 @@ async function main() {
   }
   console.log('   ✓ betas listas')
 
-  // ===== POSTS COMUNITARIOS =====
   console.log('📝 Creando posts comunitarios...')
   const communityPosts = []
   for (const [text, authorIdx] of COMMUNITY_POSTS) {
@@ -342,7 +307,6 @@ async function main() {
     communityPosts.push(p)
   }
 
-  // ===== ENCUESTAS =====
   console.log('🗳️ Creando encuestas...')
   const createdPolls = []
   for (const pollDef of [POLL_1, POLL_2]) {
@@ -359,8 +323,7 @@ async function main() {
           create: {
             question: pollDef.question,
             closesAt: new Date(Date.now() + 3 * 24 * 3600 * 1000),
-            // Votantes ÚNICOS por encuesta, repartidos entre opciones (una sola por persona).
-            // Los votos se crean DESPUÉS: PollVote exige pollId explícito (no se infiere).
+
             options: { create: pollDef.options.map((text) => ({ text })) },
           },
         },
@@ -369,7 +332,6 @@ async function main() {
     createdPolls.push({ pollDef })
   }
 
-  // Votos de las encuestas (PollVote exige pollId + optionId explícitos)
   for (const { pollDef } of createdPolls) {
     const poll = await prisma.poll.findFirstOrThrow({
       where: { question: pollDef.question },
@@ -382,7 +344,7 @@ async function main() {
       votes.push({ pollId: poll.id, optionId: opt.id, userId: shuffled[vi].id })
     }
     await prisma.pollVote.createMany({ data: votes, skipDuplicates: true })
-    // Sincronizar el conteo denormalizado
+
     for (const opt of poll.options) {
       const n = votes.filter((v) => v.optionId === opt.id).length
       await prisma.pollOption.update({ where: { id: opt.id }, data: { voteCount: n } })
@@ -390,7 +352,6 @@ async function main() {
   }
   const allPosts = [...promoPosts, ...communityPosts]
 
-  // ===== COMENTARIOS =====
   console.log('💬 Comentarios y likes...')
   let commentCount = 0
   for (const p of allPosts) {
@@ -406,7 +367,6 @@ async function main() {
     }
   }
 
-  // ===== LIKES =====
   let likeCount = 0
   const likeData = []
   for (const p of allPosts) {
@@ -419,13 +379,12 @@ async function main() {
       likeCount++
     }
   }
-  // likes del dueño a algunos posts (su perfil se ve vivo)
+
   if (owner) {
     for (const p of allPosts.slice(0, 6)) likeData.push({ postId: p.id, userId: owner.id, createdAt: MINS(rnd(30, 400)) })
   }
   await prisma.like.createMany({ data: likeData, skipDuplicates: true })
 
-  // ===== FOLLOWS =====
   console.log('🤝 Red de follows...')
   const followSet = new Set()
   const followData = []
@@ -444,7 +403,6 @@ async function main() {
   }
   await prisma.follow.createMany({ data: followData, skipDuplicates: true })
 
-  // ===== CHAT DE LA PLAZA =====
   console.log('🗨️ Chat de la plaza...')
   let chatTime = Date.now() - 110 * 60 * 1000
   for (const msg of CHAT) {
@@ -455,7 +413,6 @@ async function main() {
     })
   }
 
-  // ===== RESUMEN =====
   const [uC, pC, bC, cC, lC, fC, chC, poC] = await Promise.all([
     prisma.user.count(), prisma.post.count(), prisma.beta.count(), prisma.comment.count(),
     prisma.like.count(), prisma.follow.count(), prisma.chatMessage.count(), prisma.poll.count(),

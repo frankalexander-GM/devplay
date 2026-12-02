@@ -34,14 +34,10 @@ const editSchema = z.object({
   coverImage: z.string().optional().nullable(),
   screenshots: z.array(z.string()).max(10).optional(),
   externalPlatform: z.string().optional().nullable(),
-  // Post fields
+
   content: z.string().max(2000).optional().nullable(),
 })
 
-/**
- * PATCH /api/devplay/betas/[id]/edit
- * Edita una beta existente. Solo el autor del post puede editarla.
- */
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -58,7 +54,6 @@ export async function PATCH(
 
   const data = parsed.data
 
-  // Find the post and verify ownership
   const post = await db.post.findUnique({
     where: { id },
     select: { id: true, authorId: true, type: true },
@@ -90,7 +85,6 @@ export async function PATCH(
   const postUpdate: any = {}
   if (data.content !== undefined) postUpdate.content = data.content
 
-  // Execute updates
   await db.$transaction([
     db.post.update({ where: { id }, data: postUpdate }),
     db.beta.update({ where: { postId: id }, data: betaUpdate }),
@@ -104,7 +98,7 @@ export async function PATCH(
       message: 'Tu beta ha sido actualizada correctamente',
       entityId: id,
     },
-  }).catch(() => {}) // silent fail
+  }).catch(() => {})
 
   return NextResponse.json({ ok: true })
 }

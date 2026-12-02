@@ -87,7 +87,7 @@ export function CreatePostModal() {
           </div>
         </DialogHeader>
 
-        {/* User info + textarea */}
+        { }
         <div className="flex gap-3">
           {user && <UserAvatar username={user.username} avatar={user.avatar} size="md" className="shrink-0" />}
           <div className="flex-1 min-w-0">
@@ -107,7 +107,7 @@ export function CreatePostModal() {
           </div>
         </div>
 
-        {/* Media preview */}
+        { }
         {media.length > 0 && (
           <div className={media.length === 1 ? 'grid grid-cols-1' : 'grid grid-cols-2 gap-2'}>
             {media.map((m, i) => (
@@ -129,7 +129,7 @@ export function CreatePostModal() {
           </div>
         )}
 
-        {/* Upload buttons */}
+        { }
         <div className="flex items-center gap-2 flex-wrap">
           <label className="cursor-pointer">
             <input type="file" accept="image/*,video/*" multiple className="hidden" onChange={handleFile} />
@@ -158,7 +158,7 @@ export function CreatePostModal() {
           )}
         </div>
 
-        {/* Footer */}
+        { }
         <DialogFooter>
           <Button variant="outline" onClick={closeCreatePost} className="rounded-full">
             Cancelar

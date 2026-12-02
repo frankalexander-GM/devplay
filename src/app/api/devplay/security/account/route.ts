@@ -5,15 +5,6 @@ import { db } from '@/lib/db'
 import bcrypt from 'bcryptjs'
 import { mailEnabled, sendMail, deletionCodeEmail } from '@/lib/mailer'
 
-/**
- * Flujo de eliminación de cuenta en 3 pasos:
- *  1. request-code  → genera un código de 6 dígitos, lo guarda hasheado (10 min)
- *     y lo envía al correo real si hay SMTP configurado. Sin SMTP se devuelve
- *     como devCode (y se loguea en servidor) para poder probar en demo.
- *  2. verify-code   → valida el código sin consumirlo (feedback inmediato en UI)
- *  3. confirm       → valida código + contraseña y elimina la cuenta (cascada)
- */
-
 const CODE_TTL_MS = 10 * 60 * 1000
 
 function maskEmail(email: string): string {
@@ -43,13 +34,11 @@ export async function POST(req: NextRequest) {
   const user = await db.user.findUnique({ where: { id: userId } })
   if (!user) return NextResponse.json({ error: 'Usuario no encontrado' }, { status: 404 })
 
-  // ===== 1. Pedir código al correo =====
   if (action === 'request-code') {
     if (user.isGuest) {
       return NextResponse.json({ error: 'Las cuentas de invitado no requieren eliminación por código' }, { status: 400 })
     }
 
-    // Invalida códigos anteriores
     await db.accountDeletionCode.updateMany({
       where: { userId, consumed: false },
       data: { consumed: true },
@@ -63,8 +52,6 @@ export async function POST(req: NextRequest) {
       data: { userId, codeHash, expiresAt },
     })
 
-    // ==== Envío de correo ====
-    // sin SMTP se registra en el log y se devuelve como devCode (modo demo).
     let sent = false
     if (mailEnabled()) {
       const tpl = deletionCodeEmail(user.username, code)
@@ -78,11 +65,10 @@ export async function POST(req: NextRequest) {
       ok: true,
       email: maskEmail(user.email),
       expiresAt: expiresAt.toISOString(),
-      devCode: sent ? undefined : code, // Solo en modo demo (sin SMTP)
+      devCode: sent ? undefined : code,
     })
   }
 
-  // ===== 2. Verificar código (sin consumir) =====
   if (action === 'verify-code') {
     const { code } = body
     if (!code) return NextResponse.json({ error: 'Escribe el código de 6 dígitos' }, { status: 400 })
@@ -100,7 +86,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true })
   }
 
-  // ===== 3. Confirmar eliminación (código + contraseña) =====
   if (action === 'confirm') {
     const { code, password, confirm } = body
     if (!code || !password) {
@@ -129,7 +114,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Contraseña incorrecta' }, { status: 400 })
     }
 
-    // Consumir el código y eliminar la cuenta (cascada borra todo)
     await db.accountDeletionCode.update({ where: { id: record.id }, data: { consumed: true } })
     await db.user.delete({ where: { id: userId } })
 

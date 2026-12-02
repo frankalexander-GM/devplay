@@ -67,7 +67,7 @@ export function ReportModal({
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-md glass-strong rounded-lg border border-border/50 shadow-xl overflow-hidden"
           >
-            {/* Header */}
+            { }
             <div className="flex items-center justify-between p-4 border-b border-border/50">
               <div className="flex items-center gap-2">
                 <Flag className="h-5 w-5 text-red-500" />
@@ -78,7 +78,7 @@ export function ReportModal({
               </Button>
             </div>
 
-            {/* Body */}
+            { }
             <div className="p-4 space-y-3">
               <p className="text-xs text-muted-foreground">¿Por qué estás reportando esto?</p>
               <div className="space-y-1.5">
@@ -113,7 +113,7 @@ export function ReportModal({
               </div>
             </div>
 
-            {/* Footer */}
+            { }
             <div className="flex gap-2 p-4 border-t border-border/50">
               <Button variant="outline" onClick={onClose} className="rounded-full flex-1">Cancelar</Button>
               <Button

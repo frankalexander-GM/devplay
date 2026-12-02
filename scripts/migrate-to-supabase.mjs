@@ -1,19 +1,4 @@
 #!/usr/bin/env bun
-/**
- * DevPlay · Migración de datos SQLite → Supabase (PostgreSQL) 🐘
- *
- * PASOS PREVIOS (una sola vez):
- *   1. bash scripts/use-supabase.sh          (schema postgres + cliente regenerado)
- *   2. .env con DATABASE_URL del pooler de Supabase
- *   3. bunx prisma db push                    (crea las tablas en Supabase)
- *
- * EJECUTAR:
- *   bun scripts/migrate-to-supabase.mjs
- *
- * Lee tu SQLite local (db/custom.db) y copia TODAS las tablas a Supabase
- * conservando los IDs (las relaciones quedan intactas). Si una tabla ya
- * tiene datos en Supabase, se salta automáticamente (skipDuplicates).
- */
 
 import { Database } from 'bun:sqlite'
 import { PrismaClient } from '@prisma/client'
@@ -22,7 +7,6 @@ import { existsSync } from 'fs'
 
 const db = new PrismaClient()
 
-// Localizar el SQLite de desarrollo
 const SQLITE_CANDIDATES = [
   join(process.cwd(), 'db', 'custom.db'),
   process.env.SQLITE_PATH,
@@ -36,7 +20,6 @@ if (!sqlitePath) {
 console.log(`📖 Leyendo SQLite: ${sqlitePath}`)
 const sqlite = new Database(sqlitePath, { readonly: true })
 
-// Orden de inserción respetando dependencias (FKs)
 const TABLES = [
   'User',
   'StoreItem',
@@ -67,13 +50,11 @@ function toPrismaDelegate(table) {
   return db[name]
 }
 
-// Campos Boolean por modelo (DMMF) — SQLite guarda 0/1, PostgreSQL quiere true/false
 const BOOLEAN_FIELDS = {}
 for (const model of (await import('@prisma/client')).Prisma.dmmf.datamodel.models) {
   BOOLEAN_FIELDS[model.name] = model.fields.filter(f => f.type === 'Boolean').map(f => f.name)
 }
 
-// Campos DateTime por modelo (por si el DATE_HINT por nombre se queda corto)
 const DATETIME_FIELDS = {}
 for (const model of (await import('@prisma/client')).Prisma.dmmf.datamodel.models) {
   DATETIME_FIELDS[model.name] = model.fields.filter(f => f.type === 'DateTime').map(f => f.name)

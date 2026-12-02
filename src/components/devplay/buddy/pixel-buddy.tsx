@@ -11,17 +11,6 @@ import { useCurrentUser } from '@/hooks/use-current-user'
 import { cn } from '@/lib/utils'
 import type { ViewId } from '@/types/devplay'
 
-/**
- * Pixel 🤖 — mascota de IA de DevPlay.
- * - Pequeño, visible en todas las secciones
- * - CAMINA de lado a lado por la pantalla con animación de caminata 🚶
- * - Se puede ARRASTRAR Y SOLTAR a cualquier parte 🤏
- * - MUCHA personalidad: humores, saltos, baile, guiños, se duerme 💤
- * - Guías paso a paso (publicar, subir beta, crear cuenta)
- * - SOLO devs registrados pueden hablarle (invitados → panel de registro)
- * - Menú ⋮: nuevo chat, eliminar, copiar, silenciar burbujas, minimizar
- */
-
 interface ChatMsg {
   role: 'user' | 'assistant'
   content: string
@@ -35,8 +24,8 @@ type Mood = 'idle' | 'happy' | 'excited' | 'wink' | 'sleepy' | 'dizzy' | 'shocke
 type Emote = 'none' | 'jump' | 'dance' | 'land' | 'spin'
 
 const PARTICLE_EMOJIS = ['✨', '🎮', '☕', '🚀', '👾', '💡', '❤️', '💫']
-const WALK_SPEED = 70 // px por segundo
-const FLOOR_Y = 12 // px desde el borde inferior: Pixel SIEMPRE vive en el suelo
+const WALK_SPEED = 70
+const FLOOR_Y = 12
 
 const WELCOMES = [
   '¡Holi! Soy Pixel 🤖 Pregúntame lo que quieras sobre DevPlay, ¡aquí estoy para ayudarte!',
@@ -57,9 +46,7 @@ function timeGreeting(): string {
   return '¿De noche? Yo también brillo más en la oscuridad 🌙'
 }
 
-// Altura del suelo según dispositivo: bajo en ambos (36px deja aire para la
-// sombra y la barrita de gestos del celular sin que parezca que flota) 📱🖥️
-const FLOOR_Y_MOBILE = 36 // suelo bajo también en móvil (pedido del dueño: flotaba muy alto)
+const FLOOR_Y_MOBILE = 36
 const FLOOR_Y_DESKTOP = 12
 
 export function PixelBuddy() {
@@ -83,17 +70,15 @@ export function PixelBuddy() {
   const [mood, setMood] = useState<Mood>('idle')
   const [emote, setEmote] = useState<{ kind: Emote; key: number }>({ kind: 'none', key: 0 })
   const [particles, setParticles] = useState<{ id: number; emoji: string; dx: number }[]>([])
-  // Altura VISIBLE real (visual viewport): cuando el teclado del celu abre,
-  // el viewport visible se encoge y Pixel flota encima del teclado 📱⌨️
+
   const [vvH, setVvH] = useState(0)
 
-  // Caminata 🚶, arrastre 🤏 y caiditas 🍂
   const [walking, setWalking] = useState(false)
   const [walkDur, setWalkDur] = useState(2)
   const [dragging, setDragging] = useState(false)
   const [falling, setFalling] = useState(false)
   const [fallDur, setFallDur] = useState(0.4)
-  // Gestos al hablar 🗣️: boca y bracitos se mueven mientras Pixel responde
+
   const [talking, setTalking] = useState(false)
   const talkTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const nudgeTalk = useCallback((ms = 2400) => {
@@ -107,15 +92,14 @@ export function PixelBuddy() {
 
   const menuRef = useRef<HTMLDivElement>(null)
   const isMobile = vp.w < 1024
-  // Pixel MÁS GRANDE 🤖✨ (pidió agrandarlo) y con suelo elevado en móvil
+
   const mascotSize = isMobile ? 64 : 68
   const floorY = isMobile ? FLOOR_Y_MOBILE : FLOOR_Y_DESKTOP
   const visibleH = vvH || vp.h
-  const canChat = isAuthed // solo devs registrados; invitados/anónimos solo ven tips
+  const canChat = isAuthed
 
   const clamp = useCallback((v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max)), [])
 
-  // ===== Posición + límites: TODA la pantalla, de pared a pared 🌍 =====
   const limits = useCallback(
     (w?: number) => {
       const vw = w ?? vp.w
@@ -124,13 +108,12 @@ export function PixelBuddy() {
     [vp.w, mascotSize]
   )
 
-  // ===== Viewport (resize) =====
   useEffect(() => {
     setMounted(true)
     const w = window.innerWidth
     const h = window.innerHeight
     setVp({ w, h })
-    // Posición guardada (solo X: Pixel siempre vive en el suelo)
+
     let initial = { x: 40, y: window.innerWidth < 1024 ? FLOOR_Y_MOBILE : FLOOR_Y_DESKTOP }
     try {
       const raw = localStorage.getItem('pixel-pos')
@@ -146,7 +129,7 @@ export function PixelBuddy() {
     try { setMuted(localStorage.getItem('pixel-tips-muted') === '1') } catch (error) { console.warn('operación opcional falló', error) }
     const onR = () => setVp({ w: window.innerWidth, h: window.innerHeight })
     window.addEventListener('resize', onR)
-    // Visual viewport: Pixel siempre encima del teclado del móvil 📱
+
     const vv = window.visualViewport
     const onVV = () => { if (vv) setVvH(vv.height) }
     if (vv) {
@@ -163,8 +146,6 @@ export function PixelBuddy() {
     }
   }, [])
 
-  // Mantener dentro de la pantalla al redimensionar + ajustar el suelo si
-  // cambia el modo (ventana que cruza 1024px, rotar el celular, etc.)
   const lastFloorRef = useRef(floorY)
   useEffect(() => {
     if (!mounted) return
@@ -183,15 +164,14 @@ export function PixelBuddy() {
     try { localStorage.setItem('pixel-pos', JSON.stringify(p)) } catch (error) { console.warn('operación opcional falló', error) }
   }, [])
 
-  // ===== Caminar por todo el suelo, de pared a pared 🚶 =====
   useEffect(() => {
     if (!mounted) return
     const interval = setInterval(() => {
-      // Cuando duerme 💤 NO camina (nada de sonambulismo jaja)
+
       if (chatOpen || registerOpen || dragging || falling || mood === 'sleepy') return
       const { minX, maxX } = limits()
       const span = maxX - minX
-      // A veces paseo cortito, a veces atravieso TODA la pantalla
+
       const x = Math.random() < 0.45
         ? (Math.random() < 0.5 ? minX + Math.random() * span * 0.3 : maxX - Math.random() * span * 0.3)
         : minX + Math.random() * span
@@ -206,7 +186,6 @@ export function PixelBuddy() {
     return () => clearInterval(interval)
   }, [mounted, chatOpen, registerOpen, dragging, falling, limits, mood])
 
-  // ===== Personalidad: emotes (saltar, bailar, girar, guiñar, chispas) =====
   const doEmote = useCallback((kind: Emote, m: Mood = 'idle') => {
     setEmote((e) => ({ kind, key: e.key + 1 }))
     if (m !== 'idle') {
@@ -225,9 +204,8 @@ export function PixelBuddy() {
     setTimeout(() => setParticles((p) => p.filter((x) => !batch.some((b) => b.id === x.id))), 1600)
   }, [])
 
-  // Pixel es AUTÓNOMO 🤖: se entretiene solo (saltitos, bailecitos, giros, guiños)
   useEffect(() => {
-    // Dormido 💤 = quieto: ni saltos ni bailes ni giros
+
     if (!mounted || collapsed || chatOpen || registerOpen || walking || dragging || falling || mood === 'dizzy' || mood === 'sleepy') return
     const t = setInterval(() => {
       const r = Math.random()
@@ -242,7 +220,6 @@ export function PixelBuddy() {
     return () => clearInterval(t)
   }, [mounted, collapsed, chatOpen, registerOpen, walking, dragging, falling, mood, doEmote, spawnParticles])
 
-  // ===== Dormilón: si nadie lo pela en 100s, se duerme 💤 =====
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const resetIdle = useCallback(() => {
     setMood((m) => (m === 'sleepy' ? 'idle' : m))
@@ -257,8 +234,6 @@ export function PixelBuddy() {
     return () => { if (idleTimer.current) clearTimeout(idleTimer.current) }
   }, [mounted, collapsed, resetIdle])
 
-  // ===== Burbujas de eventos (sin chips de recomendación) =====
-  // Pixel ya NO suelta tips en bucle: solo habla cuando tiene algo que decir de verdad 💬
   const showBubble = useCallback((msg: string, ms = 4200) => {
     setTip(msg)
     setBubbleVisible(!muted)
@@ -267,7 +242,6 @@ export function PixelBuddy() {
     }
   }, [muted])
 
-  // Saludo de bienvenida una sola vez por sesión
   useEffect(() => {
     if (!mounted) return
     let greeted = false
@@ -283,7 +257,6 @@ export function PixelBuddy() {
     }
   }, [mounted, muted])
 
-  // ===== Ojos autónomos 👀: Pixel mira para donde ÉL quiere, no donde está el cursor =====
   const pupilX = useSpring(useMotionValue(0), { stiffness: 300, damping: 22 })
   const pupilY = useSpring(useMotionValue(0), { stiffness: 300, damping: 22 })
 
@@ -296,7 +269,7 @@ export function PixelBuddy() {
         return
       }
       if (walking) {
-        // Mira hacia donde camina
+
         pupilX.set(facing * 2.2)
         pupilY.set(-0.4)
         return
@@ -314,7 +287,6 @@ export function PixelBuddy() {
     return () => clearInterval(t)
   }, [mounted, walking, facing, dragging, falling, pupilX, pupilY])
 
-  // ===== Click y arrastre 🤏 =====
   function actualPos(): { x: number; y: number } {
     const el = btnRef.current
     if (!el) return pos
@@ -322,14 +294,13 @@ export function PixelBuddy() {
     return { x: r.left, y: window.innerHeight - r.bottom }
   }
 
-  // ===== Caída con gravedad 🍂: al soltar, cae hasta el suelo con carita de susto =====
   function startFall() {
     const p = actualPos()
     const { minX, maxX } = limits()
     const x = clamp(p.x, minX - 2, maxX + 2)
     const h = Math.max(0, p.y - floorY)
     if (h < 4) {
-      // Ya estaba en el suelo: solo un plop de aterrizaje
+
       setPos((pp) => { savePos({ x: pp.x, y: floorY }); return { x: pp.x, y: floorY } })
       doEmote('land')
       spawnParticles(2)
@@ -338,8 +309,7 @@ export function PixelBuddy() {
       setTimeout(() => setMood('idle'), 2400)
       return
     }
-    // Gravedad suavecita (pedido del dueño: caía muy rápido) 🪂
-    // √(h/1100) ≈ 1.5x más lento que antes; tope 1.25s para caídas largas
+
     setFallDur(Math.min(Math.max(Math.sqrt(h / 1100), 0.3), 1.25))
     setMood('shocked')
     setFalling(true)
@@ -381,7 +351,7 @@ export function PixelBuddy() {
     if (collapsed) return
     try { (e.currentTarget as Element).setPointerCapture?.(e.pointerId) } catch (error) { console.warn('operación opcional falló', error) }
     const p = actualPos()
-    // Detener caminata donde esté y fijar posición real
+
     setWalking(false)
     setPos(p)
     dragRef.current = { startX: e.clientX, startY: e.clientY, offX: e.clientX - p.x, offY: (window.innerHeight - e.clientY) - p.y, moved: false }
@@ -433,7 +403,6 @@ export function PixelBuddy() {
     }
   }
 
-  // Red de seguridad: si el pointerup ocurre fuera (captura perdida), terminar el arrastre con caidita
   useEffect(() => {
     if (!dragging) return
     const end = () => {
@@ -452,7 +421,6 @@ export function PixelBuddy() {
     }
   }, [dragging, savePos])
 
-  // ===== Chat con IA (solo registrados) =====
   const [messages, setMessages] = useState<ChatMsg[]>([])
   const [input, setInput] = useState('')
   const [thinking, setThinking] = useState(false)
@@ -462,7 +430,6 @@ export function PixelBuddy() {
   const storageKey = user && !user.isGuest ? `pixel-chat-${user.id}` : null
   const loadedRef = useRef(false)
 
-  // ===== Poderes por chat ✨: Pixel te lleva a los sitios y hace gestos si se lo pides =====
   const playGesture = useCallback((kind: string) => {
     switch (kind) {
       case 'saltar': doEmote('jump', 'happy'); break
@@ -493,14 +460,12 @@ export function PixelBuddy() {
     return false
   }, [user, openProfile, setView])
 
-  // Bienvenida nueva cada vez que se abre el chat vacío
   useEffect(() => {
     if (chatOpen && messages.length === 0) {
       setWelcome(pickRandom(WELCOMES))
     }
   }, [chatOpen, messages.length])
 
-  // Cargar historial guardado (por usuario) y guardarlo en cada cambio
   useEffect(() => {
     loadedRef.current = false
     if (!storageKey) {
@@ -547,7 +512,7 @@ export function PixelBuddy() {
       const data = await res.json()
       setMessages((m) => [...m, { role: 'assistant', content: data.reply || data.error || 'Ay, se me nublaban los circuitos 🤖' }])
       nudgeTalk(2600)
-      // Ejecuta los poderes que pidió el usuario (gesto, paseo a otra vista)
+
       const actions: BuddyAction[] = Array.isArray(data.actions) ? data.actions : []
       if (actions.length > 0) {
         setTimeout(() => {
@@ -569,7 +534,6 @@ export function PixelBuddy() {
     }
   }
 
-  // ===== Menú ⋮ =====
   useEffect(() => {
     if (!menuOpen) return
     const onDown = (e: MouseEvent | TouchEvent) => {
@@ -620,13 +584,12 @@ export function PixelBuddy() {
 
   if (!mounted) return null
 
-  // ===== Geometría responsive (todo dentro de la pantalla) =====
   const bubbleW = isMobile ? 196 : 216
   const bubbleLeft = clamp(pos.x + mascotSize / 2 - bubbleW / 2, 8, vp.w - bubbleW - 8)
   const arrowLeft = clamp(pos.x + mascotSize / 2 - bubbleLeft - 7, 14, bubbleW - 28)
   const panelW = Math.min(300, vp.w - 16)
   const panelLeft = isMobile ? 8 : clamp(pos.x + mascotSize / 2 - panelW / 2, 10, vp.w - panelW - 10)
-  // El panel flota SIEMPRE por encima de Pixel (en móvil también, bien arribita)
+
   const panelBottom = pos.y + mascotSize + (isMobile ? 8 : 10)
 
   if (collapsed) {
@@ -650,7 +613,7 @@ export function PixelBuddy() {
       style={vvH ? { height: vvH } : undefined}
       data-tour="pixel-buddy"
     >
-      {/* ===== Partículas emoji ===== */}
+      { }
       <AnimatePresence>
         {particles.map((p) => (
           <motion.span
@@ -667,7 +630,7 @@ export function PixelBuddy() {
         ))}
       </AnimatePresence>
 
-      {/* ===== Burbuja de mensaje ===== */}
+      { }
       <AnimatePresence>
         {bubbleVisible && !chatOpen && !registerOpen && !walking && !dragging && !falling && (
           <motion.div
@@ -696,7 +659,7 @@ export function PixelBuddy() {
         )}
       </AnimatePresence>
 
-      {/* ===== Panel de registro (invitados) ===== */}
+      { }
       <AnimatePresence>
         {registerOpen && (
           <motion.div
@@ -747,7 +710,7 @@ export function PixelBuddy() {
         )}
       </AnimatePresence>
 
-      {/* ===== Panel de preguntas (IA) ===== */}
+      { }
       <AnimatePresence>
         {chatOpen && (
           <motion.div
@@ -764,7 +727,7 @@ export function PixelBuddy() {
               maxHeight: isMobile ? '58vh' : undefined,
             }}
           >
-            {/* Header */}
+            { }
             <div className="flex items-center gap-2 px-3 py-2.5 border-b border-border/50 bg-gradient-to-r from-primary/15 via-accent/10 to-transparent">
               <PixelIcon size={28} mood={mood} />
               <div className="flex-1 min-w-0">
@@ -820,7 +783,7 @@ export function PixelBuddy() {
               </button>
             </div>
 
-            {/* Mensajes */}
+            { }
             <div
               ref={listRef}
               className={cn('overflow-y-auto custom-scroll px-3 py-2.5 space-y-2', isMobile ? 'h-44' : 'h-64')}
@@ -860,7 +823,7 @@ export function PixelBuddy() {
               )}
             </div>
 
-            {/* Input */}
+            { }
             <form
               onSubmit={(e) => { e.preventDefault(); ask(input) }}
               className="flex items-center gap-1.5 border-t border-border/50 p-2"
@@ -885,7 +848,7 @@ export function PixelBuddy() {
         )}
       </AnimatePresence>
 
-      {/* ===== El muñequito (caminante y arrastrable) ===== */}
+      { }
       <motion.button
         ref={btnRef}
         onClick={() => { if (wasDraggedRef.current) { wasDraggedRef.current = false; return } }}
@@ -909,7 +872,7 @@ export function PixelBuddy() {
           setWalking((w) => {
             if (w) {
               savePos({ x: pos.x, y: floorY })
-              // Llegó de su caminata: a veces celebra con un saltito 🤖
+
               if (Math.random() < 0.35) setTimeout(() => doEmote('jump', 'excited'), 200)
             }
             return false
@@ -922,13 +885,13 @@ export function PixelBuddy() {
         title="Pixel · tócame para hablar, arrástrame y suéltame ¡hago caiditas! (doble clic minimiza)"
         aria-label="Pixel, asistente de IA"
       >
-        {/* Flotación suave (solo cuando está quieto y despierto) */}
+        { }
         <motion.div
           animate={walking || dragging || falling || mood === 'sleepy' ? { y: 0 } : { y: [0, -5, 0] }}
           transition={{ duration: 2.4, repeat: walking || dragging || falling || mood === 'sleepy' ? 0 : Infinity, ease: 'easeInOut' }}
           whileHover={{ scale: walking || dragging || falling ? 1 : 1.1 }}
         >
-          {/* Emotes de un disparo (salto / baile / aterrizaje) */}
+          { }
           <motion.div
             key={emote.key}
             style={{ transformOrigin: '50% 100%' }}
@@ -954,7 +917,7 @@ export function PixelBuddy() {
             <motion.div animate={{ scaleX: facing }} transition={{ duration: 0.25 }}>
               <PixelIcon size={mascotSize} pupilX={pupilX} pupilY={pupilY} mood={mood} walking={walking} carried={dragging} falling={falling} talking={talking} />
             </motion.div>
-            {/* Badge IA */}
+            { }
             <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-bronze-500 shadow">
               <Sparkles className="h-2.5 w-2.5 text-white" />
             </span>
@@ -965,7 +928,6 @@ export function PixelBuddy() {
   )
 }
 
-// ===== Ítem del menú ⋮ =====
 function MenuItem({
   icon: Icon,
   label,
@@ -998,7 +960,6 @@ function MenuItem({
   )
 }
 
-// ===== Robot SVG con humores, caminata real, caída y gestos al hablar =====
 export function PixelIcon({
   size = 48,
   pupilX,
@@ -1024,7 +985,7 @@ export function PixelIcon({
 
   const eyes = () => {
     if (mood === 'dizzy') {
-      // Ojos en X de tanto girar 🍂
+
       return (
         <g stroke="#4A2E21" strokeWidth="1.9" strokeLinecap="round" fill="none">
           <path d="M23 26.5 L28 31.5 M28 26.5 L23 31.5" />
@@ -1033,7 +994,7 @@ export function PixelIcon({
       )
     }
     if (mood === 'shocked' || falling) {
-      // ¡¿QUÉ?! Ojos de plato
+
       return (
         <g>
           <circle cx="25.5" cy="29" r="4.8" fill="#FFF6E8" stroke="#4A2E21" strokeWidth="1.6" />
@@ -1084,7 +1045,7 @@ export function PixelIcon({
 
   const mouth = () => {
     if (talking) {
-      // Boquita que se mueve mientras habla 🗣️
+
       return (
         <ellipse cx="32" cy="36.5" rx="3" ry="2.2" fill="#4A2E21">
           <animate attributeName="ry" values="1.1;2.8;1.1" dur="0.32s" repeatCount="indefinite" />
@@ -1110,16 +1071,15 @@ export function PixelIcon({
     return <path d="M27 35.5 Q32 39.5 37 35.5" stroke="#4A2E21" strokeWidth="1.7" fill="none" strokeLinecap="round" />
   }
 
-  // Pasitos 🚶 — zancada alternada: un pie siempre apoyado, sin brincos raros
   const cycleDur = 0.8
   const stepTimes = [0, 0.2, 0.5, 0.7, 1]
   const foot = (side: 1 | -1) => {
     if (falling) {
-      // Piernitas juntitas de susto
+
       return <rect x={side === 1 ? 23 : 31} y="52" width="10" height="6" rx="3" fill="#8A4526" />
     }
     if (carried) {
-      // Colgaditos, bien relajados
+
       return <rect x={side === 1 ? 22 : 32} y="51.5" width="10" height="6" rx="3" fill="#8A4526" />
     }
     if (!walking) {
@@ -1146,7 +1106,6 @@ export function PixelIcon({
     )
   }
 
-  // Bracitos: se mecen al caminar 🚶, arriba en la caída 😱, colgando en el aire y saludan al hablar 👋
   const arm = (side: 1 | -1) => {
     const cx = side === 1 ? 9 : 55
     if (falling) {
@@ -1164,7 +1123,7 @@ export function PixelIcon({
       return <circle cx={side === 1 ? 8 : 56} cy="36.5" r="4" fill="#A9552F" />
     }
     if (talking && side === -1) {
-      // ¡Holaaa! Manito que saluda
+
       return (
         <motion.circle
           r="4"
@@ -1191,7 +1150,7 @@ export function PixelIcon({
 
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" className={className}>
-      {/* Sombra: se achica cuando vuela 🍂 */}
+      { }
       <ellipse
         cx="32"
         cy="60"
@@ -1200,12 +1159,12 @@ export function PixelIcon({
         fill="rgba(74,46,33,0.25)"
         opacity={carried || falling ? 0.45 : 1}
       />
-      {/* Antena */}
+      { }
       <line x1="32" y1="8" x2="32" y2="14" stroke="#A9552F" strokeWidth="2.4" strokeLinecap="round" />
       <circle cx="32" cy="6.5" r="3.2" fill="#E8A04C">
         <animate attributeName="r" values="3.2;3.8;3.2" dur="1.6s" repeatCount="indefinite" />
       </circle>
-      {/* Cuerpo (con rebote al caminar) */}
+      { }
       <motion.g
         animate={walking ? { y: [0, -1.6, 0] } : { y: 0 }}
         transition={walking ? { duration: 0.4, repeat: Infinity, ease: 'linear' } : undefined}
@@ -1218,25 +1177,25 @@ export function PixelIcon({
             <stop offset="1" stopColor="rgba(74,46,33,0.18)" />
           </linearGradient>
         </defs>
-        {/* Brazos */}
+        { }
         {arm(1)}
         {arm(-1)}
-        {/* Pantalla de cara */}
+        { }
         <rect x="17" y="19.5" width="30" height="21" rx="9" fill="#F6E8D4" />
-        {/* Ojos según humor */}
+        { }
         {eyes()}
-        {/* Boca según humor */}
+        { }
         {mouth()}
-        {/* Mejillas */}
+        { }
         <circle cx="21.5" cy="33.5" r="1.8" fill="#E8A04C" opacity="0.75" />
         <circle cx="42.5" cy="33.5" r="1.8" fill="#E8A04C" opacity="0.75" />
-        {/* Panza */}
+        { }
         <rect x="24" y="43" width="16" height="4" rx="2" fill="#8A4526" opacity="0.55" />
       </motion.g>
-      {/* Pies */}
+      { }
       {foot(1)}
       {foot(-1)}
-      {/* Zzz cuando duerme */}
+      { }
       {mood === 'sleepy' && (
         <g fill="#4A2E21" fontWeight="bold" fontFamily="monospace">
           <text x="50" y="14" fontSize="8" opacity="0.85">
@@ -1264,10 +1223,4 @@ function MiniPixelFace() {
     </svg>
   )
 }
-
-
-
-
-
-
 

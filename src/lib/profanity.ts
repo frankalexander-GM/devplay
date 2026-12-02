@@ -1,32 +1,21 @@
-/**
- * Filtro anti-groserías de DevPlay 🧼
- * Reemplaza palabras groseras en mensajes públicos por asteriscos (****).
- * - Normaliza trampas típicas: leet (p@tro, m13rda), acentos (coño→cono), mayúsculas y letras repetidas (puuuta).
- * - El reemplazo conserva la longitud original: "mierda" → "******".
- * - Sin dependencias: también lo usa el servicio realtime (mini-services).
- * - Alineado por puntos de código: funciona con emojis pegados a las groserías ("🎮puta" → "🎮****").
- */
 
-// Nivel 1: groserías claras. Coinciden aunque traigan letras después (putita, mierdosas...).
+
 const TIER1 = [
-  // español
+
   'puta', 'puto', 'mierda', 'carajo', 'joder', 'chinga', 'chingue', 'chingo',
   'verga', 'cabron', 'cabrona', 'pendejo', 'pendeja', 'boludo', 'boluda',
   'gilipollas', 'jilipollas', 'maricon', 'maricona', 'zorra', 'culero', 'culera',
   'malparido', 'malparida', 'capullo', 'desgraciado', 'cagar',
-  // inglés
+
   'fuck', 'motherfuck', 'shit', 'bitch', 'asshole', 'bastard', 'cunt',
   'whore', 'slut', 'nigga', 'nigger', 'faggot', 'wanker', 'bollocks',
   'prick', 'dick', 'porn',
 ]
 
-// Nivel 2: palabras con doble uso. Solo cuentan como grosería la palabra suelta
-// (con plural o diminutivo), nunca dentro de otra palabra ("conocer", "penélope").
 const TIER2 = ['cono', 'culo', 'pene', 'idiota', 'imbecil', 'estupido', 'twat', 'cock', 'retard', 'retarded', 'hdp', 'ptm', 'ctm']
 
 const SUFFIX = '(?:s|ito|ita|itos|itas|azo|aza|azos|azas|ote|ota|otes|otas|so|sa|sos|sas)?'
 
-// Trampas de escritura → letra "limpia" (1 punto de código → 1 punto de código)
 const LEET: Record<string, string> = {
   '@': 'a', '4': 'a', 'á': 'a', 'à': 'a', 'ä': 'a', 'â': 'a', 'ã': 'a',
   '3': 'e', 'é': 'e', 'è': 'e', 'ë': 'e', 'ê': 'e',
@@ -42,7 +31,6 @@ function normPoint(ch: string): string {
   return LEET[low] ?? low
 }
 
-// Cada letra admite hasta 4 repeticiones: "puuuta" también pega.
 function flexible(word: string): string {
   return word
     .split('')
@@ -55,24 +43,18 @@ const RES = [
   new RegExp(`(?<![a-z])(${TIER2.map(flexible).join('|')})${SUFFIX}(?![a-z])`, 'g'),
 ]
 
-/**
- * Devuelve el texto con las groserías tapadas con asteriscos.
- * Ejemplo: "vaya mierda de día" → "vaya ****** de día"
- */
 export function filterProfanity(text: string): string {
   if (!text || typeof text !== 'string') return text
 
-  const points = [...text] // puntos de código (emojis = 1 punto)
+  const points = [...text]
   const normPoints = points.map(normPoint)
   const norm = normPoints.join('')
 
-  // Mapa índice-de-unidad-de-código (en norm) → índice-de-punto (en text)
   const unitToPoint: number[] = []
   normPoints.forEach((np, pi) => {
     for (let u = 0; u < np.length; u++) unitToPoint.push(pi)
   })
 
-  // Rangos en espacio de puntos que hay que tapar
   const ranges: [number, number][] = []
   for (const re of RES) {
     re.lastIndex = 0
@@ -86,7 +68,6 @@ export function filterProfanity(text: string): string {
   }
   if (ranges.length === 0) return text
 
-  // Fusiona rangos que se tocan o solapan
   ranges.sort((a, b) => a[0] - b[0])
   const merged: [number, number][] = []
   for (const r of ranges) {
@@ -101,7 +82,6 @@ export function filterProfanity(text: string): string {
   return points.join('')
 }
 
-/** true si el texto contiene alguna grosería. */
 export function hasProfanity(text: string): boolean {
   if (!text) return false
   return filterProfanity(text) !== text

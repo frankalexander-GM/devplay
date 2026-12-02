@@ -25,7 +25,7 @@ export async function POST(
   try {
     await db.bookmark.create({ data: { postId: id, userId } })
   } catch {
-    // already saved
+
   }
   return NextResponse.json({ saved: true })
 }

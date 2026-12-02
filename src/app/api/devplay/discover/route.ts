@@ -10,15 +10,9 @@ async function getViewerId(req: NextRequest): Promise<string | null> {
   return req.cookies.get('devplay-guest-id')?.value ?? null
 }
 
-/**
- * GET /api/devplay/discover
- * Returns trending content, recommended users, hashtags, and featured posts.
- * Excludes blocked users' content.
- */
 export async function GET(req: NextRequest) {
   const viewerId = await getViewerId(req)
 
-  // Get blocked IDs
   let blockedIds: string[] = []
   if (viewerId) {
     const [blocked, blockedBy] = await Promise.all([
@@ -30,7 +24,6 @@ export async function GET(req: NextRequest) {
     blockedIds = [viewerId]
   }
 
-  // 1. Trending posts (most likes + comments in recent time)
   const trending = await db.post.findMany({
     where: {
       authorId: { notIn: blockedIds },
@@ -46,7 +39,6 @@ export async function GET(req: NextRequest) {
     take: 30,
   })
 
-  // Sort by engagement score (likes + comments*2 + reposts*3)
   const trendingSorted = trending
     .map(p => ({
       post: p,
@@ -70,7 +62,6 @@ export async function GET(req: NextRequest) {
       liked: false,
     }))
 
-  // 2. Recommended users (most followers, not already followed/blocked)
   let followingIds: string[] = []
   if (viewerId) {
     const following = await db.follow.findMany({
@@ -106,7 +97,6 @@ export async function GET(req: NextRequest) {
     postsCount: u._count.posts,
   }))
 
-  // 3. Popular betas (most downloads)
   const popularBetas = await db.post.findMany({
     where: {
       type: 'BETA',
@@ -133,7 +123,6 @@ export async function GET(req: NextRequest) {
     likesCount: p._count.likes,
   }))
 
-  // 4. Hashtags populares (from beta tags + user tags)
   const allUsers = await db.user.findMany({
     where: { tags: { not: null } },
     select: { tags: true },
@@ -151,7 +140,6 @@ export async function GET(req: NextRequest) {
     .slice(0, 10)
     .map(([tag, count]) => ({ tag, count }))
 
-  // 5. Recent posts (latest activity)
   const recent = await db.post.findMany({
     where: {
       authorId: { notIn: blockedIds },

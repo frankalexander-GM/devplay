@@ -15,10 +15,6 @@ async function getAuthUserId(req: NextRequest): Promise<string | null> {
   return null
 }
 
-/**
- * GET /api/devplay/users/me/bookmarks
- * Lista los posts guardados por el usuario actual.
- */
 export async function GET(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ posts: [] })

@@ -68,7 +68,6 @@ export async function GET(
     blockedMe = !!blockByUser
   }
 
-  // Fetch their posts (feed)
   const posts = await db.post.findMany({
     where: { authorId: id },
     include: {

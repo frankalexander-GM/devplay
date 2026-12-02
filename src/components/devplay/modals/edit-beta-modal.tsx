@@ -38,7 +38,6 @@ export function EditBetaModal({
   const qc = useQueryClient()
   const { user } = useCurrentUser()
 
-  // Form state
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [feedMessage, setFeedMessage] = useState('')
@@ -56,7 +55,6 @@ export function EditBetaModal({
   const [uploadingShots, setUploadingShots] = useState(false)
   const [saving, setSaving] = useState(false)
 
-  // Pre-fill form when beta data loads
   useEffect(() => {
     if (beta) {
       setTitle(beta.title ?? '')
@@ -173,7 +171,7 @@ export function EditBetaModal({
             className="glass-strong w-full max-w-lg max-h-[90vh] overflow-y-auto custom-scroll rounded-lg"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
+            { }
             <div className="sticky top-0 z-10 glass-strong border-b border-border/50 p-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-bronze-500 text-white">
@@ -187,7 +185,7 @@ export function EditBetaModal({
             </div>
 
             <div className="p-5 space-y-5">
-              {/* === Información general === */}
+              { }
               <Section title="Información general" icon={FileText}>
                 <div className="space-y-3">
                   <div>
@@ -220,7 +218,7 @@ export function EditBetaModal({
                     <Textarea value={feedMessage} onChange={(e) => setFeedMessage(e.target.value)} rows={2} maxLength={2000} className="mt-0.5 rounded-md resize-none" placeholder="Mensaje opcional para el feed" />
                   </div>
 
-                  {/* Estado */}
+                  { }
                   <div>
                     <Label className="text-xs">Estado de la beta</Label>
                     <div className="flex flex-wrap gap-1.5 mt-1">
@@ -244,7 +242,7 @@ export function EditBetaModal({
                 </div>
               </Section>
 
-              {/* === Plataformas y tags === */}
+              { }
               <Section title="Plataformas y tags" icon={Settings2}>
                 <div className="space-y-3">
                   <div>
@@ -290,10 +288,10 @@ export function EditBetaModal({
                 </div>
               </Section>
 
-              {/* === Multimedia === */}
+              { }
               <Section title="Multimedia" icon={ImageIcon}>
                 <div className="space-y-3">
-                  {/* Cover */}
+                  { }
                   <div>
                     <Label className="text-xs">Portada</Label>
                     {coverImage ? (
@@ -315,7 +313,7 @@ export function EditBetaModal({
                     )}
                   </div>
 
-                  {/* Screenshots */}
+                  { }
                   <div>
                     <div className="flex items-center justify-between">
                       <Label className="text-xs">Capturas</Label>
@@ -352,7 +350,7 @@ export function EditBetaModal({
                 </div>
               </Section>
 
-              {/* === Info técnica === */}
+              { }
               <Section title="Información técnica" icon={Settings2}>
                 <div className="space-y-3">
                   <div>
@@ -371,7 +369,7 @@ export function EditBetaModal({
               </Section>
             </div>
 
-            {/* Footer */}
+            { }
             <div className="sticky bottom-0 flex gap-2 p-4 border-t border-border/50 glass-strong">
               <Button variant="outline" onClick={onClose} className="rounded-full flex-1">Cancelar</Button>
               <Button onClick={handleSave} disabled={saving} className="btn-gradient-beta rounded-sm flex-1 gap-1.5">

@@ -62,7 +62,6 @@ export function Header() {
     queueMicrotask(() => setMounted(true))
   }, [])
 
-  // Load notifications
   const loadNotifs = async () => {
     if (!user) return
     try {
@@ -74,7 +73,7 @@ export function Header() {
 
   useEffect(() => {
     if (!user) return
-    // Defer to avoid synchronous setState in effect body
+
     const initial = setTimeout(loadNotifs, 0)
     const interval = setInterval(loadNotifs, 30000)
     return () => {
@@ -83,7 +82,6 @@ export function Header() {
     }
   }, [user?.id])
 
-  // Real-time live notifications
   useLiveNotifications((n) => {
     toast(`🎮 ${n.username} está en vivo ahora mismo`, {
       description: n.title,
@@ -125,7 +123,7 @@ export function Header() {
       id="devplay-header"
       className="glass-strong sticky top-0 z-40 flex h-16 items-center gap-2 border-b px-3 sm:px-4"
     >
-      {/* Logo */}
+      { }
       <button
         onClick={() => setView('feed')}
         className="flex items-center gap-2 shrink-0"
@@ -136,7 +134,7 @@ export function Header() {
         <span className="hidden sm:block text-lg font-bold gradient-text">DevPlay</span>
       </button>
 
-      {/* Search */}
+      { }
       <div className="hidden md:flex flex-1 max-w-md mx-2">
         <div className="relative w-full">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -149,7 +147,7 @@ export function Header() {
 
       <div className="flex-1 md:hidden" />
 
-      {/* Create menu */}
+      { }
       {canCreate && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -184,7 +182,7 @@ export function Header() {
         </DropdownMenu>
       )}
 
-      {/* Theme toggle */}
+      { }
       <Button
         variant="ghost"
         size="icon"
@@ -198,7 +196,7 @@ export function Header() {
         )}
       </Button>
 
-      {/* Chat toggle (mobile) */}
+      { }
       <Button
         variant="ghost"
         size="icon"
@@ -209,7 +207,7 @@ export function Header() {
         <MessageSquare className="h-5 w-5" />
       </Button>
 
-      {/* Notifications */}
+      { }
       {user && (
         <DropdownMenu open={notifOpen} onOpenChange={handleNotifOpen}>
           <DropdownMenuTrigger asChild>
@@ -253,7 +251,7 @@ export function Header() {
         </DropdownMenu>
       )}
 
-      {/* User menu / Login */}
+      { }
       {user ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

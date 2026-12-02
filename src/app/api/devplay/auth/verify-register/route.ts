@@ -1,11 +1,4 @@
-/**
- * POST /api/devplay/auth/verify-register
- * Paso 2 del registro 🔐: confirma el código de 6 dígitos enviado al correo.
- * Si el código es válido → correo de bienvenida y ok para crear la sesión.
- *
- * Body: { email, code }            → verifica el código
- *       { email, resend: true }    → reenvía un código nuevo (antispam: 5/15min)
- */
+
 
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
@@ -15,7 +8,7 @@ import { rateLimit, tooMany } from '@/lib/rate-limit'
 
 export async function POST(req: NextRequest) {
   try {
-    // Anti-bots 🛡️: máx. 15 verificaciones/reenvíos por IP cada minuto
+
     const rl = rateLimit(req, 'verify-register', 15, 60_000)
     if (!rl.ok) return tooMany(rl.retryAfter)
 
@@ -30,11 +23,10 @@ export async function POST(req: NextRequest) {
 
     const user = await db.user.findUnique({ where: { email } })
     if (!user || user.isGuest || !user.passwordHash) {
-      // Error genérico: no revelar si el email existe o no (anti-enumeración)
+
       return NextResponse.json({ error: 'Código incorrecto o expirado. Revisa tu correo.' }, { status: 400 })
     }
 
-    // ===== Reenvío de código =====
     if (resend) {
       let newCode: string
       try {
@@ -57,7 +49,6 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    // ===== Verificación =====
     if (code.length !== 6) {
       return NextResponse.json({ error: 'Escribe los 6 dígitos del código' }, { status: 400 })
     }
@@ -67,7 +58,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Código incorrecto o expirado. Revisa tu correo.' }, { status: 400 })
     }
 
-    // Correo de bienvenida 🎉 (no bloquea la respuesta si falla)
     const tpl = welcomeEmail(user.username)
     sendMail({ to: user.email, subject: tpl.subject, html: tpl.html }).catch(() => {})
 

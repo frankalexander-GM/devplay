@@ -1,18 +1,4 @@
-/**
- * GET /api/devplay/realtime-token
- * Token firmado (HMAC-SHA256) pa' autenticar la conexión Socket.io contra el
- * mini-servicio de tiempo real 🔐.
- *
- * ¿Por qué? Antes el cliente mandaba su userId por el socket y el server lo
- * creía ciegamente — cualquiera podía hacerse pasar por otro usuario en el
- * chat mundial. Ahora el token lo firma el backend con un secreto compartido
- * (REALTIME_SECRET) y el realtime lo verifica en el handshake. Sin sesión no
- * hay token, y sin token no hay socket.
- *
- * Formato: <expMs>.<base64url(payload)>.<hmac>
- * payload: { uid, un } (userId, username) — expira en 30 minutos (el cliente
- * lo renueva automáticamente en cada reconexión).
- */
+
 
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
@@ -20,7 +6,7 @@ import { authOptions } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { createHmac } from 'crypto'
 
-const TOKEN_TTL_MS = 30 * 60 * 1000 // 30 minutos
+const TOKEN_TTL_MS = 30 * 60 * 1000
 
 function b64url(buf: Buffer | string): string {
   return Buffer.from(buf).toString('base64url')
@@ -32,7 +18,6 @@ export async function GET() {
     return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
   }
 
-  // Los invitados no participan del chat en tiempo real (son read-only)
   const user = await db.user.findUnique({
     where: { id: session.user.id },
     select: { id: true, username: true, isGuest: true },

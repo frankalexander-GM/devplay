@@ -1,11 +1,4 @@
-/**
- * ============================================================
- *  DEVPLAY — Capa de Servicios
- * ============================================================
- *  Cliente API que abstrae todas las llamadas al backend.
- *  Usa los tipos de dominio de src/types/devplay.ts
- * ============================================================
- */
+
 
 import type {
   AuthResponse,
@@ -39,9 +32,6 @@ async function fetchJson<T = any>(url: string, options?: RequestInit): Promise<T
   return res.json()
 }
 
-/**
- * Servicio de Autenticación
- */
 export const authService = {
   register: (data: { email: string; username: string; password: string; fullName?: string; age?: number; website?: string; role?: 'PLAYER' | 'DEV' }) =>
     fetchJson<AuthResponse>(`${API_BASE}/auth/register`, {
@@ -58,9 +48,6 @@ export const authService = {
   getSession: () => fetchJson<{ user: CurrentUser | null }>(`${API_BASE}/auth/session`),
 }
 
-/**
- * Servicio de Publicaciones (Posts / Betas / Streams)
- */
 export const postService = {
   list: (params?: { type?: string; authorId?: string; live?: boolean; media?: 'video' | 'image'; feed?: 'following' | 'news' | 'foryou' }) => {
     const q = new URLSearchParams()
@@ -85,7 +72,6 @@ export const postService = {
   edit: (id: string, content: string) =>
     fetchJson(`${API_BASE}/posts/${id}`, { method: 'PATCH', body: JSON.stringify({ content }) }),
 
-  // Comentarios
   getComments: (postId: string) =>
     fetchJson<{ comments: Comment[] }>(`${API_BASE}/posts/${postId}/comments`),
 
@@ -95,21 +81,18 @@ export const postService = {
       body: JSON.stringify({ content }),
     }),
 
-  // Likes
   like: (postId: string) =>
     fetchJson(`${API_BASE}/posts/${postId}/likes`, { method: 'POST' }),
 
   unlike: (postId: string) =>
     fetchJson(`${API_BASE}/posts/${postId}/likes`, { method: 'DELETE' }),
 
-  // Repost
   repost: (postId: string, content?: string) =>
     fetchJson<{ post: Post }>(`${API_BASE}/posts/${postId}/repost`, {
       method: 'POST',
       body: JSON.stringify({ content }),
     }),
 
-  // Bookmarks
   save: (postId: string) =>
     fetchJson(`${API_BASE}/posts/${postId}/bookmarks`, { method: 'POST' }),
 
@@ -119,14 +102,12 @@ export const postService = {
   getBookmarks: () =>
     fetchJson<{ posts: Post[] }>(`${API_BASE}/users/me/bookmarks`),
 
-  // Stats & Achievements
   getStats: () =>
     fetchJson<{ stats: any }>(`${API_BASE}/users/me/stats`),
 
   getAchievements: () =>
     fetchJson<{ achievements: any[]; totalUnlocked: number; total: number }>(`${API_BASE}/users/me/achievements`),
 
-  // Polls
   getPoll: (postId: string) =>
     fetchJson<{ poll: any }>(`${API_BASE}/posts/${postId}/poll`),
 
@@ -137,9 +118,6 @@ export const postService = {
     }),
 }
 
-/**
- * Servicio de Betas
- */
 export const betaService = {
   downloadUrl: (postId: string) => `${API_BASE}/betas/${postId}/download`,
 
@@ -150,9 +128,6 @@ export const betaService = {
     }),
 }
 
-/**
- * Servicio de Streams
- */
 export const streamService = {
   listLive: () => fetchJson<{ streams: Stream[] }>(`${API_BASE}/streams`),
 
@@ -162,9 +137,6 @@ export const streamService = {
   goOffline: () => fetchJson(`${API_BASE}/streams/go-offline`, { method: 'POST' }),
 }
 
-/**
- * Servicio de Usuarios y Perfil
- */
 export const userService = {
   get: (id: string) =>
     fetchJson<{ user: UserProfile; posts: Post[] }>(`${API_BASE}/users/${id}`),
@@ -182,9 +154,6 @@ export const userService = {
     }),
 }
 
-/**
- * Servicio de Descubrimiento
- */
 export const discoverService = {
   get: () =>
     fetchJson<{
@@ -196,9 +165,6 @@ export const discoverService = {
     }>(`${API_BASE}/discover`),
 }
 
-/**
- * Servicio de Follow
- */
 export const followService = {
   getStatus: (userId: string) =>
     fetchJson<{ following: boolean; followersCount: number; followingCount: number }>(
@@ -222,9 +188,6 @@ export const followService = {
     ),
 }
 
-/**
- * Servicio de Notificaciones
- */
 export const notificationService = {
   list: () =>
     fetchJson<{ notifications: NotificationItem[]; unread: number }>(`${API_BASE}/notifications`),
@@ -232,18 +195,15 @@ export const notificationService = {
   markRead: () => fetchJson(`${API_BASE}/notifications`, { method: 'PATCH' }),
 }
 
-/**
- * Servicio de Chat
- */
 export const chatService = {
   getMessages: () => fetchJson<{ messages: any[] }>(`${API_BASE}/chat`),
-  // Elimina un mensaje propio por id
+
   deleteMessage: (id: string) =>
     fetchJson<{ ok: boolean; deleted: number }>(`${API_BASE}/chat`, {
       method: 'DELETE',
       body: JSON.stringify({ id }),
     }),
-  // Elimina todos los mensajes propios de la sala
+
   deleteMyMessages: () =>
     fetchJson<{ ok: boolean; deleted: number }>(`${API_BASE}/chat`, {
       method: 'DELETE',
@@ -251,9 +211,6 @@ export const chatService = {
     }),
 }
 
-/**
- * Servicio de Upload
- */
 export const uploadService = {
   upload: async (file: File, kind: 'media' | 'beta' | 'avatar' = 'media'): Promise<UploadResult> => {
     const formData = new FormData()
@@ -272,9 +229,6 @@ export const uploadService = {
   },
 }
 
-/**
- * Servicio de Tienda (Store)
- */
 export const storeService = {
   getItems: () =>
     fetchJson<{ items: StoreItem[]; grouped: Record<string, StoreItem[]> }>(`${API_BASE}/store/items`),
@@ -291,10 +245,6 @@ export const storeService = {
   getBalance: () =>
     fetchJson<{ balance: number; transactions: DevCoinTransaction[] }>(`${API_BASE}/store/balance`),
 }
-
-/* ============================================================
-   dmService — mensajería privada 💬
-   ============================================================ */
 
 export interface DMPeer {
   id: string

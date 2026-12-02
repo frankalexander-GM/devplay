@@ -1,8 +1,4 @@
 #!/bin/bash
-# Radios editoriales: esquinas casi rectas estilo imprenta
-# rounded-3xl/2xl→lg · rounded-xl→md (tokens = 0.125–0.25rem)
-# Botones btn-gradient y buscador: rounded-full→rounded-sm (esquinas vivas)
-# Los avatares, dots y badges circulares NO se tocan.
 
 cd /home/z/my-project
 

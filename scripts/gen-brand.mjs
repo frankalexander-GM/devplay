@@ -1,9 +1,4 @@
-/**
- * Genera los nuevos assets de marca DevPlay 🎨
- * Identidad: Terracota & Crema 70s (crema #F6EFDE, terracota #C05B2E, espresso #40302A)
- *   1. Mascota (logo + avatar): sujeto encapuchado con cara de mando, estilo 70s
- *   2. Banner ilustrado: sol retro, arcoíris 70s, TV vintage — SIN texto (se agrega con PIL)
- */
+
 import ZAI from 'z-ai-web-dev-sdk'
 import fs from 'node:fs'
 

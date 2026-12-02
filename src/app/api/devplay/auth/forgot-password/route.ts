@@ -9,12 +9,8 @@ const schema = z.object({
   email: z.string().email(),
 })
 
-// POST /api/devplay/auth/forgot-password
-// Paso 1 de la recuperación 🔑: envía un CÓDIGO real de 6 dígitos al correo
-// (10 min de validez, un solo uso, antispam 5 códigos/15 min).
-// La contraseña nueva se guarda en /reset-password con { email, code, password }.
 export async function POST(req: NextRequest) {
-  // Anti-abuso 🛡️: máx. 5 solicitudes por IP cada minuto (evita bombardeo de correos)
+
   const rl = rateLimit(req, 'forgot-password', 5, 60_000)
   if (!rl.ok) return tooMany(rl.retryAfter)
 
@@ -31,7 +27,6 @@ export async function POST(req: NextRequest) {
     select: { id: true, username: true, isGuest: true, passwordHash: true },
   })
 
-  // Por seguridad, siempre devolvemos success (no revelar si el email existe)
   if (!user || user.isGuest || !user.passwordHash) {
     return NextResponse.json({
       ok: true,
@@ -39,7 +34,6 @@ export async function POST(req: NextRequest) {
     })
   }
 
-  // Genera y envía el código real (puede lanzar TOO_MANY_CODES por antispam)
   let code: string
   try {
     code = await createLoginCode(user.id)
@@ -66,7 +60,7 @@ export async function POST(req: NextRequest) {
     ok: true,
     message: 'Si el email existe, recibirás un código de recuperación',
     sentTo: maskEmail(email),
-    // Solo en modo demo (sin SMTP): el código vuelve para poder probar
+
     demoCode: !sent && process.env.NODE_ENV === 'development' ? code : undefined,
   })
 }

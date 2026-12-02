@@ -1,6 +1,5 @@
 #!/bin/bash
-# 🖼️ Búsqueda de imágenes para los juegos nuevos (3 tandas en paralelo)
-# Cada búsqueda devuelve 5 imágenes OSS estables → cover = [0], capturas = [1..3]
+
 set -e
 cd /home/z/my-project
 DIR=scripts/tmp/imgsearch

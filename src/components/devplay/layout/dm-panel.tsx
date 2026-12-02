@@ -1,13 +1,5 @@
 'use client'
 
-/**
- * DMView — mensajería privada de DevPlay 💬
- * Dos modos dentro del mismo panel:
- *  - Lista de conversaciones (con no-leídos y último mensaje)
- *  - Hilo con un usuario (burbujas, envío en vivo por socket)
- * Estética retro Terracota & Crema, hermana del Chat Mundial.
- */
-
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Input } from '@/components/ui/input'
@@ -40,7 +32,6 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
 
   const canDM = !!user && !isGuest
 
-  /* ===== Lista de conversaciones ===== */
   const loadList = useCallback(async () => {
     if (!canDM) { setListLoading(false); return }
     try {
@@ -49,7 +40,7 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
       const total = res.conversations.reduce((acc, c) => acc + c.unread, 0)
       useUIStore.getState().setDMUnread(total)
     } catch {
-      // silencioso: la lista se reintenta al volver al panel
+
     } finally {
       setListLoading(false)
     }
@@ -57,13 +48,12 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
 
   useEffect(() => { loadList() }, [loadList])
 
-  /* ===== Hilo de conversación ===== */
   const openThread = useCallback(async (peerId: string) => {
     setThreadLoading(true)
     try {
       const res = await dmService.thread(peerId)
       setThread({ peer: res.peer, messages: res.messages })
-      // al abrir el hilo, sus no-leídos pasan a leídos
+
       const fresh = await dmService.list()
       const total = fresh.conversations.reduce((acc, c) => acc + c.unread, 0)
       useUIStore.getState().setDMUnread(total)
@@ -81,7 +71,6 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
     else setThread(null)
   }, [dmPeerId, openThread])
 
-  /* ===== Entrega en vivo por socket ===== */
   useEffect(() => {
     if (!socket || !canDM) return
     const onDMNew = (msg: DMMessage) => {
@@ -90,7 +79,7 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
       const s = useUIStore.getState()
       const inThread = s.dmPeerId === msg.senderId
       if (inThread) {
-        // llega al hilo abierto: agregar + marcar leído refrescando el hilo
+
         setThread((prev) =>
           prev && msg.senderId === prev.peer.id
             ? { ...prev, messages: [...prev.messages.filter((m) => m.id !== msg.id), msg] }
@@ -98,14 +87,13 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
         )
         dmService.thread(msg.senderId).then(() => {}).catch(() => {})
       }
-      // badge y aviso los maneja ChatPanel; aquí solo sincronizamos la lista
+
       loadList()
     }
     socket.on('dm:new', onDMNew)
     return () => { socket.off('dm:new', onDMNew) }
   }, [socket, canDM, user?.id, loadList])
 
-  /* ===== Enviar ===== */
   async function handleSend(e: React.FormEvent) {
     e.preventDefault()
     const content = input.trim()
@@ -125,7 +113,6 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
     }
   }
 
-  // auto-scroll del hilo
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
@@ -134,7 +121,6 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
 
   const isFull = variant === 'fullview'
 
-  /* ===== Invitados / sin cuenta ===== */
   if (!canDM) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center text-center px-6 gap-3">
@@ -155,11 +141,10 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
     )
   }
 
-  /* ===== Hilo abierto ===== */
   if (dmPeerId) {
     return (
       <div className="flex flex-1 flex-col min-h-0">
-        {/* Cabecera del hilo */}
+        { }
         <div className="flex items-center gap-2 border-b border-border/40 px-3 py-2 shrink-0">
           <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0 rounded-sm" onClick={() => setDMPeer(null)} title="Volver a conversaciones">
             <ArrowLeft className="h-4 w-4" />
@@ -177,7 +162,7 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
           ) : null}
         </div>
 
-        {/* Mensajes */}
+        { }
         <div ref={scrollRef} className="custom-scroll paper-dots flex-1 overflow-y-auto p-3 space-y-2.5 min-h-0">
           {threadLoading && !thread ? (
             <div className="flex h-full items-center justify-center">
@@ -221,7 +206,7 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
           )}
         </div>
 
-        {/* Input */}
+        { }
         <div className="glass-strong border-t border-border/50 p-2.5 shrink-0">
           <form onSubmit={handleSend} className="flex gap-2">
             <Input
@@ -246,7 +231,6 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
     )
   }
 
-  /* ===== Lista de conversaciones ===== */
   return (
     <div className="flex flex-1 flex-col min-h-0">
       <div className={cn('custom-scroll flex-1 overflow-y-auto p-3 space-y-2 min-h-0', isFull && 'p-4')}>
@@ -301,7 +285,6 @@ export function DMView({ variant = 'sidebar' }: DMViewProps) {
   )
 }
 
-// Animación de entrada reutilizable para las transiciones de pestañas
 export function DMTabFade({ children }: { children: React.ReactNode }) {
   return (
     <AnimatePresence mode="wait">

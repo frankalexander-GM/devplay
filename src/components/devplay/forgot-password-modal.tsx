@@ -11,12 +11,6 @@ import {
   Mail, Loader2, ArrowLeft, CheckCircle2, Eye, EyeOff, Shield, Lock,
 } from 'lucide-react'
 
-/**
- * Recuperación de contraseña 🔑 — flujo con CÓDIGO real de 6 dígitos:
- *   1. Email → se envía el código al correo (SMTP real)
- *   2. Código + nueva contraseña → se restablece
- *   3. Pantalla de éxito
- */
 export function ForgotPasswordModal({
   open,
   onClose,
@@ -192,7 +186,7 @@ export function ForgotPasswordModal({
                 </div>
 
                 <form onSubmit={handleResetSubmit} className="space-y-4">
-                  {/* Código */}
+                  { }
                   <div className="space-y-1.5">
                     <Label className="text-xs font-semibold">Código de recuperación</Label>
                     <div className="relative">
@@ -209,7 +203,7 @@ export function ForgotPasswordModal({
                     </div>
                   </div>
 
-                  {/* Nueva contraseña */}
+                  { }
                   <div className="space-y-1.5">
                     <Label className="text-xs font-semibold">Nueva contraseña</Label>
                     <div className="relative">
@@ -234,7 +228,7 @@ export function ForgotPasswordModal({
                     </div>
                   </div>
 
-                  {/* Confirmar */}
+                  { }
                   <div className="space-y-1.5">
                     <Label className="text-xs font-semibold">Confirmar contraseña</Label>
                     <div className="relative">
@@ -300,7 +294,6 @@ export function ForgotPasswordModal({
   )
 }
 
-// ===== Modal de Restablecer Contraseña (por enlace antiguo /?reset=token) =====
 export function ResetPasswordModal({
   open,
   token,

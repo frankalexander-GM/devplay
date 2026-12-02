@@ -39,13 +39,12 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
   const [input, setInput] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  // ===== 🔔 DM en vivo: badge de no leídos + aviso amable =====
   useEffect(() => {
     if (!socket) return
     const onDMNew = (m: any) => {
       if (m?.recipientId !== user?.id) return
       const s = useUIStore.getState()
-      if (s.chatTab === 'dm' && s.dmPeerId === m.senderId) return // ya lo está leyendo
+      if (s.chatTab === 'dm' && s.dmPeerId === m.senderId) return
       s.setDMUnread(s.dmUnread + 1)
       toast(`${m.sender?.username ?? 'Un dev'} te escribió 💬`, {
         description: String(m.content ?? '').slice(0, 60),
@@ -55,7 +54,6 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     return () => { socket.off('dm:new', onDMNew) }
   }, [socket, user?.id])
 
-  // ===== Antiflood: 5 segundos entre mensajes =====
   const [cooldown, setCooldown] = useState(0)
   useEffect(() => {
     if (cooldown <= 0) return
@@ -64,8 +62,6 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     }, 1000)
     return () => clearInterval(t)
   }, [cooldown])
-
-  // Privacidad de la sala 🤫: ya NO se muestra quién está en el chat mundial
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -96,7 +92,6 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
 
   const isFull = variant === 'fullview'
 
-  // ===== Acciones del menú de opciones =====
   const handleDeleteMessage = async (id: string) => {
     const ok = await deleteMessage(id)
     if (ok) toast.success('Mensaje eliminado')
@@ -114,7 +109,6 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     else toast.info('No tenías mensajes en la sala')
   }
 
-  /* ===== Zona de mensajes (compartida) ===== */
   const messagesArea = (
     <div
       ref={scrollRef}
@@ -139,7 +133,6 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     </div>
   )
 
-  /* ===== Fila de emojis rápidos ===== */
   const emojiRow = canChat ? (
     <div className="flex items-center gap-1 border-t border-border/40 px-3 py-1.5 bg-secondary/30">
       <span className="label-caps !text-[8px] mr-1 opacity-70 shrink-0">Rápido</span>
@@ -162,7 +155,6 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     </div>
   ) : null
 
-  /* ===== Input / CTA de invitado ===== */
   const inputArea = (
     <div className="glass-strong border-t border-border/50 p-2.5">
       {canChat ? (
@@ -209,10 +201,9 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     </div>
   )
 
-  /* ===== Contenido lateral (drawer + panel desktop) ===== */
   const chatContent = (
     <div className="flex h-full flex-col">
-      {/* Header — cabecera editorial */}
+      { }
       <div className="glass-strong border-b border-border/50 px-3 pt-3 pb-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -246,7 +237,7 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
           </div>
         </div>
 
-        {/* Tabs: Mundial / Privados */}
+        { }
         <div className="mt-2.5 grid grid-cols-2 gap-1 rounded-md bg-secondary/50 p-1">
           <TabButton active={chatTab === 'world'} onClick={() => setChatTab('world')} icon={<Globe className="h-3 w-3" />} label={t('Mundial')} />
           <TabButton active={chatTab === 'dm'} onClick={() => setChatTab('dm')} icon={<Mail className="h-3 w-3" />} label={t('Privados')} badge={dmUnread} />
@@ -265,14 +256,10 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     </div>
   )
 
-  /* ============================================================
-     VISTA COMPLETA (página Chat Mundial)
-     Cabecera de gaceta + sala enmarcada + columna lateral + teletipo
-     ============================================================ */
   if (isFull) {
     return (
       <div className="space-y-5">
-        {/* ===== Masthead de la gaceta ===== */}
+        { }
         <header className="relative text-center pt-2 pb-1">
           <p className="label-caps opacity-80">
             {chatTab === 'world' ? 'La plaza pública · Edición continua' : 'Solo para ti y tu contacto 🔒'}
@@ -296,9 +283,9 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
         </header>
 
         <div className="grid lg:grid-cols-[1fr_17rem] gap-4 items-start">
-          {/* ===== Sala de chat enmarcada ===== */}
+          { }
           <div className="glass-card frame-double flex h-[calc(100vh-19rem)] min-h-[26rem] max-h-[46rem] flex-col overflow-hidden">
-            {/* Barra superior fina de la sala */}
+            { }
             <div className="glass-strong border-b border-border/50 px-4 py-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <span className={cn('h-2 w-2 rounded-full shrink-0', isConnected ? 'bg-olive-400 live-pulse' : 'bg-muted-foreground/50')} />
@@ -307,7 +294,7 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
                 </span>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
-                {/* Tabs: Mundial / Privados */}
+                { }
                 <div className="grid grid-cols-2 gap-1 rounded-md bg-secondary/50 p-1">
                   <TabButton active={chatTab === 'world'} onClick={() => setChatTab('world')} icon={<Globe className="h-3 w-3" />} label="Mundial" />
                   <TabButton active={chatTab === 'dm'} onClick={() => setChatTab('dm')} icon={<Mail className="h-3 w-3" />} label="Privados" badge={dmUnread} />
@@ -334,9 +321,9 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
             )}
           </div>
 
-          {/* ===== Columna lateral de la sala ===== */}
+          { }
           <div className="hidden lg:flex flex-col gap-4">
-            {/* Reglas del club */}
+            { }
             <div className="glass-card frame-double p-4">
               <div className="flex items-center gap-2 mb-3">
                 <ScrollText className="h-3.5 w-3.5 text-primary" />
@@ -358,7 +345,7 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
               </ol>
             </div>
 
-            {/* Sello de la plaza — decoración de goma */}
+            { }
             <div className="flex justify-center py-1">
               <div className="stamp-rubber flex h-28 w-28 flex-col items-center justify-center text-center gap-0.5 select-none">
                 <span className="label-caps !text-[7px] !tracking-[0.2em]">Plaza</span>
@@ -368,7 +355,7 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
               </div>
             </div>
 
-            {/* Espacio de patrocinador 📢 */}
+            { }
             <AdSlot />
 
             <p className="text-center text-xs text-muted-foreground italic leading-relaxed px-2">
@@ -377,7 +364,7 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
           </div>
         </div>
 
-        {/* ===== Temas de hoy ===== */}
+        { }
         <div className="text-center">
           <p className="label-caps mb-2.5">Temas de hoy en la plaza</p>
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -395,9 +382,6 @@ export function ChatPanel({ variant = 'sidebar' }: ChatPanelProps) {
     )
   }
 
-  /* ============================================================
-     Panel lateral (desktop) + drawer (móvil)
-     ============================================================ */
   return (
     <>
       <aside
@@ -459,7 +443,7 @@ function ChatBubble({ msg, isMine, onDelete }: { msg: ChatMessage; isMine: boole
           </span>
           <TimeAgo date={msg.createdAt} className="text-[10px]" />
         </div>
-        {/* Burbuja — cuadrada vintage, terracota para mí */}
+        { }
         <div
           className={cn(
             'inline-block w-fit max-w-full rounded-sm px-2.5 py-1.5 border',
@@ -474,7 +458,7 @@ function ChatBubble({ msg, isMine, onDelete }: { msg: ChatMessage; isMine: boole
         </div>
       </div>
 
-      {/* 3 puntos — solo visibles al hover */}
+      { }
       <button
         onClick={() => setMenuOpen(!menuOpen)}
         className={cn(
@@ -486,7 +470,7 @@ function ChatBubble({ msg, isMine, onDelete }: { msg: ChatMessage; isMine: boole
         <MoreVerticalIcon />
       </button>
 
-      {/* Menu desplegable */}
+      { }
       <AnimatePresence>
         {menuOpen && (
           <>
@@ -597,7 +581,6 @@ function MoreVerticalIcon() {
   )
 }
 
-// ===== Botón de pestaña (Mundial / Privados) =====
 function TabButton({ active, onClick, icon, label, badge }: {
   active: boolean
   onClick: () => void
@@ -628,7 +611,6 @@ function TabButton({ active, onClick, icon, label, badge }: {
   )
 }
 
-// ===== Menú de opciones del Chat Mundial (⋯) =====
 function ChatOptionsMenu({
   isFull,
   canChat,

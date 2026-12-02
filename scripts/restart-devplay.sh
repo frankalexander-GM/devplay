@@ -1,23 +1,14 @@
 #!/usr/bin/env bash
-# ============================================================
-# DevPlay · Reinicio completo con Supabase 🐘
-# Uso:  bash scripts/restart-devplay.sh
-#
-# ⚠️ IMPORTANTE: este entorno (sandbox) exporta DATABASE_URL=file:...
-#    globalmente y pisa el .env. Por eso SIEMPRE se pasa la URL de
-#    Supabase inline al arrancar ambos servicios.
-# ============================================================
+
 set -e
 cd "$(dirname "$0")/.."
 
-# ⚠️ La URL de Supabase vive SOLO en el .env (nunca hardcodeada aquí).
 SUPA_URL=$(grep -E '^DATABASE_URL=' .env | head -1 | cut -d= -f2-)
 if [ -z "$SUPA_URL" ]; then
   echo "❌ No hay DATABASE_URL en .env — restauralo antes de reiniciar (ver worklog, trampa #2)"
   exit 1
 fi
 
-# Secretos de seguridad (tarea 33) — se leen del .env del repo si existen
 NA_SECRET=$(grep -E '^NEXTAUTH_SECRET=' .env | head -1 | cut -d= -f2-)
 RT_SECRET=$(grep -E '^REALTIME_SECRET=' .env | head -1 | cut -d= -f2-)
 

@@ -86,7 +86,7 @@ export function Sidebar() {
 
       <div className="my-2 h-px bg-border" />
 
-      {/* User card */}
+      { }
       {user ? (
         <button
           onClick={() => openProfile(user.id)}

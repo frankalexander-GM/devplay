@@ -56,7 +56,7 @@ export function BlockConfirmDialog({
             exit={{ opacity: 0, scale: 0.95 }}
             className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm glass-strong rounded-lg border border-border/50 shadow-xl overflow-hidden"
           >
-            {/* Header */}
+            { }
             <div className="p-5 text-center">
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/20">
                 <AlertTriangle className="h-7 w-7 text-red-500" />
@@ -67,7 +67,7 @@ export function BlockConfirmDialog({
                 ni enviarte solicitudes de seguimiento.
               </p>
 
-              {/* User preview */}
+              { }
               <div className="flex items-center gap-3 rounded-md glass p-3 mb-4">
                 <UserAvatar username={username} avatar={avatar} size="md" />
                 <div className="min-w-0 flex-1 text-left">
@@ -78,7 +78,7 @@ export function BlockConfirmDialog({
               </div>
             </div>
 
-            {/* Actions */}
+            { }
             <div className="flex gap-2 p-4 border-t border-border/50">
               <Button variant="outline" onClick={onClose} className="rounded-full flex-1">
                 Cancelar
@@ -99,7 +99,6 @@ export function BlockConfirmDialog({
   )
 }
 
-// ===== Modal de confirmación para DESBLOQUEAR =====
 export function UnblockConfirmDialog({
   open,
   onClose,

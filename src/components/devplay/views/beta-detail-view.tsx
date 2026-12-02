@@ -74,8 +74,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
 
   const statusMeta = getBetaStatusMeta(beta.betaStatus)
   const screenshots = beta.screenshots ?? []
-  // Algunas betas tienen cientos de capturas: se muestran 6 en grande y el
-  // resto tras un botón (evita un scroll infinito dentro del detalle).
+
   const SHOWN_SHOTS = 6
   const visibleShots = showAllShots ? screenshots : screenshots.slice(0, SHOWN_SHOTS)
   const comments = commentsData?.comments ?? []
@@ -93,7 +92,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
   }
 
   async function handleDownload() {
-    // Abrir el modal de descarga (estilo itch.io pero más simple)
+
     setShowDownload(true)
   }
 
@@ -125,7 +124,6 @@ export function BetaDetailView({ postId }: { postId: string }) {
     }
   }
 
-  // Development timeline
   const timelineSteps = [
     { id: 'coming_soon', label: 'Anunciado', icon: Megaphone },
     { id: 'alpha', label: 'Alpha', icon: FlaskConical },
@@ -138,11 +136,11 @@ export function BetaDetailView({ postId }: { postId: string }) {
 
   return (
     <div className="flex flex-col max-h-[90vh] overflow-hidden">
-      {/* ===== Scrollable content ===== */}
+      { }
       <div className="flex-1 overflow-y-auto custom-scroll">
-        {/* ===== HERO ===== */}
+        { }
         <div className="relative">
-          {/* Cover background */}
+          { }
           <div className={cn('h-48 sm:h-64 relative overflow-hidden bg-gradient-to-br', statusMeta.color)}>
             {beta.coverImage ? (
               <img src={beta.coverImage} alt={beta.title} className="absolute inset-0 w-full h-full object-contain p-3" />
@@ -154,7 +152,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent" />
           </div>
 
-          {/* Close button */}
+          { }
           <button
             onClick={() => useUIStore.getState().closePostDetail()}
             className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 backdrop-blur text-white hover:bg-black/70 transition"
@@ -162,7 +160,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
             <X className="h-5 w-5" />
           </button>
 
-          {/* Title overlay */}
+          { }
           <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
             <div className="flex items-center gap-2 mb-1">
               <BetaStatusBadge status={beta.betaStatus} />
@@ -187,7 +185,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </div>
         </div>
 
-        {/* ===== Action buttons ===== */}
+        { }
         <div className="flex gap-2 p-4 border-b border-border/40">
           {user?.id === post.author.id && (
             <Button
@@ -236,7 +234,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </Button>
         </div>
 
-        {/* ===== Meta info ===== */}
+        { }
         <div className="px-4 py-3 flex flex-wrap gap-2 border-b border-border/40">
           {beta.genre && (
             <span className="rounded-full bg-wine-100 px-2.5 py-1 text-[10px] font-medium text-wine-700 dark:bg-wine-500/20 dark:text-wine-300">
@@ -262,7 +260,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </span>
         </div>
 
-        {/* ===== Tags ===== */}
+        { }
         {beta.tags && beta.tags.length > 0 && (
           <div className="px-4 py-3 flex flex-wrap gap-1 border-b border-border/40">
             {beta.tags.map(t => (
@@ -273,7 +271,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </div>
         )}
 
-        {/* ===== Description ===== */}
+        { }
         {beta.description && (
           <div className="px-4 py-3 border-b border-border/40">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Descripción</h3>
@@ -281,7 +279,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </div>
         )}
 
-        {/* ===== Screenshots gallery — capturas GRANDES y completas (estilo itch.io), nada recortado ===== */}
+        { }
         {screenshots.length > 0 && (
           <div className="px-4 py-3 border-b border-border/40">
             <div className="flex items-center justify-between mb-2">
@@ -303,7 +301,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
                     className="w-full max-h-[460px] object-contain bg-black/[0.04] transition-transform duration-200 group-hover:scale-[1.01]"
                     loading="lazy"
                   />
-                  {/* Número de captura en la esquina */}
+                  { }
                   <span className="absolute top-2 left-2 rounded-full bg-black/50 backdrop-blur px-2 py-0.5 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition">
                     {idx + 1} / {screenshots.length}
                   </span>
@@ -323,7 +321,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </div>
         )}
 
-        {/* ===== Development timeline ===== */}
+        { }
         <div className="px-4 py-3 border-b border-border/40">
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">Cronología del desarrollo</h3>
           <div className="flex items-center justify-between gap-1">
@@ -355,7 +353,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </div>
         </div>
 
-        {/* ===== Technical info ===== */}
+        { }
         {(beta.requirements || beta.installInstructions) && (
           <div className="px-4 py-3 border-b border-border/40 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
@@ -376,7 +374,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </div>
         )}
 
-        {/* ===== Changelog ===== */}
+        { }
         {beta.changelog && (
           <div className="px-4 py-3 border-b border-border/40">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5 flex items-center gap-1">
@@ -386,14 +384,14 @@ export function BetaDetailView({ postId }: { postId: string }) {
           </div>
         )}
 
-        {/* ===== Comments ===== */}
+        { }
         <div className="px-4 py-3">
           <h3 className="flex items-center gap-2 mb-3 font-semibold text-sm">
             <MessageCircle className="h-4 w-4" />
             Comentarios ({comments.length})
           </h3>
 
-          {/* Comment list */}
+          { }
           <div className="space-y-2.5 mb-3">
             {comments.length === 0 ? (
               <p className="text-center text-sm text-muted-foreground py-4">Sé el primero en comentar</p>
@@ -422,7 +420,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
             )}
           </div>
 
-          {/* Comment input */}
+          { }
           {canInteract ? (
             <form onSubmit={handleComment} className="flex gap-2">
               <UserAvatar username={user!.username} avatar={user!.avatar} size="sm" className="shrink-0" />
@@ -445,7 +443,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
         </div>
       </div>
 
-      {/* ===== Share Modal ===== */}
+      { }
       <ShareModal
         open={showShare}
         onClose={() => setShowShare(false)}
@@ -454,7 +452,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
         postContent={beta.title}
       />
 
-      {/* ===== Edit Modal ===== */}
+      { }
       <EditBetaModal
         open={showEdit}
         onClose={() => setShowEdit(false)}
@@ -463,7 +461,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
         authorId={post.author.id}
       />
 
-      {/* ===== Download Modal (estilo itch.io) ===== */}
+      { }
       <DownloadBetaModal
         open={showDownload}
         onClose={() => setShowDownload(false)}
@@ -472,7 +470,7 @@ export function BetaDetailView({ postId }: { postId: string }) {
         authorName={post.author.username}
       />
 
-      {/* ===== Lightbox ===== */}
+      { }
       <AnimatePresence mode="wait">
         {lightbox && (
           <motion.div

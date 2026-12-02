@@ -1,11 +1,11 @@
-// QA blindaje: conectar al realtime SIN token → debe ser rechazado
+
 import { io } from 'socket.io-client'
 
 const socket = io('http://localhost:3003', {
   path: '/',
   transports: ['websocket', 'polling'],
   timeout: 8000,
-  auth: { token: '' }, // sin token (simula atacante)
+  auth: { token: '' },
 })
 
 const timer = setTimeout(() => {

@@ -27,7 +27,6 @@ export async function POST(
   })
   if (existing) return NextResponse.json({ liked: true })
 
-  // Verificar bloqueo
   const post = await db.post.findUnique({ where: { id }, select: { authorId: true } })
   if (!post) return NextResponse.json({ error: 'Post no encontrado' }, { status: 404 })
 
@@ -45,7 +44,6 @@ export async function POST(
 
   await db.like.create({ data: { postId: id, userId } })
 
-  // notification
   if (post.authorId !== userId) {
     const author = await db.user.findUnique({ where: { id: userId }, select: { username: true } })
     if (author) {

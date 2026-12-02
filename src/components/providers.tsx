@@ -10,9 +10,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
       new QueryClient({
         defaultOptions: {
           queries: {
-            // Cache más agresivo para reducir requests
-            staleTime: 5 * 60 * 1000, // 5 minutos
-            gcTime: 10 * 60 * 1000, // 10 minutos en cache
+
+            staleTime: 5 * 60 * 1000,
+            gcTime: 10 * 60 * 1000,
             refetchOnWindowFocus: false,
             refetchOnMount: false,
             refetchOnReconnect: false,

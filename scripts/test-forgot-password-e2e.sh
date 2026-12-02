@@ -1,12 +1,5 @@
 #!/bin/bash
-# ============================================================
-# Prueba E2E REAL de recuperación de contraseña 🔑
-#   1. Registra cuenta QA (frankalexander064+recup@gmail.com → alias Gmail)
-#   2. Pide código de recuperación (forgot-password) → SMTP real
-#   3. Lee el código REAL de la bandeja vía IMAP
-#   4. Restablece la contraseña (reset-password)
-#   5. Comprueba: contraseña VIEJA rechazada, NUEVA aceptada
-# ============================================================
+
 set -u
 BASE="http://localhost:3000/api/devplay/auth"
 QA_EMAIL="frankalexander064+recup@gmail.com"
@@ -16,7 +9,6 @@ NEW_PASS="qaNueva456"
 
 step() { echo; echo "==> $1"; }
 
-# ---------- helper IMAP con reintentos (el correo tarda en llegar) ----------
 leer_codigo() {
   for i in 1 2 3 4 5 6; do
     out=$(cd /home/z/my-project/scripts/imap && bun get-code.mjs "+recup" 2>/dev/null)

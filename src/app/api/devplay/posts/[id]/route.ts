@@ -42,7 +42,6 @@ export async function GET(
 
   if (!post) return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
 
-  // Votos del viewer en la encuesta del post (si hay)
   let userPollVotes: string[] = []
   if (viewerId && post.poll) {
     const votes = await db.pollVote.findMany({

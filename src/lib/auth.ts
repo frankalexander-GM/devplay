@@ -23,14 +23,12 @@ export const authOptions: NextAuthOptions = {
         if (!user || user.isGuest) return null
         if (!user.passwordHash) return null
 
-        // ===== Camino 1: código de acceso enviado por correo 🔐 =====
         if (credentials.code) {
           const ok = await verifyLoginCode(user.id, credentials.code)
           if (!ok) return null
           return { id: user.id, email: user.email, name: user.username }
         }
 
-        // ===== Camino 2: contraseña clásica =====
         if (!credentials.password) return null
         const valid = await bcrypt.compare(credentials.password, user.passwordHash)
         if (!valid) return null

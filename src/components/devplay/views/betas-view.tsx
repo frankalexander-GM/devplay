@@ -35,10 +35,8 @@ export function BetasView() {
     refetchInterval: false,
   })
 
-  // Orden editorial: juegos con GIF de primeros, luego los de más capturas
   const allBetas = orderBetasByRichness(data?.posts ?? [], (p) => p.beta)
 
-  // Apply filters
   const filtered = allBetas.filter(post => {
     const beta = post.beta
     if (!beta) return false
@@ -67,7 +65,7 @@ export function BetasView() {
 
   return (
     <div className="space-y-4 pb-8">
-      {/* Header */}
+      { }
       <div className="text-center">
         <h1 className="text-2xl sm:text-3xl font-bold gradient-text-peach flex items-center justify-center gap-2">
           <Gamepad2 className="h-7 w-7" />
@@ -78,7 +76,7 @@ export function BetasView() {
         </p>
       </div>
 
-      {/* Search + Filters toggle */}
+      { }
       <div className="flex gap-2">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -109,7 +107,7 @@ export function BetasView() {
         </Button>
       </div>
 
-      {/* Filters panel */}
+      { }
       {showFilters && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}
@@ -117,7 +115,7 @@ export function BetasView() {
           exit={{ opacity: 0, height: 0 }}
           className="glass-card p-4 space-y-3 overflow-hidden"
         >
-          {/* Status filter */}
+          { }
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Estado</p>
             <div className="flex flex-wrap gap-1.5">
@@ -133,7 +131,7 @@ export function BetasView() {
             </div>
           </div>
 
-          {/* Genre filter */}
+          { }
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Género</p>
             <div className="flex flex-wrap gap-1.5">
@@ -144,7 +142,7 @@ export function BetasView() {
             </div>
           </div>
 
-          {/* Platform filter */}
+          { }
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Plataforma</p>
             <div className="flex flex-wrap gap-1.5">
@@ -163,7 +161,7 @@ export function BetasView() {
         </motion.div>
       )}
 
-      {/* Grid de betas */}
+      { }
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {[1,2,3,4,5,6].map(i => <Skeleton key={i} className="h-64 rounded-md" />)}
@@ -195,7 +193,7 @@ export function BetasView() {
                 transition={{ delay: i * 0.04 }}
                 className="glass-card overflow-hidden"
               >
-                {/* Cover */}
+                { }
                 <div
                   className={cn('aspect-video relative overflow-hidden bg-gradient-to-br cursor-pointer', statusMeta.color)}
                   onClick={() => openPostDetail(post.id)}
@@ -220,9 +218,9 @@ export function BetasView() {
                   )}
                 </div>
 
-                {/* Info */}
+                { }
                 <div className="p-4">
-                  {/* Title + author */}
+                  { }
                   <div className="flex items-start gap-2 mb-2">
                     <div className="min-w-0 flex-1" onClick={() => openPostDetail(post.id)}>
                       <h3 className="font-bold text-base truncate cursor-pointer hover:underline">{beta.title}</h3>
@@ -233,10 +231,10 @@ export function BetasView() {
                     </div>
                   </div>
 
-                  {/* Description */}
+                  { }
                   <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{beta.description}</p>
 
-                  {/* Screenshots gallery (horizontal scroll like Play Store) */}
+                  { }
                   {screenshots.length > 0 && (
                     <div className="mb-3">
                       <div className="flex gap-2 overflow-x-auto custom-scroll pb-1 -mx-1 px-1">
@@ -253,7 +251,7 @@ export function BetasView() {
                     </div>
                   )}
 
-                  {/* Meta */}
+                  { }
                   <div className="flex flex-wrap items-center gap-1.5 mb-3 text-[10px]">
                     {beta.genre && (
                       <span className="rounded-full bg-wine-100 px-2 py-0.5 font-medium text-wine-700 dark:bg-wine-500/20 dark:text-wine-300">
@@ -270,7 +268,7 @@ export function BetasView() {
                     ))}
                   </div>
 
-                  {/* Stats + button */}
+                  { }
                   <div className="flex items-center gap-3 text-[10px] text-muted-foreground mb-3">
                     <span className="flex items-center gap-0.5">
                       <Download className="h-3 w-3" /> {beta.downloads} descargas
@@ -280,7 +278,7 @@ export function BetasView() {
                     </span>
                   </div>
 
-                  {/* Ver detalles button */}
+                  { }
                   <Button
                     size="sm"
                     className="btn-gradient-beta w-full rounded-sm gap-1.5"
@@ -296,7 +294,7 @@ export function BetasView() {
         </div>
       )}
 
-      {/* Lightbox para capturas */}
+      { }
       <AnimatePresence>
         {lightbox && (
           <motion.div
@@ -313,7 +311,7 @@ export function BetasView() {
               <X className="h-5 w-5" />
             </button>
 
-            {/* Navigation arrows */}
+            { }
             {lightbox.urls.length > 1 && (
               <>
                 <button

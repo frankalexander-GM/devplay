@@ -11,10 +11,6 @@ async function getViewerId(req: NextRequest): Promise<string | null> {
   return req.cookies.get('devplay-guest-id')?.value ?? null
 }
 
-/**
- * GET /api/devplay/store/balance
- * Devuelve el balance de DevCoins del usuario + transacciones recientes.
- */
 export async function GET(req: NextRequest) {
   const userId = await getViewerId(req)
   if (!userId) {

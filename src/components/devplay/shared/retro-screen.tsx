@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import type { LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-// Partículas pixel: configuración estable calculada una sola vez (CSS puro)
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
   id: i,
   left: `${(i * 61) % 100}%`,
@@ -14,11 +13,6 @@ const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
   duration: `${(7 + (i % 5) * 1.4).toFixed(1)}s`,
 }))
 
-/**
- * RetroScreen 🌅 — pantalla retro compartida para situaciones de sistema:
- * 404, error inesperado y "sin conexión". Atardecer 70s (sol con ranuras),
- * partículas flotantes y scanlines CRT. Estética Terracota & Crema.
- */
 export function RetroScreen({
   icon: Icon,
   badge,
@@ -34,7 +28,7 @@ export function RetroScreen({
   message: string
   actions?: React.ReactNode
   note?: string
-  overlay?: boolean // true = cubre toda la app (p.ej. watcher de conexión)
+  overlay?: boolean
 }) {
   const reduceMotion = useReducedMotion()
 
@@ -62,9 +56,9 @@ export function RetroScreen({
         }
       `}</style>
 
-      {/* ===== Atardecer 70s: sol con ranuras + arcos ===== */}
+      { }
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
-        {/* Resplandores difusos */}
+        { }
         <div
           className="absolute left-1/2 top-[38%] h-[62vh] w-[62vh] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-3xl"
           style={{ background: 'radial-gradient(circle, color-mix(in oklch, var(--primary) 38%, transparent), transparent 70%)' }}
@@ -73,7 +67,7 @@ export function RetroScreen({
           className="absolute right-[10%] top-[14%] h-40 w-40 rounded-full opacity-20 blur-2xl"
           style={{ background: 'radial-gradient(circle, color-mix(in oklch, var(--accent) 75%, transparent), transparent 70%)' }}
         />
-        {/* El sol: círculo cálido con cortinas horizontales */}
+        { }
         <div
           className="absolute bottom-[-22%] left-1/2 h-[52vh] w-[52vh] -translate-x-1/2 rounded-full overflow-hidden"
           style={{
@@ -90,7 +84,7 @@ export function RetroScreen({
             }}
           />
         </div>
-        {/* Partículas pixel */}
+        { }
         {PARTICLES.map((p) => (
           <span
             key={p.id}
@@ -106,14 +100,14 @@ export function RetroScreen({
             }}
           />
         ))}
-        {/* Scanlines CRT */}
+        { }
         <div className="rs-scanlines absolute inset-0 opacity-[0.05] text-foreground mix-blend-overlay" />
       </div>
 
-      {/* ===== Contenido ===== */}
+      { }
       <main className="relative z-10 flex flex-1 items-center justify-center px-4 py-12">
         <div className="flex flex-col items-center text-center max-w-xl mx-auto">
-          {/* Insignia del icono */}
+          { }
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -135,7 +129,7 @@ export function RetroScreen({
             </motion.div>
           </motion.div>
 
-          {/* Badge */}
+          { }
           <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -179,7 +173,7 @@ export function RetroScreen({
         </div>
       </main>
 
-      {/* Pie */}
+      { }
       <footer className="relative z-10 mt-auto glass-strong border-t border-border/50">
         <div className="mx-auto max-w-7xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <p>© 2025 DevPlay — Red social para devs de videojuegos indie</p>
@@ -193,7 +187,6 @@ export function RetroScreen({
   )
 }
 
-/** Botón primario estándar para las pantallas retro */
 export function RetroPrimaryButton({
   onClick,
   children,
@@ -208,7 +201,6 @@ export function RetroPrimaryButton({
   )
 }
 
-/** Botón secundario estándar para las pantallas retro */
 export function RetroSecondaryButton({
   onClick,
   children,

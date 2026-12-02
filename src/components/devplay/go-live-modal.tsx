@@ -103,7 +103,7 @@ export function GoLiveModal() {
         </DialogHeader>
 
         <div className="space-y-4">
-          {/* Plataforma */}
+          { }
           <div className="space-y-2">
             <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Plataforma
@@ -137,7 +137,7 @@ export function GoLiveModal() {
             </div>
           </div>
 
-          {/* URL */}
+          { }
           <div className="space-y-1.5">
             <Label htmlFor="stream-url" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               URL del directo
@@ -156,7 +156,7 @@ export function GoLiveModal() {
             </p>
           </div>
 
-          {/* Título */}
+          { }
           <div className="space-y-1.5">
             <Label htmlFor="live-title" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Título del directo <span className="text-wine-500 normal-case">*</span>
@@ -172,7 +172,7 @@ export function GoLiveModal() {
             <p className="text-[10px] text-muted-foreground text-right">{title.length}/120</p>
           </div>
 
-          {/* Mensaje */}
+          { }
           <div className="space-y-1.5">
             <Label htmlFor="live-content" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Mensaje para el feed <span className="normal-case text-muted-foreground/70">(opcional)</span>
@@ -188,7 +188,7 @@ export function GoLiveModal() {
             />
           </div>
 
-          {/* Info de notificación */}
+          { }
           <div className="flex items-center gap-2 rounded-md bg-olive-100/50 dark:bg-olive-500/10 p-2.5 text-[11px] text-olive-700 dark:text-olive-300">
             <Bell className="h-3.5 w-3.5 shrink-0" />
             <span>Tus seguidores recibirán una notificación push al instante</span>

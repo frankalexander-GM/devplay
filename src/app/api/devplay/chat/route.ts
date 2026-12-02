@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { filterProfanity } from '@/lib/profanity'
 
-// GET recent chat messages (world chat history)
 export async function GET(req: NextRequest) {
   const messages = await db.chatMessage.findMany({
     orderBy: { createdAt: 'desc' },
@@ -14,7 +13,6 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ messages: messages.reverse() })
 }
 
-// POST a chat message (persisted - also broadcast by mini-service)
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { rateLimitByKey, tooMany } from '@/lib/rate-limit'
@@ -34,7 +32,6 @@ export async function POST(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
 
-  // Anti-spam 🛡️: máx. 20 mensajes por usuario cada minuto
   const rl = rateLimitByKey(`chat:${userId}`, 20, 60_000)
   if (!rl.ok) return tooMany(rl.retryAfter, 'Vas muy rápido 😅 Espera un momentico para volver a escribir.')
 
@@ -46,7 +43,6 @@ export async function POST(req: NextRequest) {
   const user = await db.user.findUnique({ where: { id: userId }, select: { username: true } })
   if (!user) return NextResponse.json({ error: 'Usuario no encontrado' }, { status: 404 })
 
-  // Filtro anti-groserías 🧼: se guarda y difunde ya limpiecito
   const clean = filterProfanity(content.trim()).slice(0, 500)
 
   const message = await db.chatMessage.create({
@@ -69,7 +65,7 @@ export async function DELETE(req: NextRequest) {
   const ids: string[] = []
 
   if (body?.all === true) {
-    // Borrar todos los mensajes del usuario en la sala
+
     const mine = await db.chatMessage.findMany({
       where: { userId },
       select: { id: true },
@@ -79,7 +75,7 @@ export async function DELETE(req: NextRequest) {
       ids.push(...mine.map((m) => m.id))
     }
   } else {
-    // Borrar un solo mensaje (verificando que sea propio)
+
     const id = typeof body?.id === 'string' ? body.id : null
     if (!id) return NextResponse.json({ error: 'Falta el id del mensaje' }, { status: 400 })
 
@@ -91,7 +87,6 @@ export async function DELETE(req: NextRequest) {
     ids.push(id)
   }
 
-  // Avisar en tiempo real a todos los clientes conectados
   if (ids.length > 0) {
     try {
       await fetch('http://localhost:3004/internal/chat-deleted', {
@@ -101,7 +96,7 @@ export async function DELETE(req: NextRequest) {
         signal: AbortSignal.timeout(3000),
       })
     } catch {
-      // El broadcast es best-effort: los clientes refrescan el historial al recargar
+
     }
   }
 

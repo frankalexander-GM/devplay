@@ -1,5 +1,5 @@
-// 🎨 Generación de portadas + escenas para los juegos nuevos
-// Guarda en public/games/<slug>-{cover,s1,s2}.png — se sirven como /games/...
+
+
 import ZAI from 'z-ai-web-dev-sdk';
 import { mkdirSync, writeFileSync, existsSync } from 'fs';
 
@@ -7,7 +7,6 @@ const OUT = '/home/z/my-project/public/games';
 mkdirSync(OUT, { recursive: true });
 const SIZE = '1344x768';
 
-// [slug, coverPrompt, scene1Prompt, scene2Prompt]
 const GAMES = [
   ['hollow-knight',
     'indie metroidvania game key art, small silent knight with horned pale mask holding a nail sword, glowing blue caverns filled with giant bugs and ruined gothic arches, dark atmospheric, hand-painted 2D, high quality',
@@ -105,7 +104,6 @@ async function gen(prompt, path) {
   }
 }
 
-// concurrencia limitada a 4
 const JOBS = [];
 for (const [slug, cover, s1, s2] of GAMES) {
   JOBS.push(() => gen(cover, `${OUT}/${slug}-cover.png`));

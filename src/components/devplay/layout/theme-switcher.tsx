@@ -21,7 +21,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
 
   function applyTheme(theme: ColorTheme) {
     setColorTheme(theme)
-    // Aplicar inmediatamente al DOM
+
     document.documentElement.setAttribute('data-theme', theme)
   }
 
@@ -67,7 +67,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
                 active ? 'border-primary shadow-md' : 'border-border hover:border-primary/40'
               )}
             >
-              {/* Miniatura preview */}
+              { }
               <div
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-white text-lg shadow-sm"
                 style={{
@@ -77,13 +77,13 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
                 {theme.emoji}
               </div>
 
-              {/* Info */}
+              { }
               <div className="min-w-0 flex-1 text-left">
                 <p className="text-sm font-semibold truncate">{theme.label}</p>
                 <p className="text-[10px] text-muted-foreground line-clamp-1">{theme.description}</p>
               </div>
 
-              {/* Check si activo */}
+              { }
               {active && (
                 <div className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <Check className="h-3 w-3" />
@@ -94,7 +94,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
         })}
       </div>
 
-      {/* Preview grande del tema actual */}
+      { }
       {mounted && currentTheme && (
         <div className="mt-3 rounded-md p-3" style={{ background: currentTheme.preview.bg }}>
           <p className="text-[10px] uppercase tracking-wider mb-2" style={{ color: currentTheme.preview.accent }}>
@@ -124,7 +124,6 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
   )
 }
 
-// ===== Modal compacto para el header =====
 function ThemeSwitcherModal({
   open,
   onClose,
@@ -153,7 +152,7 @@ function ThemeSwitcherModal({
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             className="fixed left-1/2 top-20 z-50 -translate-x-1/2 w-full max-w-sm glass-strong rounded-lg border border-border/50 shadow-xl overflow-hidden"
           >
-            {/* Header */}
+            { }
             <div className="flex items-center justify-between p-3 border-b border-border/50">
               <div className="flex items-center gap-2">
                 <Palette className="h-4 w-4 text-primary" />
@@ -164,7 +163,7 @@ function ThemeSwitcherModal({
               </Button>
             </div>
 
-            {/* Grid de temas */}
+            { }
             <div className="p-3 grid grid-cols-1 gap-2">
               {COLOR_THEMES.map((theme) => {
                 const active = currentTheme === theme.id
@@ -180,7 +179,7 @@ function ThemeSwitcherModal({
                       active ? 'border-primary shadow-md' : 'border-border hover:border-primary/40'
                     )}
                   >
-                    {/* Miniatura */}
+                    { }
                     <div
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white text-base shadow-sm"
                       style={{
@@ -190,13 +189,13 @@ function ThemeSwitcherModal({
                       {theme.emoji}
                     </div>
 
-                    {/* Info */}
+                    { }
                     <div className="min-w-0 flex-1 text-left">
                       <p className="text-sm font-semibold truncate">{theme.label}</p>
                       <p className="text-[10px] text-muted-foreground line-clamp-1">{theme.description}</p>
                     </div>
 
-                    {/* Check */}
+                    { }
                     {active && (
                       <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
                         <Check className="h-3 w-3" />

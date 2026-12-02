@@ -44,12 +44,10 @@ export async function GET(req: NextRequest) {
   })
 }
 
-// POST { followeeId } -> follow
 export async function POST(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
 
-  // Anti-abuso 🛡️: máx. 30 follows por usuario cada minuto
   const rl = rateLimitByKey(`follow:${userId}`, 30, 60_000)
   if (!rl.ok) return tooMany(rl.retryAfter, 'Sigues cuentas muy rápido 😅 Espera un momentico.')
 
@@ -64,10 +62,9 @@ export async function POST(req: NextRequest) {
   try {
     await db.follow.create({ data: { followerId: userId, followeeId } })
   } catch {
-    // already following
+
   }
 
-  // notification
   const me = await db.user.findUnique({ where: { id: userId }, select: { username: true } })
   if (me) {
     await db.notification.create({

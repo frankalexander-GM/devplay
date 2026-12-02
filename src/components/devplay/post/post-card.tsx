@@ -43,9 +43,6 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
   const [showShare, setShowShare] = useState(false)
   const [lightboxMedia, setLightboxMedia] = useState<{ url: string; kind: 'image' | 'video' } | null>(null)
 
-  // En posts BETA el carrusel ya muestra portada (slide 1) + capturas — el grid
-  // de media de arriba NO debe repetirlas (portada duplicada, bug reportado).
-  // Se filtra en render: los datos de Supabase quedan intactos.
   const carouselUrls = post.type === 'BETA' && post.beta
     ? [post.beta.coverImage, ...(post.beta.screenshots ?? [])].filter(Boolean)
     : null
@@ -56,7 +53,6 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
   const [editText, setEditText] = useState(post.content || '')
   const [editLoading, setEditLoading] = useState(false)
 
-  // Sincronizar contadores cuando el post se actualiza (tras invalidateQueries)
   useEffect(() => {
     queueMicrotask(() => {
       setLiked(post.liked)
@@ -85,7 +81,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
   }
 
   async function handleBetaDownload() {
-    // Abrir el detalle de la beta (no descargar directamente)
+
     openPostDetail(post.id)
   }
 
@@ -126,7 +122,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         post.type === 'STREAM' && post.stream?.isLive && 'ring-2 ring-wine-400/40'
       )}
     >
-      {/* Repost indicator */}
+      { }
       {post.repostOf && (
         <div className="flex items-center gap-1.5 px-4 pt-3 pb-1 text-xs text-muted-foreground">
           <Repeat2 className="h-3.5 w-3.5" />
@@ -140,13 +136,13 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         </div>
       )}
 
-      {/* Repost: publicación original COMPLETA — clickeable para ver el original */}
+      { }
       {post.repostOf && (
         <div
           className="mx-4 mb-2 rounded-md border border-border/50 overflow-hidden glass cursor-pointer hover:border-primary/40 transition"
           onClick={() => openPostDetail(post.repostOf!.id)}
         >
-          {/* Header del autor original */}
+          { }
           <div className="flex items-center gap-2 p-3 pb-1">
             <button
               onClick={(e) => { e.stopPropagation(); openProfile(post.repostOf!.author.id) }}
@@ -164,14 +160,14 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
             </div>
           </div>
 
-          {/* Contenido completo */}
+          { }
           {post.repostOf.content && (
             <div className="px-3 pb-2">
               <p className="text-sm whitespace-pre-wrap break-words">{post.repostOf.content}</p>
             </div>
           )}
 
-          {/* Media completo */}
+          { }
           {post.repostOf.mediaUrls && post.repostOf.mediaUrls.length > 0 && (
             <div className={cn(
               'grid gap-1',
@@ -189,7 +185,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
             </div>
           )}
 
-          {/* Beta completa */}
+          { }
           {post.repostOf.beta && (
             <div className="mx-3 mb-3 mt-2 card-peach rounded-md p-3">
               <div className="flex items-start gap-2">
@@ -217,7 +213,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
             </div>
           )}
 
-          {/* Stats del original + ver publicación */}
+          { }
           <div className="flex items-center gap-3 px-3 py-1.5 border-t border-border/30 text-[10px] text-muted-foreground">
             <span className="flex items-center gap-0.5">
               <Heart className="h-3 w-3" /> {post.repostOf.likesCount}
@@ -232,7 +228,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         </div>
       )}
 
-      {/* Header del usuario que reposteó */}
+      { }
       <div className="flex items-center gap-3 p-4 pb-2">
         <button onClick={() => openProfile(post.author.id)}>
           <UserAvatar username={post.author.username} avatar={post.author.avatar} size="md" />
@@ -260,14 +256,14 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         )}
       </div>
 
-      {/* Content */}
+      { }
       {post.content && !editing && (
         <div className="px-4 pb-3">
           <ParsedContent
             text={post.content}
             className="text-sm whitespace-pre-wrap break-words"
             onMention={(username) => {
-              // Buscar usuario por username y abrir perfil
+
               import('@/services/devplay-service').then(s => {
                 s.userService.getByUsername(username).then(res => {
                   if (res.user) openProfile(res.user.id)
@@ -275,14 +271,14 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
               })
             }}
             onHashtag={(tag) => {
-              // Abrir búsqueda con el hashtag
+
               toast.info(`#${tag} — búsqueda de hashtags próximamente`)
             }}
           />
         </div>
       )}
 
-      {/* Edit mode */}
+      { }
       {editing && (
         <div className="px-4 pb-3 space-y-2">
           <textarea
@@ -301,7 +297,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         </div>
       )}
 
-      {/* Media — clickeable para abrir en grande (en betas omite portada/capturas del carrusel) */}
+      { }
       {mediaForGrid.length > 0 && (
         <div className={cn('grid gap-1', mediaForGrid.length === 1 ? 'grid-cols-1' : 'grid-cols-2')}>
           {mediaForGrid.map((m, i) => (
@@ -316,7 +312,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         </div>
       )}
 
-      {/* Lightbox — imagen/video en grande */}
+      { }
       <AnimatePresence>
         {lightboxMedia && (
           <motion.div
@@ -349,10 +345,10 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         )}
       </AnimatePresence>
 
-      {/* Stream embed */}
+      { }
       {post.type === 'STREAM' && post.stream && <StreamEmbed post={post} />}
 
-      {/* Beta section */}
+      { }
       {post.type === 'BETA' && post.beta && (
         <BetaSection
           post={post}
@@ -362,12 +358,12 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         />
       )}
 
-      {/* Poll widget */}
+      { }
       {(post.type === 'POLL' || post.poll) && (
         <PollWidget postId={post.id} poll={post.poll} />
       )}
 
-      {/* Actions */}
+      { }
       <div className="flex items-center gap-1 p-2 border-t border-border/40">
         <Button
           variant="ghost"
@@ -399,7 +395,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         </Button>
       </div>
 
-      {/* Share Modal */}
+      { }
       <ShareModal
         open={showShare}
         onClose={() => setShowShare(false)}
@@ -451,8 +447,6 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
   const beta = post.beta!
   const [showDetails, setShowDetails] = useState(false)
 
-  // Slides del carrusel (6 en total): PORTADA ARRIBA (slide 1, jamás se quita) + hasta 5 capturas.
-  // GIFs primero entre las capturas. Si la portada está repetida dentro de las screenshots se filtra.
   const all = (beta.screenshots ?? []).filter(u => u !== beta.coverImage).slice(0, 5)
   const isGif = (u: string) => u.toLowerCase().includes('.gif')
   const caps = [...all.filter(isGif), ...all.filter((u) => !isGif(u))]
@@ -463,7 +457,7 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
 
   return (
     <div className="mx-4 mb-3 card-peach rounded-lg overflow-hidden">
-      {/* Carrusel: portada (slide 1) + capturas — IMÁGENES EN GRANDE, clickeables a pantalla completa */}
+      { }
       {total > 0 && (
         <div className="relative h-80 sm:h-[28rem] bg-gradient-to-br from-amber-300 to-bronze-400 overflow-hidden">
           <img
@@ -474,7 +468,7 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
 
-          {/* Badge de versión (solo en el slide de portada) */}
+          { }
           {beta.version && slideIdx === 0 && (
             <div className="absolute bottom-2 left-3">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/20 backdrop-blur px-2 py-0.5 text-[10px] font-bold text-white">
@@ -483,7 +477,7 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
             </div>
           )}
 
-          {/* Flechas */}
+          { }
           {total > 1 && (
             <>
               <button
@@ -500,7 +494,7 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
-              {/* Puntitos */}
+              { }
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1">
                 {slides.map((_, i) => (
                   <button
@@ -537,7 +531,7 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
             </div>
             <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">{beta.description}</p>
 
-            {/* Meta info */}
+            { }
             <div className="flex flex-wrap items-center gap-1.5 mt-2 text-[10px]">
               {beta.genre && (
                 <span className="rounded-full bg-wine-100 px-2 py-0.5 font-medium text-wine-700 dark:bg-wine-500/20 dark:text-wine-300">
@@ -558,7 +552,7 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
               <span className="text-muted-foreground">· {beta.downloads} descargas</span>
             </div>
 
-            {/* Tags */}
+            { }
             {beta.tags && beta.tags.length > 0 && (
               <div className="flex flex-wrap gap-1 mt-2">
                 {beta.tags.slice(0, 5).map(t => (
@@ -571,9 +565,9 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
           </div>
         </div>
 
-        {/* Las capturas se muestran en el carrusel de arriba (portada + hasta 5) */}
+        { }
 
-        {/* Expandir detalles */}
+        { }
         {(beta.requirements || beta.installInstructions || beta.changelog) && (
           <button
             onClick={() => setShowDetails(!showDetails)}
@@ -620,8 +614,6 @@ function BetaSection({ post, onDownload, canInteract, onOpenMedia }: { post: Pos
   )
 }
 
-// ===== Menú de acciones (reportar/bloquear) para posts de otros =====
-// ===== Menú de acciones para el AUTOR (editar / eliminar) =====
 function AuthorActionsMenu({ onDelete, onEdit }: { onDelete: () => void; onEdit: () => void }) {
   const [open, setOpen] = useState(false)
   return (

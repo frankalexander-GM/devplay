@@ -31,8 +31,6 @@ export function PollWidget({ postId, poll }: PollWidgetProps) {
   const { openAuth } = useUIStore()
   const [selectedIds, setSelectedIds] = useState<string[]>([])
 
-  // Siempre consultamos la encuesta fresca para tener contadores actualizados.
-  // staleTime alto (1 min) para no generar demasiadas peticiones.
   const { data, isLoading } = useQuery({
     queryKey: ['poll', postId],
     queryFn: () => postService.getPoll(postId),
@@ -45,9 +43,9 @@ export function PollWidget({ postId, poll }: PollWidgetProps) {
   const voteMutation = useMutation({
     mutationFn: (optionIds: string[]) => postService.votePoll(postId, optionIds),
     onSuccess: (res) => {
-      // Actualizar caché local inmediatamente
+
       qc.setQueryData(['poll', postId], res)
-      // Refrescar feed para sincronizar otros lugares donde aparezca el post
+
       qc.invalidateQueries({ queryKey: ['posts'] })
       setSelectedIds([])
       toast.success('Voto registrado')
@@ -93,15 +91,14 @@ export function PollWidget({ postId, poll }: PollWidgetProps) {
     voteMutation.mutate(selectedIds)
   }
 
-  // Cuando el usuario aún no ha votado: mostrar botones seleccionables
   const showVotingButtons = canVote
-  // Cuando ya votó o está cerrada: mostrar resultados con barras
+
   const showResults = hasVoted || isClosed
 
   return (
     <div className="mx-4 mb-3 card-peach rounded-lg overflow-hidden">
       <div className="p-4">
-        {/* Header */}
+        { }
         <div className="flex items-start gap-2.5 mb-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
             <BarChart3 className="h-5 w-5" />
@@ -133,7 +130,7 @@ export function PollWidget({ postId, poll }: PollWidgetProps) {
           </div>
         </div>
 
-        {/* Options */}
+        { }
         <div className="space-y-1.5">
           {livePoll.options.map((opt, idx) => {
             const userVotedThis = livePoll.userVotedOptionIds?.includes(opt.id) ?? false
@@ -173,7 +170,6 @@ export function PollWidget({ postId, poll }: PollWidgetProps) {
               )
             }
 
-            // Resultados con barra de progreso
             return (
               <div
                 key={opt.id}
@@ -186,7 +182,7 @@ export function PollWidget({ postId, poll }: PollWidgetProps) {
                     : 'border-border/50 bg-background/40'
                 )}
               >
-                {/* Filled progress */}
+                { }
                 <motion.div
                   className={cn(
                     'absolute inset-y-0 left-0 z-0',
@@ -231,7 +227,7 @@ export function PollWidget({ postId, poll }: PollWidgetProps) {
           })}
         </div>
 
-        {/* Voting actions / footer */}
+        { }
         {showVotingButtons ? (
           <div className="mt-3 flex items-center gap-2">
             <Button

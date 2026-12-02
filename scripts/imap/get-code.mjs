@@ -1,7 +1,4 @@
-/**
- * Lee el último correo de DevPlay en la bandeja (Gmail IMAP con app password)
- * y extrae el código de 6 dígitos. Uso: bun get-code.mjs [destinatario]
- */
+
 import { ImapFlow } from 'imapflow'
 import { readFileSync } from 'node:fs'
 
@@ -20,12 +17,12 @@ const client = new ImapFlow({
   logger: false,
 })
 
-const wanted = (process.argv[2] || '').toLowerCase() // filtro opcional por destinatario
+const wanted = (process.argv[2] || '').toLowerCase()
 
 await client.connect()
 const lock = await client.getMailboxLock('INBOX')
 try {
-  // Busca los 12 más recientes y toma el último que coincida
+
   const uids = await client.search({ since: new Date(Date.now() - 2 * 60 * 60 * 1000) })
   console.error('UIDS_2H:', uids?.length || 0)
   if (!uids || !uids.length) {
@@ -47,7 +44,7 @@ try {
     console.log('ASUNTO:', subj)
     console.log('PARA:', to)
     console.log('FECHA:', msg.envelope.date?.toISOString())
-    // Extrae el código de 6 dígitos del HTML (está en un span grande con letter-spacing)
+
     const body = msg.source.toString()
     const m = body.match(/\b(\d{6})\b/)
     console.log('CODIGO:', m ? m[1] : 'NO_ENCONTRADO')

@@ -14,13 +14,6 @@ import {
 } from 'lucide-react'
 import { DeleteAccountModal } from '@/components/devplay/modals/delete-account-modal'
 
-/**
- * Rueda de configuración de perfil ⚙️
- * - Privacidad (perfil privado/público)
- * - Cookies (esenciales / preferencias / analíticas)
- * - Zona de peligro: eliminar cuenta (código al correo + contraseña)
- */
-
 type CookieConsent = { preferences: boolean; analytics: boolean; updatedAt: string }
 const COOKIE_KEY = 'devplay-cookie-consent'
 
@@ -85,7 +78,7 @@ export function ProfileSettingsModal() {
           className="glass-strong w-full max-w-md rounded-lg border border-border/50 shadow-xl max-h-[85vh] overflow-y-auto custom-scroll"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header */}
+          { }
           <div className="flex items-center justify-between p-4 border-b border-border/50 sticky top-0 glass-strong z-10">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-wine-400 to-bronze-500 text-white">
@@ -108,7 +101,7 @@ export function ProfileSettingsModal() {
               </div>
             ) : (
               <>
-                {/* ===== Idioma 🌐 ===== */}
+                { }
                 <section>
                   <h3 className="label-caps mb-2 flex items-center gap-1.5">
                     <Languages className="h-3.5 w-3.5 text-primary" />
@@ -138,7 +131,7 @@ export function ProfileSettingsModal() {
                   <p className="text-[11px] text-muted-foreground mt-1.5">{t('Elige el idioma de la interfaz')}</p>
                 </section>
 
-                {/* ===== Privacidad ===== */}
+                { }
                 <section>
                   <h3 className="label-caps mb-2">{t('Privacidad')}</h3>
                   <div className="rounded-md glass divide-y divide-border/40">
@@ -173,7 +166,7 @@ export function ProfileSettingsModal() {
                   </div>
                 </section>
 
-                {/* ===== Cookies ===== */}
+                { }
                 <section>
                   <h3 className="label-caps mb-2 flex items-center gap-1.5">
                     <Cookie className="h-3.5 w-3.5 text-amber-500" />
@@ -201,7 +194,7 @@ export function ProfileSettingsModal() {
                   </div>
                 </section>
 
-                {/* ===== Zona de peligro ===== */}
+                { }
                 <section>
                   <h3 className="label-caps mb-2 text-red-500">{t('Zona de peligro')}</h3>
                   <button

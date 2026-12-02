@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 
-// GET list of live streams
 export async function GET(req: NextRequest) {
   const streams = await db.stream.findMany({
     where: { isLive: true },

@@ -4,12 +4,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, ShieldCheck, FileText, Cookie, HeartHandshake, Mail } from 'lucide-react'
 
-/**
- * Vista "Acerca de DevPlay" 📜
- * Información clara y honesta: qué es DevPlay y toda la letra importante
- * (privacidad, términos, cookies, reglas de la comunidad y contacto).
- */
-
 interface LegalBlock {
   h: string
   p: string
@@ -163,7 +157,7 @@ export function AboutView() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-8">
-      {/* Hero */}
+      { }
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -179,7 +173,7 @@ export function AboutView() {
         <p className="text-sm text-muted-foreground mt-1">v1.0 · MVP</p>
       </motion.div>
 
-      {/* ¿Qué es? */}
+      { }
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -200,7 +194,7 @@ export function AboutView() {
         </p>
       </motion.section>
 
-      {/* Papeles claritos: legal */}
+      { }
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -259,7 +253,7 @@ export function AboutView() {
         </div>
       </motion.section>
 
-      {/* Nota de versión */}
+      { }
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prueba E2E: login QA + POST a /api/devplay/buddy (verifica el cliente de IA unificado)
+
 cd /home/z/my-project
 BASE=http://localhost:3000
 JAR=/tmp/qa-cookies.txt

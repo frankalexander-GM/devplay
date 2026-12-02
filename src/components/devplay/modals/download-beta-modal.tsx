@@ -82,9 +82,9 @@ export function DownloadBetaModal({
             exit={{ opacity: 0, scale: 0.95 }}
             className="fixed left-1/2 top-1/2 z-[66] -translate-x-1/2 -translate-y-1/2 w-full max-w-md glass-strong rounded-lg border border-border/50 shadow-xl overflow-hidden max-h-[90vh] flex flex-col"
           >
-            {/* Header */}
+            { }
             <div className="relative shrink-0">
-              {/* Cover background */}
+              { }
               <div className={cn('h-24 relative overflow-hidden bg-gradient-to-br', statusMeta.color)}>
                 {beta.coverImage && (
                   <img src={beta.coverImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
@@ -92,7 +92,7 @@ export function DownloadBetaModal({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
               </div>
 
-              {/* Close button */}
+              { }
               <button
                 onClick={onClose}
                 className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 backdrop-blur text-white hover:bg-black/70 transition"
@@ -100,7 +100,7 @@ export function DownloadBetaModal({
                 <X className="h-4 w-4" />
               </button>
 
-              {/* Title overlay */}
+              { }
               <div className="absolute bottom-2 left-3 right-3 text-white">
                 <div className="flex items-center gap-2 mb-0.5">
                   <BetaStatusBadge status={beta.betaStatus} />
@@ -115,9 +115,9 @@ export function DownloadBetaModal({
               </div>
             </div>
 
-            {/* Content */}
+            { }
             <div className="flex-1 overflow-y-auto custom-scroll p-4 space-y-3">
-              {/* Estado no disponible */}
+              { }
               {(isEnded || isComingSoon) && (
                 <div className="flex items-center gap-2 rounded-md border-2 border-amber-500/30 bg-amber-500/5 p-3">
                   <Clock className="h-5 w-5 text-amber-500 shrink-0" />
@@ -134,7 +134,7 @@ export function DownloadBetaModal({
                 </div>
               )}
 
-              {/* Info del juego */}
+              { }
               <div className="glass rounded-md p-3 space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                   <Info className="h-3 w-3" /> Información del juego
@@ -184,7 +184,7 @@ export function DownloadBetaModal({
                 </div>
               </div>
 
-              {/* Requisitos (si hay) */}
+              { }
               {beta.requirements && (
                 <div className="glass rounded-md p-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1 mb-1">
@@ -194,7 +194,7 @@ export function DownloadBetaModal({
                 </div>
               )}
 
-              {/* Instrucciones de instalación (si hay) */}
+              { }
               {beta.installInstructions && (
                 <div className="glass rounded-md p-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1 mb-1">
@@ -204,7 +204,7 @@ export function DownloadBetaModal({
                 </div>
               )}
 
-              {/* Advertencia de beta */}
+              { }
               {!isEnded && !isComingSoon && (
                 <div className="flex items-start gap-2 rounded-md border-2 border-amber-500/30 bg-amber-500/5 p-3">
                   <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-500" />
@@ -218,7 +218,7 @@ export function DownloadBetaModal({
                 </div>
               )}
 
-              {/* Checkbox de confirmación */}
+              { }
               {!isEnded && !isComingSoon && (
                 <label className="flex items-start gap-2 cursor-pointer glass rounded-md p-3">
                   <input
@@ -235,7 +235,7 @@ export function DownloadBetaModal({
               )}
             </div>
 
-            {/* Footer con botón de descarga */}
+            { }
             <div className="shrink-0 border-t border-border/50 p-4">
               {!canDownload && !isEnded && !isComingSoon ? (
                 <Button

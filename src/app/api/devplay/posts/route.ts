@@ -23,20 +23,15 @@ async function getViewerId(req: NextRequest): Promise<string | null> {
   return req.cookies.get('devplay-guest-id')?.value ?? null
 }
 
-/**
- * GET /api/devplay/posts?type=POST|BETA|STREAM|POLL&authorId=...&live=1&media=video&feed=following|news|foryou
- * Filtra posts de usuarios bloqueados.
- */
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
-  const type = searchParams.get('type') // POST | BETA | STREAM | POLL
+  const type = searchParams.get('type')
   const authorId = searchParams.get('authorId')
   const liveOnly = searchParams.get('live') === '1'
-  const mediaFilter = searchParams.get('media') // 'video' | 'image'
-  const feed = searchParams.get('feed') // 'following' | 'news' | 'foryou'
+  const mediaFilter = searchParams.get('media')
+  const feed = searchParams.get('feed')
   const viewerId = await getViewerId(req)
 
-  // Obtener IDs de usuarios bloqueados por el viewer y que bloquearon al viewer
   let blockedIds: string[] = []
   if (viewerId) {
     const [blocked, blockedBy] = await Promise.all([
@@ -46,7 +41,6 @@ export async function GET(req: NextRequest) {
     blockedIds = [...blocked.map(b => b.blockedId), ...blockedBy.map(b => b.blockerId)]
   }
 
-  // Para feed=following, obtener lista de seguidos
   let followingIds: string[] = []
   if (feed === 'following' && viewerId) {
     const following = await db.follow.findMany({
@@ -54,7 +48,7 @@ export async function GET(req: NextRequest) {
       select: { followeeId: true },
     })
     followingIds = following.map(f => f.followeeId)
-    // Si no sigue a nadie, devolver vacío
+
     if (followingIds.length === 0) {
       return NextResponse.json({ posts: [] })
     }
@@ -65,11 +59,11 @@ export async function GET(req: NextRequest) {
       ...(type ? { type } : {}),
       ...(authorId ? { authorId } : {}),
       ...(liveOnly ? { stream: { isLive: true } } : {}),
-      // Feed following: solo posts de seguidos
+
       ...(feed === 'following' && followingIds.length > 0 ? { authorId: { in: followingIds } } : {}),
-      // Feed news: solo posts de tipo POST con contenido (no betas/streams/polls)
+
       ...(feed === 'news' ? { type: 'POST', content: { not: null } } : {}),
-      // Excluir posts de usuarios bloqueados
+
       ...(blockedIds.length > 0 ? { authorId: { notIn: blockedIds } } : {}),
     },
     include: {
@@ -95,7 +89,6 @@ export async function GET(req: NextRequest) {
     take: 50,
   })
 
-  // Recoger votos del viewer para todas las encuestas del resultado (en una sola query)
   const allPollIds = [
     ...posts.map((p) => p.poll?.id).filter(Boolean) as string[],
     ...posts.map((p) => p.repostOf?.poll?.id).filter(Boolean) as string[],
@@ -141,7 +134,6 @@ export async function GET(req: NextRequest) {
     liked: viewerId ? p.likes.length > 0 : false,
   }))
 
-  // Filtro por tipo de medio (video / image)
   const filtered = mediaFilter
     ? result.filter(p => p.mediaUrls?.some(m => m.kind === mediaFilter))
     : result
@@ -155,7 +147,7 @@ const createSchema = z.object({
   media: z
     .array(z.object({ url: z.string(), kind: z.enum(['image', 'video']) }))
     .default([]),
-  // beta fields
+
   beta: z
     .object({
       title: z.string().min(3).max(100),
@@ -165,7 +157,7 @@ const createSchema = z.object({
       fileName: z.string().optional().nullable(),
       fileSize: z.number().optional().nullable(),
       externalUrl: z.string().url().optional().nullable(),
-      // Campos nuevos
+
       genre: z.string().optional().nullable(),
       version: z.string().optional().nullable(),
       platforms: z.array(z.string()).optional(),
@@ -179,7 +171,7 @@ const createSchema = z.object({
       betaStatus: z.enum(['alpha', 'closed_beta', 'open_beta', 'tech_test', 'early_access', 'ended', 'coming_soon']).optional(),
     })
     .optional(),
-  // stream fields
+
   stream: z
     .object({
       platform: z.enum(['TWITCH', 'YOUTUBE', 'KICK']),
@@ -188,7 +180,7 @@ const createSchema = z.object({
       title: z.string().min(3).max(120),
     })
     .optional(),
-  // poll fields
+
   poll: z
     .object({
       question: z.string().min(3).max(280),
@@ -205,7 +197,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
   }
 
-  // Anti-spam 🛡️: máx. 10 posts por usuario cada minuto
   const rl = rateLimitByKey(`posts:${userId}`, 10, 60_000)
   if (!rl.ok) return tooMany(rl.retryAfter, 'Estás creando posts muy rápido 😅 Espera un momentico.')
 
@@ -216,7 +207,6 @@ export async function POST(req: NextRequest) {
   }
   const data = parsed.data
 
-  // Validate beta rule: if LINK, externalUrl required; if DIRECT, fileUrl required
   if (data.type === 'BETA') {
     if (!data.beta) {
       return NextResponse.json({ error: 'Faltan datos de la beta' }, { status: 400 })
@@ -227,20 +217,19 @@ export async function POST(req: NextRequest) {
     if (data.beta.downloadType === 'LINK' && !data.beta.externalUrl) {
       return NextResponse.json({ error: 'Falta el enlace externo' }, { status: 400 })
     }
-    // Validar que la URL externa sea real y accesible
+
     if (data.beta.downloadType === 'LINK' && data.beta.externalUrl) {
       const urlCheck = await validateExternalUrl(data.beta.externalUrl)
       if (!urlCheck.valid) {
         return NextResponse.json({ error: urlCheck.error }, { status: 400 })
       }
     }
-    // Validar límite de capturas (máximo 10)
+
     if (data.beta.screenshots && data.beta.screenshots.length > 10) {
       return NextResponse.json({ error: 'Máximo 10 capturas de pantalla permitidas' }, { status: 400 })
     }
   }
 
-  // Validar URL del stream
   if (data.type === 'STREAM' && data.stream) {
     const urlCheck = await validateExternalUrl(data.stream.streamUrl)
     if (!urlCheck.valid) {
@@ -252,12 +241,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Faltan datos del stream' }, { status: 400 })
   }
 
-  // Validar encuesta
   if (data.type === 'POLL') {
     if (!data.poll) {
       return NextResponse.json({ error: 'Faltan datos de la encuesta' }, { status: 400 })
     }
-    // Limpiar opciones vacías o duplicadas
+
     const cleanOptions = data.poll.options
       .map((o) => o.trim())
       .filter((o) => o.length > 0)
@@ -267,7 +255,7 @@ export async function POST(req: NextRequest) {
     if (cleanOptions.length > 8) {
       return NextResponse.json({ error: 'La encuesta admite máximo 8 opciones' }, { status: 400 })
     }
-    // Validar fecha de cierre (debe ser futura si se pasa)
+
     if (data.poll.closesAt) {
       const closeDate = new Date(data.poll.closesAt)
       if (isNaN(closeDate.getTime()) || closeDate.getTime() < Date.now()) {
@@ -368,7 +356,6 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Incluir datos de poll serializado en la respuesta
   const responsePost = {
     ...post,
     poll: normalizePoll(post.poll, []),
@@ -377,12 +364,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ post: responsePost })
 }
 
-/**
- * Valida que una URL externa sea real y accesible.
- * - Verifica formato
- * - Verifica que el dominio no esté en lista negra
- * - Hace un HEAD request con timeout de 5s
- */
 async function validateExternalUrl(url: string): Promise<{ valid: boolean; error?: string }> {
   try {
     const parsed = new URL(url)
@@ -390,7 +371,6 @@ async function validateExternalUrl(url: string): Promise<{ valid: boolean; error
       return { valid: false, error: 'La URL debe usar http:// o https://' }
     }
 
-    // Lista negra de dominios conocidos por contenido malicioso
     const blockedDomains = [
       'malware-site.com', 'phishing-example.com', 'virus-download.net',
       'adult-content.com', 'illegal-content.org',
@@ -400,7 +380,6 @@ async function validateExternalUrl(url: string): Promise<{ valid: boolean; error
       return { valid: false, error: '⚠️ El dominio de esta URL está bloqueado por contenido malicioso. Si crees que es un error, contacta a soporte. Las URLs con contenido malicioso o inapropiado resultarán en BANEO permanente de la cuenta.' }
     }
 
-    // HEAD request con timeout de 5 segundos
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 5000)
     try {
@@ -418,8 +397,7 @@ async function validateExternalUrl(url: string): Promise<{ valid: boolean; error
       if (fetchErr.name === 'AbortError') {
         return { valid: false, error: 'La URL tardó demasiado en responder. Verifica que el enlace funcione.' }
       }
-      // Si el HEAD falla pero la URL tiene formato válido, la aceptamos
-      // (algunos sitios bloquean HEAD requests pero la URL es válida)
+
     }
 
     return { valid: true }

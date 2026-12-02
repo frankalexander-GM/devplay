@@ -43,7 +43,6 @@ export function ProfileView({ userId }: { userId: string }) {
   const [showUnblockDialog, setShowUnblockDialog] = useState(false)
   const [showShare, setShowShare] = useState(false)
 
-  // Si cambia profileTab desde el store, actualizar
   useEffect(() => {
     if (profileTab) {
       setActiveTab(profileTab as ProfileTab)
@@ -92,7 +91,7 @@ export function ProfileView({ userId }: { userId: string }) {
     { id: 'fotos', label: 'Fotos', icon: ImageIcon },
     { id: 'compartidos', label: 'Compartidos', icon: Share2 },
   ]
-  // Privacidad: favoritos, logros y estadísticas solo para el propio usuario
+
   if (isMe) {
     availableTabs.push(
       { id: 'favoritos', label: 'Favoritos', icon: Bookmark },
@@ -102,7 +101,6 @@ export function ProfileView({ userId }: { userId: string }) {
     )
   }
 
-  // Redes sociales del usuario
   const socialLinks = user.socialLinks || {}
   const activeSocials = SOCIAL_PLATFORMS.filter(p => socialLinks[p.key])
 
@@ -113,13 +111,13 @@ export function ProfileView({ userId }: { userId: string }) {
         Volver
       </Button>
 
-      {/* ===== HEADER (25-35% del screen) ===== */}
+      { }
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="glass-card overflow-hidden"
       >
-        {/* Banner editable */}
+        { }
         <div className="h-32 sm:h-44 md:h-52 relative overflow-hidden group">
           <div className="absolute inset-0 banner-gradient" />
           <img
@@ -216,7 +214,7 @@ export function ProfileView({ userId }: { userId: string }) {
             </div>
           </div>
 
-          {/* Info */}
+          { }
           <div className="mt-3">
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-2xl font-bold">{user.fullName || user.username}</h1>
@@ -226,7 +224,7 @@ export function ProfileView({ userId }: { userId: string }) {
             </div>
             <p className="text-sm text-muted-foreground">@{user.username}</p>
 
-            {/* Contadores visibles: seguidores · seguidos · publicaciones */}
+            { }
             <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-border/60 bg-secondary/40 px-3.5 py-1.5 text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <Users className="h-3.5 w-3.5 text-wine-500" />
@@ -245,17 +243,17 @@ export function ProfileView({ userId }: { userId: string }) {
               </span>
             </div>
 
-            {/* Tags */}
+            { }
             {user.tags && user.tags.length > 0 && (
               <UserTags tags={user.tags} size="sm" max={8} className="mt-2" />
             )}
 
-            {/* Bio */}
+            { }
             {user.bio && (
               <p className="text-sm text-foreground/80 mt-2 leading-relaxed whitespace-pre-wrap">{user.bio}</p>
             )}
 
-            {/* Metadata: ubicación, web, profesión, fecha registro */}
+            { }
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-muted-foreground">
               {user.location && (
                 <span className="flex items-center gap-1">
@@ -286,7 +284,7 @@ export function ProfileView({ userId }: { userId: string }) {
               </span>
             </div>
 
-            {/* Redes sociales */}
+            { }
             {activeSocials.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 mt-3">
                 {activeSocials.map((p) => (
@@ -310,7 +308,7 @@ export function ProfileView({ userId }: { userId: string }) {
         </div>
       </motion.div>
 
-      {/* ===== TABS ===== */}
+      { }
       <div className="glass-card p-1.5 flex gap-1 overflow-x-auto custom-scroll rounded-full">
         {availableTabs.map((tab) => {
           const Icon = tab.icon
@@ -331,7 +329,7 @@ export function ProfileView({ userId }: { userId: string }) {
         })}
       </div>
 
-      {/* ===== CONTENIDO ===== */}
+      { }
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
@@ -360,7 +358,7 @@ export function ProfileView({ userId }: { userId: string }) {
         </motion.div>
       </AnimatePresence>
 
-      {/* ===== MODAL EDITAR ===== */}
+      { }
       {editing && isMe && (
         <EditProfileDialog
           open={editing}
@@ -374,14 +372,14 @@ export function ProfileView({ userId }: { userId: string }) {
         />
       )}
 
-      {/* ===== MODAL COMPARTIR (múltiples opciones) ===== */}
+      { }
       <ShareProfileModal
         open={showShare}
         onClose={() => setShowShare(false)}
         username={user.username}
       />
 
-      {/* ===== MODAL BLOQUEAR ===== */}
+      { }
       <BlockConfirmDialog
         open={showBlockDialog}
         onClose={() => setShowBlockDialog(false)}
@@ -391,7 +389,7 @@ export function ProfileView({ userId }: { userId: string }) {
         onBlocked={() => refetch()}
       />
 
-      {/* ===== MODAL DESBLOQUEAR ===== */}
+      { }
       <UnblockConfirmDialog
         open={showUnblockDialog}
         onClose={() => setShowUnblockDialog(false)}
@@ -404,7 +402,6 @@ export function ProfileView({ userId }: { userId: string }) {
   )
 }
 
-// ===== STATS (dentro de la pestaña Información) =====
 function ProfileStats({ userId }: { userId: string }) {
   const isMe = useCurrentUser().user?.id === userId
   const { data, isLoading } = useQuery({
@@ -489,7 +486,6 @@ function AnimatedCounter({ value }: { value: number }) {
   return <div className="text-lg font-bold">{display}</div>
 }
 
-// ===== TAB: INICIO =====
 function ProfileInicio({ betaPosts, normalPosts, isMe, onPostClick }: any) {
   const totalDownloads = betaPosts.reduce((sum: number, p: any) => sum + (p.beta?.downloads ?? 0), 0)
   const totalLikes = betaPosts.reduce((sum: number, p: any) => sum + p.likesCount, 0)
@@ -567,7 +563,6 @@ function ProfileInicio({ betaPosts, normalPosts, isMe, onPostClick }: any) {
   )
 }
 
-// ===== TAB: INFORMACIÓN =====
 function ProfileInformacion({ user, isMe }: { user: any; isMe: boolean }) {
   const socialLinks = user.socialLinks || {}
   const activeSocials = SOCIAL_PLATFORMS.filter(p => socialLinks[p.key])
@@ -582,10 +577,10 @@ function ProfileInformacion({ user, isMe }: { user: any; isMe: boolean }) {
 
   return (
     <div className="space-y-4">
-      {/* Actividad en números (antes estaba en la cabecera del perfil) */}
+      { }
       <ProfileStats userId={user.id} />
 
-      {/* Información personal */}
+      { }
       <div className="glass-card p-4">
         <h3 className="font-bold text-sm mb-3 flex items-center gap-1.5">
           <Info className="h-4 w-4 text-primary" />
@@ -608,7 +603,7 @@ function ProfileInformacion({ user, isMe }: { user: any; isMe: boolean }) {
         )}
       </div>
 
-      {/* Biografía */}
+      { }
       {user.bio && (
         <div className="glass-card p-4">
           <h3 className="font-bold text-sm mb-2 flex items-center gap-1.5">
@@ -619,7 +614,7 @@ function ProfileInformacion({ user, isMe }: { user: any; isMe: boolean }) {
         </div>
       )}
 
-      {/* Redes sociales */}
+      { }
       {activeSocials.length > 0 && (
         <div className="glass-card p-4">
           <h3 className="font-bold text-sm mb-3 flex items-center gap-1.5">
@@ -648,7 +643,7 @@ function ProfileInformacion({ user, isMe }: { user: any; isMe: boolean }) {
         </div>
       )}
 
-      {/* Tags */}
+      { }
       {user.tags && user.tags.length > 0 && (
         <div className="glass-card p-4">
           <h3 className="font-bold text-sm mb-3 flex items-center gap-1.5">
@@ -659,13 +654,12 @@ function ProfileInformacion({ user, isMe }: { user: any; isMe: boolean }) {
         </div>
       )}
 
-      {/* Apariencia (solo propio usuario) */}
+      { }
       {isMe && <ThemeSwitcher />}
     </div>
   )
 }
 
-// ===== TAB: PUBLICACIONES =====
 function ProfilePublicaciones({ posts, isMe }: any) {
   if (posts.length === 0) {
     return <EmptyState icon={FileText} title="Sin publicaciones" desc={isMe ? 'Publica algo para la comunidad' : 'Aún no ha publicado nada'} />
@@ -679,7 +673,6 @@ function ProfilePublicaciones({ posts, isMe }: any) {
   )
 }
 
-// ===== TAB: FOTOS =====
 function ProfileFotos({ posts, videoPosts, onPostClick }: any) {
   const allMedia: { url: string; kind: 'image' | 'video'; postId: string }[] = []
   posts.forEach((p: any) => {
@@ -714,9 +707,8 @@ function ProfileFotos({ posts, videoPosts, onPostClick }: any) {
   )
 }
 
-// ===== TAB: COMPARTIDOS (reposts) =====
 function ProfileCompartidos({ posts, isMe }: { posts: any[]; isMe: boolean }) {
-  // Filtrar solo los reposts (posts que tienen repostOf)
+
   const reposts = posts.filter((p) => p.repostOf)
 
   if (reposts.length === 0) {
@@ -738,7 +730,6 @@ function ProfileCompartidos({ posts, isMe }: { posts: any[]; isMe: boolean }) {
   )
 }
 
-// ===== TAB: FAVORITOS =====
 function ProfileFavoritos() {
   const { data, isLoading } = useQuery({
     queryKey: ['bookmarks'],
@@ -761,7 +752,6 @@ function ProfileFavoritos() {
   )
 }
 
-// ===== TAB: LOGROS =====
 function ProfileLogros({ userId }: { userId: string }) {
   const isMe = useCurrentUser().user?.id === userId
   const { data, isLoading } = useQuery({
@@ -832,7 +822,6 @@ function ProfileLogros({ userId }: { userId: string }) {
   )
 }
 
-// ===== TAB: ESTADÍSTICAS =====
 function ProfileEstadisticas({ userId }: { userId: string }) {
   const isMe = useCurrentUser().user?.id === userId
   const { data, isLoading } = useQuery({
@@ -850,7 +839,6 @@ function ProfileEstadisticas({ userId }: { userId: string }) {
   const maxActivity = Math.max(...stats.activityByDay.map((d: any) => d.count), 1)
   const weekTotal = stats.activityByDay.reduce((sum: number, d: any) => sum + d.count, 0)
 
-  // Indicadores inteligentes
   const insights: { icon: any; text: string; color: string }[] = []
   if (stats.totalDownloads > 0) {
     insights.push({ icon: Download, text: `Tus betas han sido descargadas ${stats.totalDownloads} veces en total`, color: 'from-amber-400 to-bronze-500' })
@@ -870,7 +858,7 @@ function ProfileEstadisticas({ userId }: { userId: string }) {
 
   return (
     <div className="space-y-4">
-      {/* ===== Resumen visual (Estado de la cuenta) ===== */}
+      { }
       <div className="glass-card p-4">
         <div className="flex items-center gap-2 mb-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-wine-400 to-wine-500 text-white">
@@ -879,7 +867,7 @@ function ProfileEstadisticas({ userId }: { userId: string }) {
           <h3 className="text-sm font-bold">Estado de la cuenta</h3>
         </div>
 
-        {/* Resumen rápido */}
+        { }
         <div className="grid grid-cols-3 gap-2 mt-3">
           <div className="text-center glass rounded-lg p-2">
             <Users className="h-4 w-4 mx-auto text-wine-500" />
@@ -899,7 +887,7 @@ function ProfileEstadisticas({ userId }: { userId: string }) {
         </div>
       </div>
 
-      {/* ===== Indicadores inteligentes ===== */}
+      { }
       {insights.length > 0 && (
         <div className="glass-card p-4">
           <h3 className="text-sm font-bold mb-3 flex items-center gap-1.5">
@@ -928,7 +916,7 @@ function ProfileEstadisticas({ userId }: { userId: string }) {
         </div>
       )}
 
-      {/* ===== Grid de stats detalladas ===== */}
+      { }
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <StatBox icon={FileText} label="Publicaciones" value={stats.posts} color="from-wine-400 to-wine-500" />
         <StatBox icon={Gamepad2} label="Betas" value={stats.betas} color="from-amber-400 to-bronze-500" />
@@ -940,7 +928,7 @@ function ProfileEstadisticas({ userId }: { userId: string }) {
         <StatBox icon={Bookmark} label="Guardados" value={stats.bookmarks} color="from-amber-400 to-bronze-500" />
       </div>
 
-      {/* ===== Gráfica de actividad ===== */}
+      { }
       <div className="glass-card p-4">
         <h3 className="text-sm font-bold mb-3 flex items-center gap-1.5">
           <TrendingUp className="h-4 w-4 text-primary" />
@@ -984,7 +972,6 @@ function StatBox({ icon: Icon, label, value, color }: { icon: any; label: string
   )
 }
 
-// ===== EMPTY STATE =====
 function EmptyState({ icon: Icon, title, desc }: { icon: any; title: string; desc: string }) {
   return (
     <div className="glass-card p-8 text-center">
@@ -997,7 +984,6 @@ function EmptyState({ icon: Icon, title, desc }: { icon: any; title: string; des
   )
 }
 
-// ===== SKELETON =====
 function ProfileSkeleton() {
   return (
     <div className="space-y-4">
@@ -1015,7 +1001,6 @@ function ProfileSkeleton() {
   )
 }
 
-// ===== EDIT PROFILE DIALOG (completo) =====
 function EditProfileDialog({ open, onClose, user, onSaved }: any) {
   const { refresh } = useCurrentUser()
   const [bio, setBio] = useState(user.bio ?? '')
@@ -1101,9 +1086,9 @@ function EditProfileDialog({ open, onClose, user, onSaved }: any) {
         className="glass-strong w-full max-w-lg max-h-[90vh] overflow-y-auto custom-scroll rounded-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header con preview de portada + avatar */}
+        { }
         <div className="relative">
-          {/* Banner */}
+          { }
           <div className="h-28 relative group overflow-hidden rounded-t-2xl">
             {banner ? (
               <img src={banner} alt="" className="absolute inset-0 w-full h-full object-cover" />
@@ -1115,7 +1100,7 @@ function EditProfileDialog({ open, onClose, user, onSaved }: any) {
               {uploadingBanner ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
             </label>
           </div>
-          {/* Avatar */}
+          { }
           <div className="px-5 -mt-10 relative z-10 flex items-end justify-between">
             <div className="relative">
               <UserAvatar username={user.username} avatar={avatar} size="lg" className="ring-4 ring-background" />
@@ -1130,7 +1115,7 @@ function EditProfileDialog({ open, onClose, user, onSaved }: any) {
         <div className="p-5 space-y-4">
           <h2 className="text-lg font-bold">Editar perfil</h2>
 
-          {/* Información básica */}
+          { }
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Información básica</p>
             <div className="grid grid-cols-2 gap-2">
@@ -1177,7 +1162,7 @@ function EditProfileDialog({ open, onClose, user, onSaved }: any) {
             </div>
           </div>
 
-          {/* Biografía */}
+          { }
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Biografía</label>
             <textarea
@@ -1191,7 +1176,7 @@ function EditProfileDialog({ open, onClose, user, onSaved }: any) {
             <p className="text-[11px] text-muted-foreground text-right">{bio.length}/500</p>
           </div>
 
-          {/* Redes sociales */}
+          { }
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Redes sociales</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1211,7 +1196,7 @@ function EditProfileDialog({ open, onClose, user, onSaved }: any) {
             </div>
           </div>
 
-          {/* Tags */}
+          { }
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">🏷️ Mis tags</label>
@@ -1241,7 +1226,7 @@ function EditProfileDialog({ open, onClose, user, onSaved }: any) {
           </div>
         </div>
 
-        {/* Footer */}
+        { }
         <div className="sticky bottom-0 flex gap-2 p-4 border-t border-border/50 bg-background/80 backdrop-blur">
           <Button variant="outline" onClick={onClose} className="rounded-full flex-1">Cancelar</Button>
           <Button onClick={handleSave} disabled={saving} className="btn-gradient-primary rounded-sm flex-1">

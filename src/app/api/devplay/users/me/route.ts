@@ -42,7 +42,6 @@ export async function GET(req: NextRequest) {
 
   const normalizedUser = normalizeUserTags(user)
 
-  // check live stream
   const liveStream = await db.stream.findFirst({
     where: { userId, isLive: true },
     select: { id: true, title: true, platform: true },

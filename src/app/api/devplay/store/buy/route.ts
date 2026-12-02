@@ -12,11 +12,6 @@ async function getViewerId(req: NextRequest): Promise<string | null> {
   return req.cookies.get('devplay-guest-id')?.value ?? null
 }
 
-/**
- * POST /api/devplay/store/buy
- * Body: { itemId: string }
- * Compra un artículo con DevCoins.
- */
 export async function POST(req: NextRequest) {
   try {
     const userId = await getViewerId(req)
@@ -24,7 +19,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Debes iniciar sesión para comprar' }, { status: 401 })
     }
 
-    // Anti-abuso 🛡️: máx. 10 compras por usuario cada minuto (evita doble-click/flood)
     const rl = rateLimitByKey(`buy:${userId}`, 10, 60_000)
     if (!rl.ok) return tooMany(rl.retryAfter, 'Demasiadas compras seguidas. Espera un momentico plis 🙏')
 
@@ -34,7 +28,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Falta el parámetro itemId' }, { status: 400 })
     }
 
-    // Cargar artículo + usuario + compra existente en paralelo
     const [item, user, existingPurchase] = await Promise.all([
       db.storeItem.findUnique({ where: { id: itemId } }),
       db.user.findUnique({
@@ -71,7 +64,6 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Transacción: descontar monedas, crear compra, registrar transacción
     const [updatedUser, purchase, transaction] = await db.$transaction([
       db.user.update({
         where: { id: userId },

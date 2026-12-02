@@ -10,11 +10,6 @@ import { useGuestStore } from '@/lib/stores'
 
 const ME_QUERY_KEY = ['devplay', 'me'] as const
 
-/**
- * Hook de usuario actual — usa React Query para DEDUPLICAR requests.
- * Antes cada componente que usaba este hook hacía su propio fetch a /users/me.
- * Ahora React Query cachea y todas las instancias comparten el mismo request.
- */
 export function useCurrentUser() {
   const { data: session, status } = useSession()
   const setGuest = useGuestStore((s) => s.setGuest)
@@ -32,7 +27,7 @@ export function useCurrentUser() {
       return user
     },
     enabled: sessionReady,
-    staleTime: 5 * 60 * 1000, // 5 minutos — no refetch constante
+    staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     refetchOnWindowFocus: false,
     refetchOnMount: false,
@@ -54,7 +49,7 @@ export function useCurrentUser() {
     const g = await authService.createGuest(username)
     setGuest({ id: g.id, username: g.username })
     document.cookie = `devplay-guest-id=${g.id}; path=/; max-age=${60 * 60 * 24 * 7}; samesite=lax`
-    // Actualizar cache directamente para feedback inmediato
+
     qc.setQueryData([...ME_QUERY_KEY, 'none'], {
       id: g.id,
       username: g.username,
@@ -75,11 +70,10 @@ export function useCurrentUser() {
   }, [clearGuest, qc])
 
   const refreshAfterLogin = useCallback(async () => {
-    // Pequeña espera para que la cookie de sesión se propague
+
     await new Promise((r) => setTimeout(r, 250))
     await refresh()
-    // Blindaje 🔐: con la sesión lista, consigue token firmado y conecta el
-    // socket (antes del login no hay token y el realtime rechaza el handshake)
+
     reconnectSocketWithFreshToken()
   }, [refresh])
 

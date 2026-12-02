@@ -1,16 +1,4 @@
-/**
- * Wipe de datos de prueba — deja DevPlay vacío para perfiles REALES 🧹
- *
- * - Borra TODO el contenido (posts, betas, comentarios, likes, DMs, chat,
- *   notificaciones, follows, blocks, reports, encuestas, streams, códigos,
- *   compras/monedas y la tienda de ejemplo).
- * - Borra TODOS los usuarios EXCEPTO el dueño (frankalexander064@gmail.com),
- *   al que también se le limpia el contenido pero se conserva el perfil.
- * - Los invitados visuales también se van.
- *
- * Uso (SIEMPRE con DATABASE_URL inline — trampa #1 del sandbox):
- *   DATABASE_URL='postgresql://...' node scripts/wipe-demo-data.mjs
- */
+
 
 import { PrismaClient } from '@prisma/client'
 
@@ -27,7 +15,6 @@ const db = new PrismaClient({ datasources: { db: { url } } })
 async function main() {
   console.log('🧹 Limpiando contenido de prueba...')
 
-  // Contenido (orden seguro por FK)
   const r = {}
   r.dms = await db.directMessage.deleteMany({})
   r.chat = await db.chatMessage.deleteMany({})
@@ -55,13 +42,11 @@ async function main() {
     if (v.count > 0) console.log(`  · ${k}: ${v.count} borrados`)
   }
 
-  // Usuarios: todo fuera, salvo el dueño
   const deletedUsers = await db.user.deleteMany({
     where: { email: { not: OWNER_EMAIL } },
   })
   console.log(`  · usuarios: ${deletedUsers.count} borrados (dueño ${OWNER_EMAIL} conservado)`)
 
-  // El dueño queda sin contenido y listo para su perfil real
   await db.user.update({
     where: { email: OWNER_EMAIL },
     data: { tourCompleted: false },

@@ -1,8 +1,4 @@
-/**
- * Limpieza de cuentas QA 🧹 — elimina los usuarios de prueba creados
- * durante el test E2E del flujo de registro/login con código.
- * (relaciones en cascada: LoginCode, DMs, etc.)
- */
+
 import { PrismaClient } from '@prisma/client'
 
 const db = new PrismaClient()

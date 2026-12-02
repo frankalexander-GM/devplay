@@ -1,8 +1,4 @@
-/**
- * DDL offline para Supabase (trampa #3: prisma db push se cuelga en pooler).
- * - User.tourCompleted: tour solo para usuarios NUEVOS (existentes → true)
- * - User.language: idioma de la interfaz desde Configuración
- */
+
 import pg from 'pg'
 
 const url = process.env.DATABASE_URL

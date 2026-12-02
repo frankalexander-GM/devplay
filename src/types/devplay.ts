@@ -1,29 +1,14 @@
-/**
- * ============================================================
- *  DEVPLAY — Capa de Tipos (Modelo de Dominio)
- * ============================================================
- *  Todas las interfaces de dominio de la aplicación.
- *  Esta es la capa base que usan servicios, hooks y vistas.
- * ============================================================
- */
 
-// ===== Medios =====
+
 export interface PostMedia {
   url: string
   kind: 'image' | 'video'
 }
 
-// ===== Usuario =====
-// Ya no hay roles (PLAYER/DEV). Todos los usuarios son iguales.
-// Cada usuario define su identidad con tags en su perfil.
 export type UserRole = 'USER'
 
-/**
- * Lista de tags preestablecidos que el usuario puede elegir en su perfil.
- * Se muestran como chips con iconos Lucide.
- */
 export const PREDEFINED_TAGS: { id: string; label: string; icon: string }[] = [
-  // Roles / qué haces
+
   { id: 'dev-2d', label: 'Dev 2D', icon: 'Layers' },
   { id: 'dev-3d', label: 'Dev 3D', icon: 'Box' },
   { id: 'tester', label: 'Tester', icon: 'Bug' },
@@ -39,7 +24,7 @@ export const PREDEFINED_TAGS: { id: string; label: string; icon: string }[] = [
   { id: 'ux-designer', label: 'Diseñador UX', icon: 'Palette' },
   { id: 'animator', label: 'Animador', icon: 'Film' },
   { id: 'level-designer', label: 'Level Designer', icon: 'Map' },
-  // Estilos / géneros favoritos
+
   { id: 'pixel-art', label: 'Pixel Art', icon: 'Grid3x3' },
   { id: 'retro', label: 'Retro', icon: 'Rewind' },
   { id: 'horror', label: 'Horror', icon: 'Ghost' },
@@ -48,7 +33,7 @@ export const PREDEFINED_TAGS: { id: string; label: string; icon: string }[] = [
   { id: 'metroidvania', label: 'Metroidvania', icon: 'Compass' },
   { id: 'roguelike', label: 'Roguelike', icon: 'Skull' },
   { id: 'visual-novel', label: 'Novela Visual', icon: 'BookOpen' },
-  // Herramientas
+
   { id: 'unity', label: 'Unity', icon: 'Cog' },
   { id: 'godot', label: 'Godot', icon: 'Settings' },
   { id: 'unreal', label: 'Unreal', icon: 'Zap' },
@@ -61,7 +46,6 @@ export function getTagMeta(id: string): { label: string; icon: string } | undefi
   return PREDEFINED_TAGS.find(t => t.id === id)
 }
 
-// ===== Redes sociales =====
 export interface SocialLinks {
   facebook?: string
   instagram?: string
@@ -114,9 +98,9 @@ export interface CurrentUser {
   socialLinks?: SocialLinks | null
   lastSeen?: string | null
   createdAt?: string
-  /** Tour de bienvenida: true = ya lo vio (solo se muestra a usuarios nuevos) */
+
   tourCompleted?: boolean
-  /** Idioma de la interfaz: "es" | "en" — se cambia en Configuración */
+
   language?: string | null
 }
 
@@ -145,7 +129,6 @@ export interface UserProfile {
   blockedMe?: boolean
 }
 
-// ===== Usuario en listas de seguidores/seguidos =====
 export interface FollowListUser {
   id: string
   username: string
@@ -158,13 +141,10 @@ export interface FollowListUser {
   followedAt: string
 }
 
-// ===== Publicaciones =====
 export type PostType = 'POST' | 'BETA' | 'STREAM' | 'POLL'
 
 export type BetaStatus = 'alpha' | 'closed_beta' | 'open_beta' | 'tech_test' | 'early_access' | 'ended' | 'coming_soon'
 
-// Iconos Lucide importados dinámicamente para evitar circular deps
-// Se mapean a strings que se resuelven en el componente
 export const BETA_STATUSES: { id: BetaStatus; label: string; icon: string; color: string; badgeClass: string }[] = [
   { id: 'alpha', label: 'Alpha', icon: 'FlaskConical', color: 'from-sepia-400 to-sepia-600', badgeClass: 'bg-sepia-100 text-sepia-700 dark:bg-sepia-500/20 dark:text-sepia-300' },
   { id: 'closed_beta', label: 'Beta Cerrada', icon: 'Lock', color: 'from-olive-400 to-olive-600', badgeClass: 'bg-olive-100 text-olive-700 dark:bg-olive-500/20 dark:text-olive-300' },
@@ -176,7 +156,7 @@ export const BETA_STATUSES: { id: BetaStatus; label: string; icon: string; color
 ]
 
 export function getBetaStatusMeta(status: string | null | undefined) {
-  return BETA_STATUSES.find(s => s.id === status) ?? BETA_STATUSES[2] // default open_beta
+  return BETA_STATUSES.find(s => s.id === status) ?? BETA_STATUSES[2]
 }
 
 export interface Beta {
@@ -189,7 +169,7 @@ export interface Beta {
   fileName: string | null
   externalUrl: string | null
   downloads: number
-  // ===== Campos nuevos =====
+
   betaStatus: BetaStatus
   genre: string | null
   version: string | null
@@ -233,7 +213,6 @@ export interface Post {
   liked: boolean
 }
 
-// ===== Encuestas =====
 export interface PollOption {
   id: string
   text: string
@@ -251,7 +230,6 @@ export interface Poll {
   userVotedOptionIds: string[]
 }
 
-// ===== Comentarios =====
 export interface Comment {
   id: string
   postId: string
@@ -261,7 +239,6 @@ export interface Comment {
   user: UserSummary
 }
 
-// ===== Notificaciones =====
 export type NotificationType = 'LIVE' | 'FOLLOW' | 'COMMENT' | 'LIKE'
 
 export interface NotificationItem {
@@ -276,7 +253,6 @@ export interface NotificationItem {
   fromUser: UserSummary
 }
 
-// ===== Mensajes de Chat =====
 export interface ChatMessage {
   id: string
   userId: string
@@ -287,10 +263,8 @@ export interface ChatMessage {
   type?: 'user' | 'system'
 }
 
-// ===== Tipos de Vista (navegación) =====
 export type ViewId = 'explore' | 'discover' | 'chat' | 'profile' | 'betas' | 'store' | 'about' | 'reportes'
 
-// ===== Tienda =====
 export type StoreCategory = 'powerup' | 'avatar' | 'premium' | 'bundle'
 
 export interface StoreItem {
@@ -326,7 +300,6 @@ export interface DevCoinTransaction {
   createdAt: string
 }
 
-// ===== Payloads para crear contenido =====
 export interface CreatePollPayload {
   question: string
   options: string[]
@@ -351,7 +324,7 @@ export interface CreateBetaPayload {
   fileName?: string | null
   fileSize?: number | null
   externalUrl?: string | null
-  // Campos nuevos
+
   betaStatus?: BetaStatus
   genre?: string | null
   version?: string | null
@@ -386,7 +359,6 @@ export interface UpdateProfilePayload {
   socialLinks?: SocialLinks | null
 }
 
-// ===== Respuestas de API =====
 export interface AuthResponse {
   id: string
   username: string

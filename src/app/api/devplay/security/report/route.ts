@@ -27,7 +27,6 @@ export async function POST(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
 
-  // Anti-abuso 🛡️: máx. 5 reportes por usuario cada minuto
   const rl = rateLimitByKey(`report:${userId}`, 5, 60_000)
   if (!rl.ok) return tooMany(rl.retryAfter, 'Estás enviando reportes muy rápido. Espera un momentico plis 🙏')
 
@@ -39,7 +38,6 @@ export async function POST(req: NextRequest) {
 
   const { type, entityId, reason, description } = parsed.data
 
-  // Evitar reportes duplicados
   const existing = await db.report.findFirst({
     where: { reporterId: userId, entityId, type },
   })

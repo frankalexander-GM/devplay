@@ -1,22 +1,4 @@
 #!/bin/bash
-# ============================================
-# DevPlay - Script para subir a GitHub
-# ============================================
-# Ejecuta este script en tu computadora para subir
-# el proyecto a tu repositorio de GitHub.
-#
-# ANTES DE EJECUTARLO:
-# 1. Descarga devplay.zip desde el sandbox
-# 2. Descomprímelo: unzip devplay.zip
-# 3. Entra a la carpeta: cd devplay
-# 4. Ejecuta este script: ./push-to-github.sh
-#
-# NECESITAS:
-# - Git instalado (https://git-scm.com)
-# - Una cuenta de GitHub
-# - Un Personal Access Token (https://github.com/settings/tokens/new)
-#   con permiso "repo"
-# ============================================
 
 set -e
 
@@ -29,14 +11,12 @@ echo "🚀 DevPlay - Subir a GitHub"
 echo "=========================="
 echo ""
 
-# Verificar que estamos en la carpeta correcta
 if [ ! -f "package.json" ] || [ ! -f "README.md" ]; then
   echo -e "${RED}❌ Error: Ejecuta este script dentro de la carpeta devplay/${NC}"
   echo "   Asegúrate de ver package.json y README.md en esta carpeta."
   exit 1
 fi
 
-# Verificar que git está instalado
 if ! command -v git &> /dev/null; then
   echo -e "${RED}❌ Git no está instalado${NC}"
   echo "   Descárgalo de: https://git-scm.com/downloads"
@@ -44,7 +24,6 @@ if ! command -v git &> /dev/null; then
 fi
 echo -e "${GREEN}✅ Git detectado: $(git --version)${NC}"
 
-# Configurar git si no está configurado
 if [ -z "$(git config user.name)" ]; then
   echo ""
   echo "⚙️  Configurando Git..."
@@ -55,7 +34,6 @@ if [ -z "$(git config user.name)" ]; then
   echo -e "${GREEN}✅ Git configurado${NC}"
 fi
 
-# Inicializar repo si no existe
 if [ ! -d ".git" ]; then
   echo ""
   echo "📦 Inicializando repositorio Git..."
@@ -63,7 +41,6 @@ if [ ! -d ".git" ]; then
   git branch -M main
 fi
 
-# Preguntar por el token
 echo ""
 echo "🔐 Necesitas un Personal Access Token de GitHub"
 echo "   Si no tienes uno, créalo en:"
@@ -80,16 +57,13 @@ if [ -z "$TOKEN" ]; then
   exit 1
 fi
 
-# URL del repo
 REPO_URL="https://frankalexander-GM:${TOKEN}@github.com/frankalexander-GM/devplay.git"
 
-# Agregar archivos
 echo ""
 echo "📦 Agregando archivos..."
 git add -A
 echo -e "${GREEN}✅ $(git diff --cached --numstat | wc -l) archivos listos${NC}"
 
-# Commit
 echo ""
 echo "💾 Creando commit..."
 git commit -m "DevPlay - Red Social para Desarrolladores de Videojuegos Indie
@@ -102,13 +76,11 @@ git commit -m "DevPlay - Red Social para Desarrolladores de Videojuegos Indie
 - Proyecto Spring Boot incluido para sprint SENA
 - Base de datos optimizada con WAL mode"
 
-# Agregar remote
 echo ""
 echo "🔗 Configurando remote..."
 git remote remove origin 2>/dev/null || true
 git remote add origin "$REPO_URL"
 
-# Push (--force: reemplaza el historial viejo del repo por este commit limpio)
 echo ""
 echo "🚀 Subiendo a GitHub..."
 echo "   (Esto puede tardar unos minutos...)"
@@ -137,7 +109,6 @@ else
   echo "   - No tienes permisos"
 fi
 
-# Limpiar token del remote por seguridad
 git remote set-url origin https://github.com/frankalexander-GM/devplay.git
 echo ""
 echo -e "${GREEN}🔒 Token eliminado del remote por seguridad${NC}"

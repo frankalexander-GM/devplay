@@ -2,10 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { parseMediaUrls, normalizeBeta, normalizeUserTags } from '@/lib/user-utils'
 
-/**
- * GET /api/devplay/search?q=query
- * Busca en posts (contenido, betas) y usuarios (username, bio).
- */
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const q = searchParams.get('q')?.trim().toLowerCase()
@@ -14,9 +10,6 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ posts: [], users: [] })
   }
 
-  // Buscar usuarios por username o bio
-  // ⚠️ Postgres: contains = LIKE case-sensitive → mode:'insensitive' obligatorio
-  // (en SQLite LIKE era case-insensitive y esto funcionaba sin mode)
   const users = await db.user.findMany({
     where: {
       OR: [
@@ -37,7 +30,6 @@ export async function GET(req: NextRequest) {
     take: 10,
   })
 
-  // Buscar posts por contenido
   const posts = await db.post.findMany({
     where: {
       OR: [

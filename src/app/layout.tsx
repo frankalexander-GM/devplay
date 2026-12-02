@@ -55,11 +55,11 @@ export default function RootLayout({
               {children}
               <Toaster />
               <SonnerToaster position="top-right" />
-              {/* Sin internet → pantalla retro amable (misma del 404/error) */}
+              { }
               <OfflineWatcher />
             </LangProvider>
           </Providers>
-          {/* Google AdSense 📢 — solo se carga si NEXT_PUBLIC_ADSENSE_CLIENT está en .env */}
+          { }
           {ADSENSE_CLIENT && (
             <Script
               async

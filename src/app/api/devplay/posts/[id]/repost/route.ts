@@ -14,11 +14,6 @@ async function getAuthUserId(req: NextRequest): Promise<string | null> {
   return null
 }
 
-/**
- * POST /api/devplay/posts/[id]/repost
- * Crea un repost de la publicación original, manteniendo el crédito del autor.
- * Body: { content?: string } — comentario opcional del usuario que reposteó
- */
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -30,7 +25,6 @@ export async function POST(
   const body = await req.json().catch(() => ({}))
   const content = body?.content?.trim()?.slice(0, 2000) || null
 
-  // Verificar que el post original existe
   const original = await db.post.findUnique({
     where: { id },
     select: { id: true, authorId: true, type: true, repostOfId: true },
@@ -39,8 +33,6 @@ export async function POST(
     return NextResponse.json({ error: 'Publicación no encontrada' }, { status: 404 })
   }
 
-  // Si el post que se va a repostear ES un repost, apuntar al original real (root)
-  // Así siempre se mantiene el crédito y contenido del autor original
   let rootPostId = id
   let rootAuthorId = original.authorId
   if (original.repostOfId) {
@@ -54,12 +46,10 @@ export async function POST(
     }
   }
 
-  // No puedes repostear tu propio post (verificar contra el autor original real)
   if (rootAuthorId === userId) {
     return NextResponse.json({ error: 'No puedes repostear tu propia publicación' }, { status: 400 })
   }
 
-  // Verificar que no haya ya reposteado este post original
   const existingRepost = await db.post.findFirst({
     where: { authorId: userId, repostOfId: rootPostId },
   })
@@ -67,7 +57,6 @@ export async function POST(
     return NextResponse.json({ error: 'Ya has reposteado esta publicación' }, { status: 400 })
   }
 
-  // Verificar bloqueo (contra el autor original real)
   const blockExists = await db.block.findFirst({
     where: {
       OR: [
@@ -80,7 +69,6 @@ export async function POST(
     return NextResponse.json({ error: 'No puedes repostear esta publicación' }, { status: 403 })
   }
 
-  // Crear el repost — siempre apunta al ROOT original, no a otro repost
   const repost = await db.post.create({
     data: {
       authorId: userId,
@@ -101,7 +89,6 @@ export async function POST(
     },
   })
 
-  // Crear notificación al autor ORIGINAL del post (no al que reposteó)
   if (rootAuthorId !== userId) {
     const reposter = await db.user.findUnique({ where: { id: userId }, select: { username: true } })
     if (reposter) {

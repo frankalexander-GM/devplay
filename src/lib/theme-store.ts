@@ -3,7 +3,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-// Solo un tema: Terracota & Crema — retro 70s cálido, acento terracota
 export type ColorTheme = 'vintage'
 
 export interface ThemeInfo {

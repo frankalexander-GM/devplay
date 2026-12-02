@@ -1,7 +1,4 @@
-/**
- * GET /api/devplay/dm — lista de conversaciones privadas del usuario 💬
- * Devuelve por cada contraparte: datos básicos, último mensaje, no leídos.
- */
+
 
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
@@ -16,8 +13,6 @@ export async function GET() {
     }
     const me = (session.user as any).id as string
 
-    // Traer los últimos 400 mensajes donde participo (suficiente para armar
-    // la lista de conversaciones a esta escala) y agrupar por contraparte.
     const msgs = await db.directMessage.findMany({
       where: { OR: [{ senderId: me }, { recipientId: me }] },
       orderBy: { createdAt: 'desc' },

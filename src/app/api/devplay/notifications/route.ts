@@ -28,7 +28,6 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ notifications, unread })
 }
 
-// mark all as read
 export async function PATCH(req: NextRequest) {
   const userId = await getViewerId(req)
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })

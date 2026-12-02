@@ -4,20 +4,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { useQueryClient } from '@tanstack/react-query'
 import { useCurrentUser } from '@/hooks/use-current-user'
 
-/**
- * i18n ligero de DevPlay 🌐 — sin dependencias nuevas (todo libre, como manda).
- *
- * - Diccionario indexado POR el texto en español: t('Betas') → 'Betas' | 'Betas'.
- *   Si una cadena no está en el diccionario, se devuelve tal cual (español).
- * - La preferencia vive en User.language (BD) para cuentas reales y en
- *   localStorage para invitados/visitantes.
- * - Se elige desde: Configuración → Idioma.
- */
-
 export type Lang = 'es' | 'en'
 
 const DICT: Record<string, { es: string; en: string }> = {
-  // ===== Navegación (sidebar) =====
+
   'Menú principal': { es: 'Menú principal', en: 'Main menu' },
   'Comunidad': { es: 'Comunidad', en: 'Community' },
   'Crear contenido': { es: 'Crear contenido', en: 'Create content' },
@@ -56,23 +46,19 @@ const DICT: Record<string, { es: string; en: string }> = {
   'Restablecer todo': { es: 'Restablecer todo', en: 'Reset all' },
   'Sidebar restablecido': { es: 'Sidebar restablecido', en: 'Sidebar reset' },
 
-  // ===== Header =====
   'Buscar juegos, devs, betas...': { es: 'Buscar juegos, devs, betas...', en: 'Search games, devs, betas...' },
 
-  // ===== Dock de creación =====
   'Publicación': { es: 'Publicación', en: 'Post' },
   'Subir Beta': { es: 'Subir Beta', en: 'Upload Beta' },
   'Subir Video': { es: 'Subir Video', en: 'Upload Video' },
   'Encuesta': { es: 'Encuesta', en: 'Poll' },
 
-  // ===== Chat / DM =====
   'Mundial': { es: 'Mundial', en: 'World' },
   'Privados': { es: 'Privados', en: 'Private' },
   'Mensajes privados': { es: 'Mensajes privados', en: 'Private messages' },
   'En vivo · nadie ve quién está aquí 🤫': { es: 'En vivo · nadie ve quién está aquí 🤫', en: 'Live · nobody sees who is here 🤫' },
   'Tus chats 1 a 1 🔒': { es: 'Tus chats 1 a 1 🔒', en: 'Your 1-on-1 chats 🔒' },
 
-  // ===== Configuración =====
   'Configuración del perfil': { es: 'Configuración del perfil', en: 'Profile settings' },
   'Privacidad': { es: 'Privacidad', en: 'Privacy' },
   'Perfil privado': { es: 'Perfil privado', en: 'Private profile' },
@@ -95,7 +81,6 @@ const DICT: Record<string, { es: string; en: string }> = {
   'Español': { es: 'Español', en: 'Spanish' },
   'English': { es: 'English', en: 'English' },
 
-  // ===== Tour de bienvenida =====
   '¡Hola, bienvenida o bienvenida a DevPlay! 🎮': { es: '¡Hola, bienvenida o bienvenida a DevPlay! 🎮', en: 'Hey, welcome to DevPlay! 🎮' },
   'Esta es tu plaza retro para devs indie. Aquí puedes descubrir juegos y betas, conocer devs y compartir lo que estás creando. Te damos la vuelta rápida ✨': {
     es: 'Esta es tu plaza retro para devs indie. Aquí puedes descubrir juegos y betas, conocer devs y compartir lo que estás creando. Te damos la vuelta rápida ✨',
@@ -134,7 +119,7 @@ const DICT: Record<string, { es: string; en: string }> = {
 interface LangContextValue {
   lang: Lang
   setLang: (l: Lang) => void
-  /** Traduce una cadena exacta del diccionario; si no existe, la devuelve tal cual */
+
   t: (text: string) => string
 }
 
@@ -151,7 +136,6 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   const qc = useQueryClient()
   const [lang, setLangState] = useState<Lang>('es')
 
-  // Preferencia inicial: cuenta real (BD) → invitado/visitante (localStorage)
   useEffect(() => {
     if (user && !user.isGuest && (user.language === 'es' || user.language === 'en')) {
       setLangState(user.language as Lang)
@@ -167,7 +151,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     (l: Lang) => {
       setLangState(l)
       try { localStorage.setItem(LANG_KEY, l) } catch (error) { console.warn('operación opcional falló', error) }
-      // Cuentas reales: persistir en BD
+
       if (user && !user.isGuest) {
         fetch('/api/devplay/users/me/profile', {
           method: 'PATCH',

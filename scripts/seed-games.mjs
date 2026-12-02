@@ -1,11 +1,9 @@
-// 🎮 SEED: 18 juegos nuevos (betas) con imágenes generadas en /public/games/
-// — NO toca usuarios, ni encuestas, ni el chat; solo AÑADE betas + sus posts.
-// Repite el patrón exacto de las betas existentes (réplicas de peek-beta.mjs).
+
+
 import { PrismaClient } from '@prisma/client';
 
 const db = new PrismaClient({ datasources: { db: { url: process.env.SUPA } } });
 
-// autores reales de betas previas (rotamos entre ellos)
 const AUTHORS = [
   'cmtt8tem40000onrbgthgepew', 'cmtt8tfh30001onrbhthblq0i', 'cmtt8th710003onrb1j05b29c',
   'cmtt8ti1z0004onrbht12btir', 'cmtt8tiww0005onrbbb3982ue', 'cmtt8tjrv0006onrbo8heirso',
@@ -15,7 +13,6 @@ const AUTHORS = [
 const steam = (id) => `https://store.steampowered.com/app/${id}/`;
 const g = (slug, file) => `/games/${slug}-${file}.png`;
 
-// [title, genre, version, status, downloads, steamId, slug, description, tags, createdAt]
 const GAMES = [
   ['Hollow Knight', 'Aventura', 'Beta 1.4', 'open_beta', 462, 367520, 'hollow-knight',
     'Baja a un antiguo reino de insectos lleno de ruinas hermosas y secretos. Exploración estilo metroidvania, combates afilados y una atmósfera que no te suelta. Esta beta trae la primera zona completa y dos jefes.',
@@ -113,7 +110,6 @@ for (const [title, genre, version, status, downloads, steamId, slug, description
   i++;
 }
 
-// verificación final
 const total = await db.beta.count();
 const posts = await db.post.groupBy({ by: ['type'], _count: { _all: true } });
 console.log(`\n🏁 Betas totales ahora: ${total}`);

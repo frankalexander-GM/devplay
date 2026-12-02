@@ -7,7 +7,7 @@ const globalForPrisma = globalThis as unknown as {
 
 async function configureSQLite(client: PrismaClient) {
   try {
-    // Usar $queryRaw para todos los PRAGMA (SQLite devuelve valores)
+
     await client.$queryRaw`PRAGMA journal_mode = WAL;`
     await client.$queryRaw`PRAGMA busy_timeout = 5000;`
     await client.$queryRaw`PRAGMA synchronous = NORMAL;`
@@ -24,7 +24,6 @@ function createPrismaClient() {
     log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
   })
 
-  // Si usamos SQLite, habilitar WAL mode para mejor concurrencia
   if (process.env.DATABASE_URL?.startsWith('file:')) {
     if (!globalForPrisma.prismaWALInitialized) {
       globalForPrisma.prismaWALInitialized = true

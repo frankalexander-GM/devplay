@@ -49,7 +49,7 @@ interface NavItem {
 }
 
 const MAIN_NAV: NavItem[] = [
-  // Descubrir SIEMPRE arriba — nada la baja de la primera posición
+
   { id: 'discover', label: 'Descubrir', description: 'Novedades y trending', icon: Sparkles, gradient: 'from-wine-400 to-wine-500' },
   { id: 'explore', label: 'Inicio', description: 'Feed principal', icon: Home, gradient: 'from-wine-400 to-wine-500' },
   { id: 'betas', label: 'Betas', description: 'Centro de betas', icon: Gamepad2, gradient: 'from-amber-400 to-bronze-500' },
@@ -81,7 +81,7 @@ export function Sidebar() {
 
   const sidebarContent = (
     <div className="flex h-full flex-col">
-      {/* Brand en móvil */}
+      { }
       <div className="flex items-center justify-between px-4 py-4 lg:hidden">
         <div className="flex items-center gap-2">
           <img src="/logo-devplay.png" alt="DevPlay" className="h-8 w-8 rounded-lg object-cover" />
@@ -93,7 +93,7 @@ export function Sidebar() {
       </div>
 
       <nav className={cn('flex-1 px-3 py-2 overflow-y-auto custom-scroll', sidebarCompact ? 'space-y-3' : 'space-y-4')}>
-        {/* ===== Sección 1: Menú Principal (+ opciones del sidebar) ===== */}
+        { }
         <div>
           <div className="flex items-center justify-between pr-1.5">
             <SectionTitle>{t('Menú principal')}</SectionTitle>
@@ -112,7 +112,7 @@ export function Sidebar() {
           </div>
         </div>
 
-        {/* ===== Sección 2: Crear (logueados) ===== */}
+        { }
         {canCreate && (
           <div>
             <SectionTitle>{t('Crear contenido')}</SectionTitle>
@@ -123,7 +123,7 @@ export function Sidebar() {
           </div>
         )}
 
-        {/* ===== Sección 3: Biblioteca (logueados) ===== */}
+        { }
         {canCreate && (
           <div>
             <SectionTitle>{t('Mi biblioteca')}</SectionTitle>
@@ -136,7 +136,7 @@ export function Sidebar() {
           </div>
         )}
 
-        {/* ===== Sección 4: Ayuda — ocultable ===== */}
+        { }
         {!hideHelp && (
         <div>
           <SectionTitle>{t('Ayuda')}</SectionTitle>
@@ -160,7 +160,7 @@ export function Sidebar() {
         )}
       </nav>
 
-      {/* Usuario abajo (+ rueda de configuración) */}
+      { }
       {user && (
         <div className="border-t border-border/50 p-3 flex items-center gap-1">
           <button
@@ -218,7 +218,6 @@ export function Sidebar() {
   )
 }
 
-// ===== Drawer Móvil Rediseñado =====
 interface MobileDrawerProps {
   open: boolean
   onClose: () => void
@@ -254,7 +253,7 @@ function MobileDrawer({
     <AnimatePresence>
       {open && (
         <>
-          {/* Overlay con blur */}
+          { }
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -263,7 +262,7 @@ function MobileDrawer({
             className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
           />
 
-          {/* Drawer */}
+          { }
           <motion.aside
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
@@ -271,13 +270,13 @@ function MobileDrawer({
             transition={{ type: 'spring', damping: 30, stiffness: 280 }}
             className="fixed left-0 top-0 z-50 flex h-full w-[88vw] max-w-sm flex-col glass-strong lg:hidden"
           >
-            {/* Header con perfil destacado */}
+            { }
             <div className="relative overflow-hidden border-b border-border/50">
-              {/* Fondo gradiente */}
+              { }
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-transparent" />
 
               <div className="relative p-4 pb-3">
-                {/* Logo + opciones + cerrar */}
+                { }
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <img src="/logo-devplay.png" alt="DevPlay" className="h-8 w-8 rounded-lg object-cover" />
@@ -294,7 +293,7 @@ function MobileDrawer({
                   </div>
                 </div>
 
-                {/* Perfil de usuario */}
+                { }
                 {user ? (
                   <button
                     onClick={() => { openProfile(user.id); onClose() }}
@@ -330,9 +329,9 @@ function MobileDrawer({
               </div>
             </div>
 
-            {/* Contenido scrolleable */}
+            { }
             <div className="flex-1 overflow-y-auto custom-scroll px-3 py-3 space-y-4">
-              {/* Accesos rápidos — grid de 2x2 */}
+              { }
               {canCreate && (
                 <div>
                   <SectionTitle>{t('Crear')}</SectionTitle>
@@ -344,7 +343,7 @@ function MobileDrawer({
                 </div>
               )}
 
-              {/* Navegación principal */}
+              { }
               <div>
                 <SectionTitle>{t('Navegación')}</SectionTitle>
                 <div className="space-y-1">
@@ -365,7 +364,7 @@ function MobileDrawer({
                 </div>
               </div>
 
-              {/* Biblioteca */}
+              { }
               {canCreate && (
                 <div>
                   <SectionTitle>{t('Mi biblioteca')}</SectionTitle>
@@ -378,7 +377,7 @@ function MobileDrawer({
                 </div>
               )}
 
-              {/* Ayuda — ocultable desde opciones */}
+              { }
               {!hideHelp && (
               <div>
                 <SectionTitle>{t('Ayuda')}</SectionTitle>
@@ -409,7 +408,7 @@ function MobileDrawer({
               )}
             </div>
 
-            {/* Footer — CTA para invitados */}
+            { }
             {!canCreate && (
               <div className="border-t border-border/50 p-3">
                 <button
@@ -427,7 +426,6 @@ function MobileDrawer({
   )
 }
 
-// ===== Item de navegación móvil (más grande y claro) =====
 function MobileNavItem({ item, active, onClick }: { item: NavItem; active: boolean; onClick: () => void }) {
   const { t } = useT()
   const Icon = item.icon
@@ -461,7 +459,6 @@ function MobileNavItem({ item, active, onClick }: { item: NavItem; active: boole
   )
 }
 
-// ===== Acción rápida (grid 2x2) =====
 function QuickAction({ icon: Icon, label, gradient, onClick }: { icon: typeof Plus; label: string; gradient: string; onClick: () => void }) {
   return (
     <button
@@ -479,7 +476,6 @@ function QuickAction({ icon: Icon, label, gradient, onClick }: { icon: typeof Pl
   )
 }
 
-// ===== Biblioteca mini (grid 3 cols) =====
 function LibraryMini({ icon: Icon, label, gradient, onClick }: { icon: typeof Plus; label: string; gradient: string; onClick: () => void }) {
   return (
     <button
@@ -577,7 +573,6 @@ function CreateButton({
   )
 }
 
-// ===== Botón de opciones del sidebar (⋯) =====
 function SidebarOptionsButton() {
   const { t } = useT()
   const {

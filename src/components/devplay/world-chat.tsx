@@ -19,14 +19,12 @@ export function WorldChat() {
   const [input, setInput] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  // Join chat when user is available
   useEffect(() => {
     if (user && isConnected) {
       join(user.username, user.id)
     }
   }, [user, isConnected, join])
 
-  // Auto-scroll to bottom
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
@@ -45,7 +43,7 @@ export function WorldChat() {
 
   const chatContent = (
     <div className="flex h-full flex-col">
-      {/* Header */}
+      { }
       <div className="glass-strong flex items-center justify-between border-b p-3">
         <div className="flex items-center gap-2">
           <MessageSquare className="h-4 w-4 text-primary" />
@@ -60,7 +58,7 @@ export function WorldChat() {
         </Button>
       </div>
 
-      {/* Messages */}
+      { }
       <div ref={scrollRef} className="custom-scroll flex-1 overflow-y-auto p-3 space-y-2">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center text-muted-foreground">
@@ -75,7 +73,7 @@ export function WorldChat() {
         )}
       </div>
 
-      {/* Input */}
+      { }
       <div className="glass-strong border-t p-2">
         {canChat ? (
           <form onSubmit={handleSend} className="flex gap-2">
@@ -103,12 +101,12 @@ export function WorldChat() {
 
   return (
     <>
-      {/* Desktop: fixed sidebar */}
+      { }
       <aside className="hidden lg:flex w-72 shrink-0 flex-col sticky top-16 h-[calc(100vh-4rem)] glass border-l">
         {chatContent}
       </aside>
 
-      {/* Mobile: slide-over */}
+      { }
       <AnimatePresence>
         {chatOpen && (
           <>

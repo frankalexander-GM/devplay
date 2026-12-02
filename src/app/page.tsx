@@ -57,7 +57,6 @@ export default function Home() {
       })
     }
 
-    // Enlace compartido de perfil: /?user=username
     const sharedUser = params.get('user')
     if (sharedUser) {
       window.history.replaceState({}, '', window.location.pathname)

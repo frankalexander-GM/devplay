@@ -14,10 +14,6 @@ async function getAuthUserId(req: NextRequest): Promise<string | null> {
   return null
 }
 
-/**
- * GET /api/devplay/users/me/stats
- * Estadísticas del usuario actual para mostrar en el perfil.
- */
 export async function GET(req: NextRequest) {
   const userId = await getAuthUserId(req)
   if (!userId) return NextResponse.json({ stats: null })
@@ -32,28 +28,24 @@ export async function GET(req: NextRequest) {
     db.bookmark.count({ where: { userId } }),
   ])
 
-  // Total de descargas de todas las betas del usuario
   const betaDownloadsAgg = await db.beta.aggregate({
     where: { post: { authorId: userId } },
     _sum: { downloads: true },
   })
   const totalDownloads = betaDownloadsAgg._sum.downloads ?? 0
 
-  // Total de likes recibidos en todos los posts
   const receivedLikesAgg = await db.post.findMany({
     where: { authorId: userId },
     select: { _count: { select: { likes: true } } },
   })
   const totalLikesReceived = receivedLikesAgg.reduce((sum, p) => sum + p._count.likes, 0)
 
-  // Total de comentarios recibidos
   const receivedCommentsAgg = await db.post.findMany({
     where: { authorId: userId },
     select: { _count: { select: { comments: true } } },
   })
   const totalCommentsReceived = receivedCommentsAgg.reduce((sum, p) => sum + p._count.comments, 0)
 
-  // Actividad de los últimos 7 días (posts creados por día)
   const sevenDaysAgo = new Date()
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
   const recentPosts = await db.post.findMany({
@@ -70,7 +62,6 @@ export async function GET(req: NextRequest) {
     activityByDay.push({ date: dateStr, count })
   }
 
-  // Calcular nivel: 1 punto por post, 2 por beta, 1 por like recibido, 3 por seguidor
   const points = posts + betas * 2 + totalLikesReceived + followers * 3
   const level = Math.floor(points / 10) + 1
   const pointsForNextLevel = level * 10

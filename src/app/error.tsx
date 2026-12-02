@@ -4,20 +4,6 @@ import { useEffect } from 'react'
 import { AlertTriangle, ArrowLeft, Home, RefreshCw } from 'lucide-react'
 import { RetroScreen, RetroPrimaryButton, RetroSecondaryButton } from '@/components/devplay/shared/retro-screen'
 
-/**
- * Página de error de runtime (app/error.tsx) 🌋
- * Cuando un componente explota, esta pantalla bonita lo recoge:
- * "Algo salió mal" + Reintentar + Volver al inicio / atrás.
- *
- * ⚠️ Los botones usan navegación DURA (window.location) a propósito:
- * después de un crash el router de Next puede quedar en mal estado, y
- * router.push('/') / reset() vuelven a montar el mismo árbol roto —
- * el usuario los clicaba y "no pasaba nada". Una recarga o navegación
- * completa SIEMPRE recupera la app, por eso:
- *  - Reintentar      → recarga completa de la página
- *  - Volver al inicio → enlace real a "/" (carga completa)
- *  - Volver atrás    → historial del navegador con red de seguridad a "/"
- */
 export default function ErrorPage({
   error,
   reset,
@@ -25,7 +11,7 @@ export default function ErrorPage({
   error: Error & { digest?: string }
   reset: () => void
 }) {
-  // Dejamos rastro del error en consola para poder diagnosticarlo
+
   useEffect(() => {
     console.error('[DevPlay] Error de runtime:', error)
   }, [error])

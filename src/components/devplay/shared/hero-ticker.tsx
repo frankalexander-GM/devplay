@@ -1,15 +1,5 @@
 'use client'
 
-// ═══════════════════════════════════════════════════════════════
-// CINTA DE TELETIPO del hero 🎞️ — estilo "marquee de cine" retro:
-// etiqueta fija a la izquierda (★ EN DEVPLAY / ◆ LO MÁS JUGADO)
-// y píldoras de juego pasando por debajo con degradado de salida.
-// Textura de rayas diagonales para el toque de boleto antiguo.
-// ⭐ LAS PÍLDORAS SON CLICABLES: llevan al detalle de la beta.
-// Loop perfecto: el track contiene la MISMA secuencia 2x y la
-// animación mueve translateX(0 → -50%). Pausa al hover (CSS).
-// ═══════════════════════════════════════════════════════════════
-
 import { Download, Gamepad2 } from 'lucide-react'
 
 export interface TickerGame {
@@ -21,7 +11,6 @@ export interface TickerGame {
   downloads?: number
 }
 
-// Píldora de juego — cinta 1 (portada redonda + nombre + chip de versión). CLICABLE → detalle de la beta
 function Pill({ games, onOpen }: { games: TickerGame[]; onOpen?: (id: string) => void }) {
   return (
     <>
@@ -56,7 +45,6 @@ function Pill({ games, onOpen }: { games: TickerGame[]; onOpen?: (id: string) =>
   )
 }
 
-// Píldora de datos — cinta 2 (nombre + género + descargas)
 function PillMeta({ games }: { games: TickerGame[] }) {
   return (
     <>
@@ -83,7 +71,6 @@ function PillMeta({ games }: { games: TickerGame[] }) {
   )
 }
 
-// Etiqueta fija a la izquierda — el contenido pasa por debajo del degradado
 function Label({ text, from }: { text: string; from: string }) {
   return (
     <div
@@ -101,14 +88,12 @@ export function HeroTicker({ games, onOpenGame }: { games: TickerGame[]; onOpenG
   const list = games.filter(g => g.title)
   if (list.length === 0) return null
 
-  // Cada mitad del track debe sobrepasar el ancho de pantalla: si hay
-  // pocos juegos repetimos la secuencia hasta tener ~8 items por mitad.
   const reps = Math.max(1, Math.ceil(8 / list.length))
   const seq = Array.from({ length: reps }, () => list).flat()
 
   return (
     <div className="-mt-1 select-none">
-      {/* Cinta 1 — píldoras con portada + nombre, CLICABLES (va hacia la izquierda) */}
+      { }
       <div className="relative overflow-hidden bg-[#40302A] border-y-2 border-[#D9A441]/60">
         <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_12px,rgba(217,164,65,0.05)_12px,rgba(217,164,65,0.05)_24px)] pointer-events-none" />
         <div className="ticker-track py-2 relative">
@@ -117,7 +102,7 @@ export function HeroTicker({ games, onOpenGame }: { games: TickerGame[]; onOpenG
         </div>
         <Label text="★ En DevPlay" from="#40302A" />
       </div>
-      {/* Cinta 2 — género + descargas (va hacia la derecha) */}
+      { }
       <div className="relative overflow-hidden bg-[#C05B2E] border-b-2 border-[#D9A441]/60">
         <div className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,transparent,transparent_12px,rgba(64,48,42,0.08)_12px,rgba(64,48,42,0.08)_24px)] pointer-events-none" />
         <div className="ticker-track ticker-track-reverse py-1.5 relative">

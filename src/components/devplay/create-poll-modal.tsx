@@ -48,7 +48,7 @@ export function CreatePollModal() {
 
   function handleClose() {
     closeCreatePoll()
-    // Reset tras cerrar para no mostrar datos viejos al reabrir
+
     setTimeout(resetForm, 200)
   }
 
@@ -142,7 +142,7 @@ export function CreatePollModal() {
           </div>
         </DialogHeader>
 
-        {/* User info */}
+        { }
         <div className="flex items-center gap-3">
           {user && <UserAvatar username={user.username} avatar={user.avatar} size="md" className="shrink-0" />}
           <div className="min-w-0">
@@ -151,7 +151,7 @@ export function CreatePollModal() {
           </div>
         </div>
 
-        {/* Question */}
+        { }
         <div className="space-y-1.5">
           <Label htmlFor="poll-question" className="text-xs font-semibold">
             Pregunta
@@ -170,7 +170,7 @@ export function CreatePollModal() {
           </p>
         </div>
 
-        {/* Options */}
+        { }
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs font-semibold">
@@ -245,7 +245,7 @@ export function CreatePollModal() {
           )}
         </div>
 
-        {/* Settings */}
+        { }
         <div className="space-y-3 rounded-md bg-secondary/30 p-3">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -288,7 +288,7 @@ export function CreatePollModal() {
           </div>
         </div>
 
-        {/* Footer */}
+        { }
         <DialogFooter>
           <Button variant="outline" onClick={handleClose} className="rounded-full" disabled={submitting}>
             Cancelar

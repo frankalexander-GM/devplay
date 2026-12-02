@@ -1,20 +1,8 @@
-/**
- * scrape-itch.mjs — Rasca itch.io (juegos gratis por género) pa' llenar
- * DevPlay con betas REALES de la presentación.
- *
- * Devuelve scripts/itch-games.json con:
- *   { url, title, author, authorUrl, cover, description, platforms[], genreES }
- *
- * Notas:
- * - Sin dependencias nuevas (fetch nativo de bun) — regla de oro del repo.
- * - Portada preferida: og:image de la página del juego (más grande y nítida).
- * -Descripción: og:description real del dev (honesto, sin inventar).
- */
+
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
 
-// Género itch.io → género ES del schema de Betas
 const GENRES = [
   { slug: 'platformer', es: 'Plataformas' },
   { slug: 'rpg', es: 'RPG' },
@@ -26,7 +14,7 @@ const GENRES = [
   { slug: 'arcade', es: 'Otro' },
 ]
 
-const PER_GENRE = 5 // tomamos los 5 más populares gratis por género
+const PER_GENRE = 5
 const MAX_GAMES = 34
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -54,7 +42,7 @@ function parseCells(html) {
   const cells = html.split('<div class="game_cell').slice(1)
   const out = []
   for (const cell of cells) {
-    // Título + URL: <a ... class="title game_link" ... href="..." ...>Título</a>
+
     const mTitle = cell.match(
       /<a[^>]*class="title game_link"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/
     )
@@ -62,16 +50,13 @@ function parseCells(html) {
     const url = mTitle[1]
     const title = decodeEntities(mTitle[2].replace(/<[^>]+>/g, '')).trim()
 
-    // Autor: <div class="game_author"><a ... href="https://x.itch.io" ...>Nombre</a>
     const mAuthor = cell.match(/<div class="game_author"><a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/)
     const author = mAuthor ? decodeEntities(mAuthor[2].trim()) : null
     const authorUrl = mAuthor ? mAuthor[1] : null
 
-    // Portada: <img ... data-lazy_src="...">
     const mCover = cell.match(/data-lazy_src="([^"]+)"/)
     const cover = mCover ? mCover[1] : null
 
-    // Plataformas: web_flag o iconos
     const platforms = []
     if (cell.includes('web_flag')) platforms.push('Web')
     if (cell.includes('icon-windows8')) platforms.push('PC')
@@ -86,7 +71,7 @@ function parseCells(html) {
 }
 
 function parseGamePage(html) {
-  // og:image y og:description de la página del juego
+
   const mImg = html.match(/property="og:image" content="([^"]+)"/)
   const mDesc =
     html.match(/property="og:description" content="([^"]*)"/) ||
@@ -99,7 +84,6 @@ function parseGamePage(html) {
   }
 }
 
-// ============ Main ============
 const byUrl = new Map()
 
 for (const g of GENRES) {

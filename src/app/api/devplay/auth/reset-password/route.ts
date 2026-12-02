@@ -5,10 +5,6 @@ import { z } from 'zod'
 import { verifyLoginCode } from '@/lib/login-code'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 
-// POST /api/devplay/auth/reset-password
-// Paso 2 de la recuperación 🔑: valida el CÓDIGO de 6 dígitos y guarda la
-// contraseña nueva. También acepta el formato antiguo por enlace (token)
-// para no romper correos ya enviados.
 const codeSchema = z.object({
   email: z.string().email(),
   code: z.string().regex(/^\d{6}$/, 'El código debe tener 6 dígitos'),
@@ -21,7 +17,7 @@ const legacySchema = z.object({
 })
 
 export async function POST(req: NextRequest) {
-  // Anti fuerza bruta 🛡️: máx. 10 intentos por IP cada minuto
+
   const rl = rateLimit(req, 'reset-password', 10, 60_000)
   if (!rl.ok) return tooMany(rl.retryAfter)
 
@@ -30,7 +26,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Datos inválidos' }, { status: 400 })
   }
 
-  // ===== Camino nuevo: código de 6 dígitos =====
   const byCode = codeSchema.safeParse(body)
   if (byCode.success) {
     const { email, code, password } = byCode.data
@@ -60,7 +55,6 @@ export async function POST(req: NextRequest) {
     })
   }
 
-  // ===== Camino antiguo (compatibilidad): enlace con token =====
   const legacy = legacySchema.safeParse(body)
   if (legacy.success) {
     const { token, password } = legacy.data

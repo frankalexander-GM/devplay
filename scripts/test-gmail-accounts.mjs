@@ -1,11 +1,7 @@
-/**
- * Prueba cuál cuenta de Gmail hace match con la App Password del .env
- * (usa nodemailer verify(): conecta y autentica, NO envía nada)
- */
+
 import nodemailer from 'nodemailer'
 import { readFileSync } from 'fs'
 
-// Lee SMTP_PASS del .env manualmente (evita depender del arranque de Next)
 const env = readFileSync(new URL('../.env', import.meta.url), 'utf8')
 const pass = env.match(/^SMTP_PASS=(.+)$/m)?.[1]?.trim()
 if (!pass) { console.error('no hay SMTP_PASS en .env'); process.exit(1) }

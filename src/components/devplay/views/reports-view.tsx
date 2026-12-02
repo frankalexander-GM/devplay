@@ -13,11 +13,6 @@ import {
   TrendingUp, Star, LogIn, Flame,
 } from 'lucide-react'
 
-/**
- * Vista "Reportes" — resumen de actividad de tu cuenta:
- * Actividad personal: resumen de tu cuenta, actividad semanal y tus
- * publicaciones más queridas.
- */
 export function ReportsView() {
   const { user, isAuthed, isGuest } = useCurrentUser()
   const openAuth = useUIStore((s) => s.openAuth)
@@ -75,7 +70,7 @@ export function ReportsView() {
 
   return (
     <div className="space-y-4 pb-8">
-      {/* Header */}
+      { }
       <div className="glass-card p-4 flex items-center gap-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-gradient-to-br from-wine-400 to-bronze-500 text-white shadow-sm">
           <ClipboardList className="h-5 w-5" />
@@ -97,7 +92,7 @@ export function ReportsView() {
         </div>
       ) : (
         <>
-          {/* Totales */}
+          { }
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {cards.map((card, i) => {
               const Icon = card.icon
@@ -121,7 +116,7 @@ export function ReportsView() {
             })}
           </div>
 
-          {/* Actividad + resumen */}
+          { }
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="glass-card p-4">
               <div className="flex items-center gap-2 mb-3">
@@ -172,7 +167,7 @@ export function ReportsView() {
             </div>
           </div>
 
-          {/* Top publicaciones */}
+          { }
           <div className="glass-card p-4">
             <h3 className="text-sm font-bold mb-3 flex items-center gap-1.5">
               <Flame className="h-4 w-4 text-wine-500" />
@@ -211,7 +206,7 @@ export function ReportsView() {
             )}
           </div>
 
-          {/* Nota */}
+          { }
           <p className="text-[11px] text-muted-foreground text-center px-4">
             Tus reportes son privados: solo tú puedes verlos.
           </p>

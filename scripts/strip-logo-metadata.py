@@ -26,7 +26,6 @@ open(F, 'wb').write(out)
 print('chunks eliminados:', removed or 'ninguno')
 print('tamaño: antes', len(src), '→ ahora', len(out), 'bytes')
 
-# Verificación: re-escanear y confirmar que solo quedan esenciales
 data = open(F, 'rb').read()
 pos, final = 8, []
 while pos < len(data):

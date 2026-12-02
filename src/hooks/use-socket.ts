@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { io, Socket } from 'socket.io-client'
 import type { ChatMessage } from '@/types/devplay'
-// Re-export para que los componentes puedan importar el tipo desde aquí
+
 export type { ChatMessage } from '@/types/devplay'
 import { chatService } from '@/services/devplay-service'
 
@@ -16,25 +16,16 @@ export interface LiveNotification {
   message: string
 }
 
-// URL del realtime:
-//  - NEXT_PUBLIC_REALTIME_URL definida (Coolify/prod) → se usa directa.
-//  - Si no (sandbox/local) → mismo origen con XTransformPort=3003.
 const CUSTOM_RT_URL = process.env.NEXT_PUBLIC_REALTIME_URL || ''
 const SOCKET_URL = CUSTOM_RT_URL || (typeof window !== 'undefined' ? window.location.origin : '/')
-// Caddy (producción) enruta el realtime con este query param; en dev lo
-// intercepta el rewrite de Next por el EIO. Como query OPT (no en la URI)
-// para que el parser de socket.io-client no lo confunda con el namespace.
 
-// ===== Token firmado para el handshake 🔐 (tarea 33: blindaje) =====
-// El backend lo emite firmado (HMAC) y el realtime-service lo verifica:
-// sin sesión NO hay socket — nadie puede suplantar a otro usuario.
 let cachedToken: string | null = null
 let tokenPromise: Promise<string | null> | null = null
 
 function tokenUsable(t: string | null): boolean {
   if (!t) return false
   const exp = Number(t.split('.')[0])
-  return Number.isFinite(exp) && exp - Date.now() > 60_000 // margen de 1 min
+  return Number.isFinite(exp) && exp - Date.now() > 60_000
 }
 
 export async function ensureRealtimeToken(): Promise<string | null> {
@@ -58,30 +49,24 @@ export async function ensureRealtimeToken(): Promise<string | null> {
 }
 
 let socketInstance: Socket | null = null
-// reintentos de conexión con refresco de token (evita bucle infinito sin sesión)
+
 let reconnectTries = 0
 
 export function getSocket(): Socket {
   if (!socketInstance) {
     socketInstance = io(SOCKET_URL, {
       path: '/',
-      // En el sandbox, Caddy enruta el realtime con este query param.
-      // Con URL propia (Coolify) no hace falta.
+
       ...(CUSTOM_RT_URL ? {} : { query: { XTransformPort: '3003' } }),
-      // Polling puro: funciona a través de CUALQUIER proxy HTTP (Next dev,
-      // Caddy/Coolify, Railway). El upgrade websocket a través del proxy dev
-      // crea conexiones zombi (el upgrade nunca llega al server), así que lo
-      // desactivamos. Para chat en vivo es más que suficiente.
+
       transports: ['polling'],
       upgrade: false,
-      autoConnect: false, // conectamos tras conseguir el token 🔐
+      autoConnect: false,
       reconnection: true,
       reconnectionAttempts: 15,
       reconnectionDelay: 2000,
       timeout: 15000,
-      // auth con CALLBACK (API real de socket.io-client): se evalúa en CADA
-      // intento de conexión → token siempre fresco. (Un `() => objeto` sin
-      // llamar al cb deja el handshake colgado para siempre 🫠)
+
       auth: (cb: (data: Record<string, string>) => void) => cb({ token: cachedToken ?? '' }),
     })
 
@@ -89,11 +74,9 @@ export function getSocket(): Socket {
       reconnectTries = 0
     })
 
-    // Si el handshake falla (token vencido/ausente), refrescamos el token
-    // y reintentamos un número finito de veces
     socketInstance.on('connect_error', () => {
       cachedToken = null
-      if (reconnectTries >= 5) return // sin sesión de verdad: no insistir más
+      if (reconnectTries >= 5) return
       reconnectTries++
       ensureRealtimeToken()
         .catch(() => null)
@@ -106,7 +89,6 @@ export function getSocket(): Socket {
   return socketInstance
 }
 
-/** Reintenta conexión (p.ej. justo después de iniciar sesión en la app) */
 export function reconnectSocketWithFreshToken(): void {
   if (typeof window === 'undefined') return
   cachedToken = null
@@ -133,8 +115,6 @@ export function useSocket() {
     const socket = getSocket()
     let cancelled = false
 
-    // 1) Conseguir token firmado → 2) conectar
-    // (socket.disconnected es true al inicio — la condición correcta es !connected)
     ensureRealtimeToken().then(() => {
       if (!cancelled && !socket.connected && !(socket as any).active) socket.connect()
     })
@@ -160,7 +140,6 @@ export function useWorldChat(currentUserId: string | null | undefined, currentUs
   const { socket, isConnected } = useSocket()
   const hasJoined = useRef(false)
 
-  // Load initial messages + subscribe to socket events
   useEffect(() => {
     if (!socket) return
 
@@ -179,8 +158,7 @@ export function useWorldChat(currentUserId: string | null | undefined, currentUs
     const onChatMessage = (msg: ChatMessage) => {
       setMessages((prev) => [...prev.slice(-100), msg])
     }
-    // Privacidad total 🤫: el servidor ya NO emite conteos de conectados
-    // ni listas de presentes — nadie sabe quién está en la sala.
+
     const onMessagesDeleted = (payload: { ids?: string[] }) => {
       const ids = new Set(payload?.ids ?? [])
       setMessages((prev) => prev.filter((m) => !ids.has(m.id)))
@@ -195,16 +173,14 @@ export function useWorldChat(currentUserId: string | null | undefined, currentUs
     }
   }, [socket])
 
-  // Auto-join chat when socket is connected and user info is available
   useEffect(() => {
     if (!socket || !isConnected || !currentUserId || !currentUsername) return
     if (hasJoined.current) return
     hasJoined.current = true
-    // El servidor usa la identidad VERIFICADA del token; esto es solo señuelo
+
     socket.emit('chat:join', { userId: currentUserId, username: currentUsername })
   }, [socket, isConnected, currentUserId, currentUsername])
 
-  // Reset join flag if socket disconnects (so we re-join on reconnect)
   useEffect(() => {
     if (!isConnected) {
       hasJoined.current = false
@@ -220,7 +196,6 @@ export function useWorldChat(currentUserId: string | null | undefined, currentUs
     })
   }, [socket, currentUserId, currentUsername])
 
-  // Eliminar un mensaje propio (optimista + confirmación en el servidor)
   const deleteMessage = useCallback(async (id: string): Promise<boolean> => {
     setMessages((prev) => prev.filter((m) => m.id !== id))
     try {
@@ -231,10 +206,8 @@ export function useWorldChat(currentUserId: string | null | undefined, currentUs
     }
   }, [])
 
-  // Limpiar el historial local (solo en este dispositivo)
   const clearMessages = useCallback(() => setMessages([]), [])
 
-  // Eliminar del servidor todos mis mensajes de la sala
   const deleteMyMessages = useCallback(async (): Promise<number> => {
     try {
       const res = await chatService.deleteMyMessages()

@@ -27,7 +27,7 @@ const schema = z.object({
   profession: z.string().max(100).optional().nullable(),
   birthDate: z.string().optional().nullable(),
   socialLinks: z.record(z.string()).optional().nullable(),
-  // Onboarding + idioma 🌐
+
   tourCompleted: z.boolean().optional(),
   language: z.enum(['es', 'en']).optional(),
 })

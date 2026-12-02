@@ -1,19 +1,4 @@
-/**
- * DevPlay Mailer 📬
- * Envío de correos reales (recuperación de contraseña, códigos de seguridad,
- * bienvenida) vía SMTP. Funciona con Gmail (app password), Outlook, Zoho,
- * Resend SMTP o el SMTP integrado de Supabase.
- *
- * Configuración en .env:
- *   SMTP_HOST=smtp.gmail.com
- *   SMTP_PORT=465
- *   SMTP_USER=tucorreo@gmail.com
- *   SMTP_PASS=tu-app-password
- *   MAIL_FROM="DevPlay <no-reply@devplay.app>"
- *
- * ⚠️ Sin SMTP configurado → los enlaces/códigos se registran en el log del
- * servidor y se devuelven como devToken/devCode (modo demo), igual que antes.
- */
+
 
 import nodemailer from 'nodemailer'
 
@@ -34,10 +19,9 @@ function getTransport(): ReturnType<typeof nodemailer.createTransport> {
     transporter = nodemailer.createTransport({
       host: SMTP_HOST,
       port: SMTP_PORT,
-      secure: SMTP_PORT === 465, // 465 = SSL implícito; 587 usa STARTTLS
+      secure: SMTP_PORT === 465,
       auth: { user: SMTP_USER!, pass: SMTP_PASS! },
-      // Gmail conecta en <1s; con estos topes, si el correo no responde
-      // la web no se queda colgada esperando (máx ~10s y sigue).
+
       connectionTimeout: 10_000,
       greetingTimeout: 10_000,
       socketTimeout: 15_000,
@@ -66,11 +50,6 @@ export async function sendMail(opts: { to: string; subject: string; html: string
     return false
   }
 }
-
-/* ============================================================
-   Plantillas — estética retro Terracota & Crema de DevPlay 🧡
-   (tablas simples, compatibles con Gmail/Outlook)
-   ============================================================ */
 
 const CREAM = '#FBF3E4'
 const INK = '#4A2E21'
@@ -140,8 +119,6 @@ function button(url: string, label: string): string {
     <a href="${url}" style="color:${TERRA_DARK};">${url}</a>
   </p>`
 }
-
-/* ===== Correos concretos ===== */
 
 export function resetPasswordEmail(username: string, resetUrl: string) {
   return {

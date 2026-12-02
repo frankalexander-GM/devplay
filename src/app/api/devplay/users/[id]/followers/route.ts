@@ -2,10 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { normalizeUserTags } from '@/lib/user-utils'
 
-/**
- * GET /api/devplay/users/[id]/followers
- * Lista los seguidores de un usuario.
- */
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }

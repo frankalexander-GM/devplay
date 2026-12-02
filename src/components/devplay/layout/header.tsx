@@ -124,7 +124,7 @@ export function Header() {
       id="devplay-header"
       className="glass-strong sticky top-0 z-40 flex h-16 items-center gap-2 border-b-[3px] border-double border-border px-3 sm:px-4"
     >
-      {/* Botón menú móvil — hamburguesa animada */}
+      { }
       <button
         onClick={toggleMobileSidebar}
         className="lg:hidden relative flex h-10 w-10 items-center justify-center rounded-md hover:bg-secondary/60 transition"
@@ -152,7 +152,7 @@ export function Header() {
         </span>
       </button>
 
-      {/* Logo */}
+      { }
       <button
         onClick={() => setView('explore')}
         className="flex items-center gap-2 shrink-0"
@@ -165,7 +165,7 @@ export function Header() {
         <span className="hidden sm:block font-display text-xl font-bold tracking-tight text-foreground">DevPlay</span>
       </button>
 
-      {/* Search */}
+      { }
       <div className="hidden md:flex flex-1 max-w-md mx-2">
         <button
           onClick={() => setSearchOpen(true)}
@@ -176,7 +176,7 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile search button */}
+      { }
       <Button
         variant="ghost"
         size="icon"
@@ -189,7 +189,7 @@ export function Header() {
 
       <div className="flex-1 md:hidden" />
 
-      {/* Create menu — SOLO desktop (lg+); en móvil/tablet vive en el dock de abajo 📍 */}
+      { }
       {canCreate && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -215,7 +215,7 @@ export function Header() {
         </DropdownMenu>
       )}
 
-      {/* Theme toggle (claro/oscuro) */}
+      { }
       <Button
         variant="ghost"
         size="icon"
@@ -230,7 +230,7 @@ export function Header() {
         )}
       </Button>
 
-      {/* Notifications */}
+      { }
       {user && (
         <DropdownMenu open={notifOpen} onOpenChange={handleNotifOpen}>
           <DropdownMenuTrigger asChild>
@@ -274,7 +274,7 @@ export function Header() {
         </DropdownMenu>
       )}
 
-      {/* User menu / Login */}
+      { }
       {user ? (
         <div className="relative">
           <Button
@@ -332,7 +332,7 @@ export function Header() {
         </Button>
       )}
 
-      {/* Search modal */}
+      { }
       <SearchModal open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   )

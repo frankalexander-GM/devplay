@@ -29,8 +29,7 @@ export function ExploreView() {
   const { user, isGuest } = useCurrentUser()
   const [filter, setFilter] = useState<FeedFilter>(communityTab === 'trending' ? 'trending' : 'foryou')
   const [prevSignal, setPrevSignal] = useState(communitySignal)
-  // Sincroniza la pestaña cuando se llega desde "Trending" del sidebar,
-  // ajustando el estado durante el render (patrón recomendado, sin effects)
+
   if (communitySignal !== prevSignal) {
     setPrevSignal(communitySignal)
     if (communityTab === 'trending') setFilter('trending')
@@ -69,11 +68,8 @@ export function ExploreView() {
     return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   })
 
-  // Descubrir juegos: GIF primero, luego los de más capturas (orden editorial)
   const discoverBetas = orderBetasByRichness(discoverData?.posts ?? [], (p) => p.beta).slice(0, 4)
 
-  // Cintas del hero: los juegos 5–16 del orden editorial (los 4 mejores ya
-  // aparecen en grande en la tira "Descubrir juegos" — evita repetirlos aquí)
   const tickerGames = orderBetasByRichness(discoverData?.posts ?? [], (p) => p.beta)
     .filter((p) => p.beta?.title)
     .slice(4, 16)
@@ -97,9 +93,9 @@ export function ExploreView() {
 
   return (
     <div className="space-y-4">
-      {/* ===== HERO BANNER — ilustración retro con velo espresso ===== */}
+      { }
       <div className="relative h-72 sm:h-80 rounded-sm overflow-hidden frame-double bg-foreground text-background dark:bg-card dark:text-foreground">
-        {/* Foto retro de fondo */}
+        { }
         <Image
           src="/hero-devplay.png"
           alt=""
@@ -109,13 +105,13 @@ export function ExploreView() {
           sizes="(max-width: 768px) 100vw, 896px"
           className="object-cover sepia-[0.22] contrast-[0.95] brightness-[0.92]"
         />
-        {/* Velo espresso/cacao para legibilidad del texto */}
+        { }
         <div className="absolute inset-0 bg-foreground/72 dark:bg-background/78" />
 
-        {/* Filetes ornamentales decorativos de fondo */}
+        { }
         <div className="absolute inset-3 border border-current/15 pointer-events-none" />
 
-        {/* Content */}
+        { }
         <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 py-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -159,10 +155,10 @@ export function ExploreView() {
         </div>
       </div>
 
-      {/* Cintas de teletipo — los juegos pasando, como en las gacetas retro 🎞️ */}
+      { }
       <HeroTicker games={tickerGames} onOpenGame={(postId) => useUIStore.getState().openPostDetail(postId)} />
 
-      {/* ===== DESCUBRIR JUEGOS — siempre arriba, justo bajo el hero, nada la baja ===== */}
+      { }
       {discoverBetas.length > 0 && (
         <div>
           <div className="flex items-center justify-between mb-2 px-1">
@@ -222,7 +218,7 @@ export function ExploreView() {
         </div>
       )}
 
-      {/* ===== POST COMPOSER ===== */}
+      { }
       {user && (
         <div className="glass-card p-3 flex items-center gap-3">
           <UserAvatar username={user.username} avatar={user.avatar} size="md" className="shrink-0" />
@@ -241,7 +237,7 @@ export function ExploreView() {
         </div>
       )}
 
-      {/* ===== FILTER TABS ===== */}
+      { }
       <div id="devplay-feed" className="flex gap-1 border-b border-border/40 sticky top-16 z-10 bg-background/80">
         {filters.map((f) => {
           const active = filter === f.id
@@ -250,7 +246,7 @@ export function ExploreView() {
               key={f.id}
               onClick={() => {
                 setFilter(f.id)
-                // Al elegir manualmente, se limpia el filtro procedente del sidebar
+
                 if (communityTab) setCommunityTab(null)
               }}
               className={cn(
@@ -270,7 +266,7 @@ export function ExploreView() {
         })}
       </div>
 
-      {/* ===== FEED ===== */}
+      { }
       {isLoading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
@@ -292,7 +288,7 @@ export function ExploreView() {
           {sorted.map((post, i) => (
             <div key={post.id} className="space-y-4">
               <PostCard post={post} onChange={refresh} />
-              {/* Espacio de publicidad cada N posts 📢 (no molesta, patrocina la plaza) */}
+              { }
               {(i + 1) % AD_EVERY_POSTS === 0 && i !== sorted.length - 1 && <AdSlot />}
             </div>
           ))}

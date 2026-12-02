@@ -1,4 +1,4 @@
-// 🔍 Inspección rápida de patrones de datos (solo lectura)
+
 import { PrismaClient } from '@prisma/client';
 
 const SUPA = process.env.SUPA;
@@ -20,7 +20,6 @@ const withBeta = await db.post.count({ where: { type: 'POST', beta: { isNot: nul
 const withPoll = await db.post.count({ where: { type: 'POST', poll: { isNot: null } } });
 console.log(`POST con beta: ${withBeta}, POST con poll: ${withPoll}`);
 
-// ¿cuántos POST de texto tienen comentarios/likes? (para saber qué se borra en cascada)
 const textPosts = await db.post.findMany({ where: { type: 'POST', beta: null, poll: null, stream: null }, select: { id: true, _count: { select: { comments: true, likes: true } } } });
 const totCom = textPosts.reduce((a, p) => a + p._count.comments, 0);
 const totLikes = textPosts.reduce((a, p) => a + p._count.likes, 0);

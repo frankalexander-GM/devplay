@@ -35,14 +35,12 @@ export function AuthModal() {
   const [errors, setErrors] = useState<FieldError[]>([])
   const [showForgot, setShowForgot] = useState(false)
 
-  // login state
   const [loginEmail, setLoginEmail] = useState('')
   const [loginPassword, setLoginPassword] = useState('')
   const [showLoginPass, setShowLoginPass] = useState(false)
   const [rememberMe, setRememberMe] = useState(true)
   const [capsLockOn, setCapsLockOn] = useState(false)
 
-  // register state
   const [regEmail, setRegEmail] = useState('')
   const [regUsername, setRegUsername] = useState('')
   const [regFullName, setRegFullName] = useState('')
@@ -53,25 +51,21 @@ export function AuthModal() {
   const [usernameTaken, setUsernameTaken] = useState(false)
   const [checkingUsername, setCheckingUsername] = useState(false)
 
-  // Paso 2 del registro: confirmar el correo con un código 🔐
   const [regCodeStep, setRegCodeStep] = useState(false)
   const [regCode, setRegCode] = useState('')
   const [regSentTo, setRegSentTo] = useState('')
   const [regResendLoading, setRegResendLoading] = useState(false)
-  // Honeypot anti-bots 🍯: campo invisible pa' humanos. Si llega con contenido
-  // al server, es un bot y se descarta en silencio.
+
   const [honeypot, setHoneypot] = useState('')
 
-  // ===== Validaciones en tiempo real =====
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail || regEmail)
   const usernameValid = /^[a-zA-Z0-9_]{3,20}$/.test(regUsername)
-  const usernameFree = usernameValid && !checkingUsername && !usernameTaken // disponible de verdad
+  const usernameFree = usernameValid && !checkingUsername && !usernameTaken
   const fullNameValid = /^[\p{L}\p{N}][\p{L}\p{N} .'-]{1,29}$/u.test(regFullName.trim())
   const ageNum = parseInt(regAge, 10)
   const ageValid = Number.isInteger(ageNum) && ageNum >= 13 && ageNum <= 120
   const passwordStrength = getPasswordStrength(regPassword)
 
-  // ===== Disponibilidad real del nombre de usuario (con espera) =====
   useEffect(() => {
     setUsernameTaken(false)
     if (!usernameValid) {
@@ -92,15 +86,12 @@ export function AuthModal() {
     return () => clearTimeout(t)
   }, [regUsername, usernameValid])
 
-  // Sugerencia amable: proponer usuario a partir del correo
   function suggestUsername() {
     if (!regUsername && regEmail.includes('@')) {
       const base = regEmail.split('@')[0].replace(/[^a-zA-Z0-9_]/g, '').slice(0, 16)
       if (base.length >= 3) setRegUsername(base)
     }
   }
-
-  // (validaciones definidas arriba)
 
   function getPasswordStrength(pwd: string): { score: number; label: string; color: string } {
     let score = 0
@@ -136,8 +127,7 @@ export function AuthModal() {
     setLoading(true)
     setErrors([])
     try {
-      // Login DIRECTO con email + contraseña — sin código de verificación.
-      // El authorize de NextAuth acepta el camino 2 (contraseña clásica).
+
       const res = await signIn('credentials', {
         email: loginEmail,
         password: loginPassword,
@@ -174,7 +164,7 @@ export function AuthModal() {
     setErrors([])
     try {
       const data: any = await authService.register({ email: regEmail, username: regUsername, password: regPassword, fullName: regFullName.trim(), age: ageNum, website: honeypot })
-      // Paso 1 listo: la cuenta existe → pedir el código enviado al correo 📮
+
       setRegSentTo(data?.sentTo || 'tu correo')
       setRegCode('')
       setRegCodeStep(true)
@@ -206,7 +196,7 @@ export function AuthModal() {
         setErrors([{ field: 'regCode', message: data.error || 'Código incorrecto o expirado. Revisa tu correo.' }])
         return
       }
-      // Correo confirmado → sesión con email+contraseña (camino 2 del authorize)
+
       const s = await signIn('credentials', { email: regEmail, password: regPassword, redirect: false })
       if (s?.error) {
         setErrors([{ field: 'regCode', message: 'Correo confirmado, pero falló el acceso. Inicia sesión normal.' }])
@@ -273,9 +263,9 @@ export function AuthModal() {
   return (
     <Dialog open={authModalOpen} onOpenChange={(o) => !o && closeAuth()}>
       <DialogContent className="glass-strong max-w-md rounded-lg p-0 overflow-hidden border-border/60">
-        {/* Título oculto: solo para lectores de pantalla */}
+        { }
         <DialogTitle className="sr-only">{activeTab === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}</DialogTitle>
-        {/* ===== Header con branding ===== */}
+        { }
         <div className="relative px-6 pt-6 pb-4 text-center border-b border-border/40">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
           <div className="relative">
@@ -289,7 +279,7 @@ export function AuthModal() {
           </div>
         </div>
 
-        {/* ===== Tab switcher ===== */}
+        { }
         <div className="px-6 pt-4">
           <div className="grid w-full grid-cols-2 gap-1 rounded-lg bg-secondary/50 p-1">
             <button
@@ -319,7 +309,7 @@ export function AuthModal() {
           </div>
         </div>
 
-        {/* ===== Formularios ===== */}
+        { }
         <div className="px-6 pb-6 pt-4">
           <AnimatePresence mode="wait">
             {activeTab === 'login' ? (
@@ -332,7 +322,7 @@ export function AuthModal() {
                 onSubmit={handleLogin}
                 className="space-y-4"
               >
-                {/* Email */}
+                { }
                 <FormField
                   label="Email"
                   icon={Mail}
@@ -352,7 +342,7 @@ export function AuthModal() {
                   />
                 </FormField>
 
-                {/* Password */}
+                { }
                 <FormField
                   label="Contraseña"
                   icon={Lock}
@@ -387,7 +377,7 @@ export function AuthModal() {
                   </p>
                 )}
 
-                {/* Remember + Forgot */}
+                { }
                 <div className="flex items-center justify-between text-xs">
                   <label className="flex items-center gap-2 cursor-pointer">
                     <Checkbox checked={rememberMe} onCheckedChange={(v) => setRememberMe(!!v)} />
@@ -402,7 +392,7 @@ export function AuthModal() {
                   </button>
                 </div>
 
-                {/* Submit */}
+                { }
                 <Button
                   type="submit"
                   disabled={loading}
@@ -417,7 +407,7 @@ export function AuthModal() {
               </motion.form>
             ) : (
               regCodeStep ? (
-                /* ===== Paso 2 del registro: confirmar correo 🔐 ===== */
+
                 <motion.form
                   key="reg-code"
                   initial={{ opacity: 0, x: 10 }}
@@ -489,9 +479,7 @@ export function AuthModal() {
                 onSubmit={handleRegister}
                 className="space-y-4"
               >
-                {/* Honeypot anti-bots 🍯 — invisible pa' humanos (aria-hidden +
-                    tabIndex -1 + truco CSS position absolute fuera de vista).
-                    Los bots de spam rellenan TODOS los inputs automáticamente. */}
+                { }
                 <div className="absolute left-[-9999px] top-[-9999px]" aria-hidden="true">
                   <label htmlFor="reg-website">No llenes este campo</label>
                   <input
@@ -505,14 +493,14 @@ export function AuthModal() {
                   />
                 </div>
 
-                {/* Beneficios */}
+                { }
                 <div className="flex items-center justify-center gap-3 text-[10px] font-medium text-muted-foreground bg-secondary/40 rounded-md py-2 px-3">
                   <span className="flex items-center gap-1"><Check className="h-3 w-3 text-olive-500" /> Gratis</span>
                   <span className="flex items-center gap-1"><Check className="h-3 w-3 text-olive-500" /> Publica y comparte</span>
                   <span className="flex items-center gap-1"><Check className="h-3 w-3 text-olive-500" /> Habla con Pixel 🤖</span>
                 </div>
 
-                {/* Email */}
+                { }
                 <FormField
                   label="Email"
                   icon={Mail}
@@ -537,7 +525,7 @@ export function AuthModal() {
                   )}
                 </FormField>
 
-                {/* Username */}
+                { }
                 <FormField
                   label="Nombre de usuario"
                   icon={AtSign}
@@ -565,7 +553,7 @@ export function AuthModal() {
                   ) : null}
                 </FormField>
 
-                {/* Nombre de perfil */}
+                { }
                 <FormField
                   label="Nombre de perfil"
                   icon={User}
@@ -590,7 +578,7 @@ export function AuthModal() {
                   )}
                 </FormField>
 
-                {/* Edad — declaración obligatoria (Ley 1581 Art. 7: menores de 13 no) 🎂 */}
+                { }
                 <FormField
                   label="Edad"
                   icon={Cake}
@@ -615,7 +603,7 @@ export function AuthModal() {
                   )}
                 </FormField>
 
-                {/* Password */}
+                { }
                 <FormField
                   label="Contraseña"
                   icon={Lock}
@@ -646,7 +634,7 @@ export function AuthModal() {
                   />
                 </FormField>
 
-                {/* Avisos FUERA del campo para no descuadrar los iconos 🎯 */}
+                { }
                 {capsLockOn && (
                   <p className="text-[10px] text-amber-500 flex items-center gap-1">
                     <ArrowBigUp className="h-3 w-3" /> Bloq Mayús activado
@@ -671,7 +659,7 @@ export function AuthModal() {
                   </div>
                 )}
 
-                {/* Terms */}
+                { }
                 <div>
                   <label className="flex items-start gap-2 cursor-pointer">
                     <Checkbox
@@ -691,7 +679,7 @@ export function AuthModal() {
                   )}
                 </div>
 
-                {/* Submit */}
+                { }
                 <Button
                   type="submit"
                   disabled={loading || !agreeTerms}
@@ -708,7 +696,7 @@ export function AuthModal() {
             )}
           </AnimatePresence>
 
-          {/* ===== Guest ===== */}
+          { }
           <Button
             variant="outline"
             onClick={handleGuest}
@@ -723,7 +711,7 @@ export function AuthModal() {
             Explorar como invitado
           </Button>
 
-          {/* ===== Security badge ===== */}
+          { }
           <div className="flex items-center justify-center gap-1.5 mt-4 text-[10px] text-muted-foreground">
             <Shield className="h-3 w-3 text-olive-500" />
             <span>Tus datos están protegidos con cifrado</span>
@@ -731,13 +719,12 @@ export function AuthModal() {
         </div>
       </DialogContent>
 
-      {/* Modal de recuperar contraseña */}
+      { }
       <ForgotPasswordModal open={showForgot} onClose={() => setShowForgot(false)} />
     </Dialog>
   )
 }
 
-// ===== FormField wrapper =====
 function FormField({
   label,
   icon: Icon,

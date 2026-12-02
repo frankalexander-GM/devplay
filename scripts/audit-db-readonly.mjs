@@ -1,5 +1,5 @@
-// Auditoría COMPLETA de la BD (solo lectura — nada de escrituras)
-// Verifica que TODA la data implementada siga intacta en Supabase.
+
+
 const { PrismaClient } = require('@prisma/client')
 const p = new PrismaClient({ datasources: { db: { url: process.env.SUPA_URL } } })
 
@@ -43,7 +43,6 @@ async function count(model, where) {
   console.log('🚫 Blocks:', await count('block'), '| 🚩 Reports:', await count('report'))
   console.log('🔐 LoginCodes:', await count('loginCode'), '| LoginEvents:', await count('loginEvent'))
 
-  // Muestra de las betas sembradas (las de itch.io)
   const sample = await p.beta.findMany({ take: 5, orderBy: { createdAt: 'desc' }, select: { title: true, version: true, genre: true, downloads: true } })
   console.log('── muestra betas:', sample.map(b => `${b.title} (${b.genre}, ${b.downloads} desc)`).join(' | '))
   await p.$disconnect()

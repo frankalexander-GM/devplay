@@ -1,6 +1,4 @@
-/**
- * Servicio de Seguridad
- */
+
 
 const API_BASE = '/api/devplay'
 

@@ -1,8 +1,4 @@
-/**
- * /api/devplay/dm/[userId] — hilo de conversación privada con un usuario 💬
- *  - GET    → últimos mensajes + datos de la contraparte (marca como leídos)
- *  - POST   → enviar mensaje (valida bloqueos, antiflood, filtro de palabras)
- */
+
 
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
@@ -14,8 +10,6 @@ import { filterProfanity } from '@/lib/profanity'
 const TAKE = 60
 const MAX_PER_MINUTE = 20
 
-// Notifica al servicio realtime para entrega en vivo por socket.
-// Local: 127.0.0.1:3004 · Docker/Coolify: http://realtime:3004 (REALTIME_INTERNAL_URL)
 const REALTIME_INTERNAL_URL = process.env.REALTIME_INTERNAL_URL || 'http://127.0.0.1:3004'
 function notifyRealtime(payload: Record<string, unknown>) {
   fetch(`${REALTIME_INTERNAL_URL}/internal/dm`, {
@@ -23,7 +17,7 @@ function notifyRealtime(payload: Record<string, unknown>) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(2500),
-  }).catch(() => {}) // si realtime está caído, el mensaje igual se guarda
+  }).catch(() => {})
 }
 
 export async function GET(
@@ -72,7 +66,6 @@ export async function GET(
       take: TAKE,
     })
 
-    // Marcar como leídos los que me llegaron
     await db.directMessage.updateMany({
       where: { senderId: peerId, recipientId: me, readAt: null },
       data: { readAt: new Date() },
@@ -111,7 +104,6 @@ export async function POST(
       return NextResponse.json({ error: 'No puedes hablar contigo mismo jaja' }, { status: 400 })
     }
 
-    // Anti-spam 🛡️: máx. 25 DMs por usuario cada minuto
     const rl = rateLimitByKey(`dm:${me}`, 25, 60_000)
     if (!rl.ok) return tooMany(rl.retryAfter, 'Estás enviando mensajes muy rápido 😅 Espera un momentico.')
 
@@ -145,7 +137,6 @@ export async function POST(
       return NextResponse.json({ error: 'No hay conversación disponible' }, { status: 403 })
     }
 
-    // Antiflood de servidor: máx. 20 mensajes por minuto
     const minuteAgo = new Date(Date.now() - 60_000)
     const recent = await db.directMessage.count({
       where: { senderId: me, createdAt: { gte: minuteAgo } },

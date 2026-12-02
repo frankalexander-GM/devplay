@@ -27,7 +27,7 @@ function buildEmbedUrl(platform: string, rawUrl: string): string {
   try {
     const u = new URL(rawUrl)
     if (platform === 'TWITCH') {
-      // twitch.tv/username or twitch.tv/videos/123
+
       if (u.hostname.includes('twitch.tv')) {
         const parts = u.pathname.split('/').filter(Boolean)
         if (parts[0] === 'videos' && parts[1]) {
@@ -39,7 +39,7 @@ function buildEmbedUrl(platform: string, rawUrl: string): string {
       }
     }
     if (platform === 'YOUTUBE') {
-      // youtu.be/ID or youtube.com/watch?v=ID
+
       const v = u.searchParams.get('v')
       if (v) return `https://www.youtube.com/embed/${v}?autoplay=1`
       const parts = u.pathname.split('/').filter(Boolean)
@@ -47,7 +47,7 @@ function buildEmbedUrl(platform: string, rawUrl: string): string {
       if (u.hostname === 'youtu.be' && parts[0]) return `https://www.youtube.com/embed/${parts[0]}?autoplay=1`
     }
     if (platform === 'KICK') {
-      // kick.com/username
+
       const parts = u.pathname.split('/').filter(Boolean)
       if (parts[0]) return `https://player.kick.com/${parts[0]}`
     }
@@ -68,7 +68,6 @@ export async function POST(req: NextRequest) {
   const data = parsed.data
   const embedUrl = buildEmbedUrl(data.platform, data.streamUrl)
 
-  // Check if user already has a live stream
   const existing = await db.stream.findFirst({
     where: { userId, isLive: true },
   })
@@ -115,7 +114,6 @@ export async function POST(req: NextRequest) {
       })),
     })
 
-    // Broadcast in real-time via the realtime mini-service
     try {
       await fetch('http://localhost:3004/internal/broadcast-live', {
         method: 'POST',

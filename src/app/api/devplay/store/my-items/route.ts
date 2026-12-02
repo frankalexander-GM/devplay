@@ -11,10 +11,6 @@ async function getViewerId(req: NextRequest): Promise<string | null> {
   return req.cookies.get('devplay-guest-id')?.value ?? null
 }
 
-/**
- * GET /api/devplay/store/my-items
- * Devuelve los artículos comprados por el usuario actual.
- */
 export async function GET(req: NextRequest) {
   const userId = await getViewerId(req)
   if (!userId) {

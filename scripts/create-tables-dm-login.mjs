@@ -1,12 +1,7 @@
-/**
- * Crea las tablas nuevas de DevPlay en Supabase vía pg (sin schema engine):
- *   - "LoginCode"      → códigos de acceso por correo al iniciar sesión 🔐
- *   - "DirectMessage"  → mensajería privada 💬
- * Idempotente: CREATE TABLE IF NOT EXISTS.
- */
+
 import pg from 'pg'
 
-const cs = process.env.DATABASE_URL // URL de Supabase — viene del .env (nunca hardcodear)
+const cs = process.env.DATABASE_URL
 const client = new pg.Client({ connectionString: cs, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 15_000 })
 
 const SQL = `

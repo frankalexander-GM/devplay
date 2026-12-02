@@ -9,10 +9,6 @@ import {
   X, Link2, Check, Share2, Send, Facebook, Twitter, Mail, UserPlus, MessageCircle,
 } from 'lucide-react'
 
-/**
- * Compartir perfil con opciones múltiples:
- * WhatsApp, X, Facebook, Telegram, Email, copiar enlace y compartir nativo.
- */
 export function ShareProfileModal({
   open,
   onClose,
@@ -72,7 +68,7 @@ export function ShareProfileModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-md glass-strong rounded-lg border border-border/50 shadow-xl overflow-hidden"
           >
-            {/* Header */}
+            { }
             <div className="flex items-center justify-between p-4 border-b border-border/50">
               <div className="flex items-center gap-2">
                 <Share2 className="h-5 w-5 text-primary" />
@@ -84,7 +80,7 @@ export function ShareProfileModal({
             </div>
 
             <div className="p-4 space-y-4">
-              {/* Opciones múltiples */}
+              { }
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">Compartir con...</p>
                 <div className="grid grid-cols-3 gap-2">
@@ -105,7 +101,7 @@ export function ShareProfileModal({
                       </a>
                     )
                   })}
-                  {/* Copiar enlace como opción más */}
+                  { }
                   <button onClick={copyLink} className="flex flex-col items-center gap-1.5 rounded-md glass p-3 transition">
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg btn-gradient-primary text-white">
                       {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
@@ -115,7 +111,7 @@ export function ShareProfileModal({
                 </div>
               </div>
 
-              {/* Enlace directo */}
+              { }
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">Enlace del perfil</p>
                 <div className="flex items-center gap-2 rounded-md glass p-2">
@@ -130,7 +126,7 @@ export function ShareProfileModal({
                 </div>
               </div>
 
-              {/* Compartir nativo (móvil) */}
+              { }
               {typeof navigator !== 'undefined' && 'share' in navigator && (
                 <Button onClick={nativeShare} className="w-full rounded-sm btn-gradient-primary gap-1.5">
                   <UserPlus className="h-4 w-4" />

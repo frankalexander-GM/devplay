@@ -53,7 +53,6 @@ export function SecurityPanel() {
   const blocked = blockedData?.blocked ?? []
   const loginEvents = loginData?.events ?? []
 
-  // Score de seguridad (0-100)
   const securityScore = (() => {
     let score = 40
     if (user && !user.isGuest) score += 30
@@ -63,7 +62,7 @@ export function SecurityPanel() {
 
   return (
     <div className="space-y-4">
-      {/* Score de seguridad */}
+      { }
       <div className="glass-card p-4">
         <div className="flex items-center gap-3 mb-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-md bg-gradient-to-br from-olive-400 to-sepia-500 text-white">
@@ -88,7 +87,7 @@ export function SecurityPanel() {
         </div>
       </div>
 
-      {/* Contraseña */}
+      { }
       <SecurityCard
         icon={Key}
         title="Contraseña"
@@ -101,7 +100,7 @@ export function SecurityPanel() {
         }
       />
 
-      {/* Privacidad del perfil */}
+      { }
       <SecurityCard
         icon={user?.isPrivate ? Lock : Eye}
         title="Privacidad del perfil"
@@ -121,7 +120,7 @@ export function SecurityPanel() {
         }
       />
 
-      {/* Dispositivos / Sesiones */}
+      { }
       <div className="glass-card p-4">
         <div className="flex items-center gap-2 mb-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-wine-400 to-wine-500 text-white">
@@ -161,10 +160,10 @@ export function SecurityPanel() {
         )}
       </div>
 
-      {/* Usuarios bloqueados (mejorado con búsqueda y ordenamiento) */}
+      { }
       <BlockedUsersSection blocked={blocked} isLoading={blockedLoading} />
 
-      {/* Zona de peligro */}
+      { }
       <div className="glass-card border-2 border-red-500/30 p-4">
         <div className="flex items-center gap-2 mb-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-wine-600 text-white">
@@ -185,7 +184,7 @@ export function SecurityPanel() {
         </Button>
       </div>
 
-      {/* Modales */}
+      { }
       <AnimatePresence>
         {showPasswordModal && (
           <ChangePasswordModal onClose={() => setShowPasswordModal(false)} />
@@ -198,7 +197,6 @@ export function SecurityPanel() {
   )
 }
 
-// ===== Card de seguridad =====
 function SecurityCard({
   icon: Icon, title, desc, gradient, action,
 }: {
@@ -218,13 +216,11 @@ function SecurityCard({
   )
 }
 
-// ===== Sección de usuarios bloqueados (mejorada) =====
 function BlockedUsersSection({ blocked, isLoading }: { blocked: any[]; isLoading: boolean }) {
   const [search, setSearch] = useState('')
   const [sortBy, setSortBy] = useState<'date' | 'name'>('date')
   const [unblockTarget, setUnblockTarget] = useState<any>(null)
 
-  // Filtrar y ordenar
   const filtered = blocked
     .filter(u => u.username.toLowerCase().includes(search.toLowerCase()))
     .sort((a, b) => {
@@ -254,7 +250,7 @@ function BlockedUsersSection({ blocked, isLoading }: { blocked: any[]; isLoading
         )}
       </div>
 
-      {/* Buscador */}
+      { }
       {blocked.length > 0 && (
         <div className="relative mb-3">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
@@ -267,7 +263,7 @@ function BlockedUsersSection({ blocked, isLoading }: { blocked: any[]; isLoading
         </div>
       )}
 
-      {/* Lista */}
+      { }
       {isLoading ? (
         <div className="space-y-2">{[1,2].map(i => <Skeleton key={i} className="h-16 rounded-lg" />)}</div>
       ) : blocked.length === 0 ? (
@@ -288,7 +284,7 @@ function BlockedUsersSection({ blocked, isLoading }: { blocked: any[]; isLoading
         </div>
       )}
 
-      {/* Confirmación de desbloqueo */}
+      { }
       <UnblockConfirmDialog
         open={!!unblockTarget}
         onClose={() => setUnblockTarget(null)}
@@ -301,7 +297,6 @@ function BlockedUsersSection({ blocked, isLoading }: { blocked: any[]; isLoading
   )
 }
 
-// ===== Card de usuario bloqueado =====
 function BlockedUserCard({ user, onUnblock }: { user: any; onUnblock: () => void }) {
   const { openProfile } = useUIStore()
   const qc = useQueryClient()
@@ -348,7 +343,6 @@ function BlockedUserCard({ user, onUnblock }: { user: any; onUnblock: () => void
   )
 }
 
-// ===== Modal: Cambiar contraseña =====
 function ChangePasswordModal({ onClose }: { onClose: () => void }) {
   const [current, setCurrent] = useState('')
   const [newPass, setNewPass] = useState('')
@@ -453,7 +447,6 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
   )
 }
 
-// ===== Indicador de fortaleza =====
 export function getStrength(password: string): { score: number; label: string; color: string } {
   let score = 0
   if (password.length >= 6) score++

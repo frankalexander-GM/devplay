@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# ============================================================
-# DevPlay · Volver a SQLite (desarrollo local) 💾
-# Uso:  bash scripts/use-sqlite.sh
-# ============================================================
+
 set -e
 cd "$(dirname "$0")/.."
 

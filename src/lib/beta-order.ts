@@ -1,12 +1,4 @@
-/**
- * Orden editorial de juegos 🎮 (pedido del dueño de DevPlay):
- *   1º — los que tienen GIF entre sus capturas (mini-video: SIEMPRE de primeros)
- *   2º — los que tienen MÁS capturas
- *   desempate — más descargas
- *
- * Se usa en el Centro de Betas, el kiosco de Descubrir, la tira
- * "Descubrir juegos" del inicio y las cintas del hero.
- */
+
 export function orderBetasByRichness<T>(
   posts: T[],
   getBeta: (p: T) => { screenshots?: string[] | null; downloads?: number } | null | undefined
@@ -26,7 +18,6 @@ export function orderBetasByRichness<T>(
     .map((e) => e.p)
 }
 
-/** ¿Tiene alguna captura en GIF (mini-video)? */
 export function betaHasGif(screenshots?: string[] | null): boolean {
   return (screenshots ?? []).some(
     (u) => typeof u === 'string' && u.toLowerCase().includes('.gif')

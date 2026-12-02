@@ -1,20 +1,14 @@
 #!/usr/bin/env bash
-# ============================================================
-# DevPlay · Cambiar la base de datos a Supabase (PostgreSQL) 🐘
-# Uso:  bash scripts/use-supabase.sh
-# ============================================================
+
 set -e
 cd "$(dirname "$0")/.."
 
 echo "🐘 Cambiando schema de Prisma a PostgreSQL (Supabase)..."
 
-# Respaldar schema SQLite (solo si el respaldo no existe)
 [ -f prisma/schema.sqlite.backup.prisma ] || cp prisma/schema.prisma prisma/schema.sqlite.backup.prisma
 
-# Activar el schema de Supabase
 cp prisma/schema.supabase.prisma prisma/schema.prisma
 
-# Regenerar cliente Prisma para PostgreSQL
 echo "📦 Regenerando cliente Prisma..."
 bunx prisma generate
 

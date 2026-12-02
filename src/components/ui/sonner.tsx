@@ -3,12 +3,6 @@
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, ToasterProps } from "sonner"
 
-/**
- * Toaster retro de DevPlay 🍞 — "Terracota & Crema"
- * Las clases toast-retro-* viven en globals.css: tarjeta crema con borde
- * terracota, sombra desplazada estilo serigrafía 70s y color por tipo
- * (success/error/warning/info via [data-type]).
- */
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
 

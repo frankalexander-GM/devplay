@@ -4,22 +4,18 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { ViewId } from '@/types/devplay'
 
-// ===== UI Store (view state, modals, sidebar) =====
-
 interface UIState {
-  // Navigation — 5 vistas principales
+
   currentView: ViewId
   profileUserId: string | null
   profileTab: string | null
   setView: (v: ViewId) => void
   openProfile: (userId: string, tab?: string) => void
 
-  // Filtro de comunidad (Trending / Betas / Devs del sidebar)
   communityTab: 'trending' | null
   communitySignal: number
   setCommunityTab: (t: 'trending' | null) => void
 
-  // Modals
   authModalOpen: boolean
   authMode: 'login' | 'register'
   createPostOpen: boolean
@@ -41,36 +37,30 @@ interface UIState {
   openPostDetail: (id: string) => void
   closePostDetail: () => void
 
-  // World chat sidebar (mobile)
   chatOpen: boolean
   toggleChat: () => void
 
-  // Mensajería privada 💬
   chatTab: 'world' | 'dm'
   setChatTab: (t: 'world' | 'dm') => void
   dmPeerId: string | null
-  openDM: (peerId: string) => void   // desde fuera (perfil, chat): abre panel + hilo
-  setDMPeer: (peerId: string | null) => void // navegación interna del panel
+  openDM: (peerId: string) => void
+  setDMPeer: (peerId: string | null) => void
   dmUnread: number
   setDMUnread: (n: number) => void
 
-  // Sidebar móvil
   mobileSidebarOpen: boolean
   toggleMobileSidebar: () => void
   closeMobileSidebar: () => void
 
-  // Onboarding
   onboardingDone: boolean
   setOnboardingDone: (v: boolean) => void
   tourNonce: number
   startTour: () => void
 
-  // Rueda de configuración del perfil (global)
   settingsOpen: boolean
   openSettings: () => void
   closeSettings: () => void
 
-  // Preferencias del sidebar izquierdo (persistidas)
   sidebarCompact: boolean
   hideCommunity: boolean
   hideHelp: boolean
@@ -133,12 +123,10 @@ export const useUIStore = create<UIState>()(
       tourNonce: 0,
       startTour: () => set((s) => ({ tourNonce: s.tourNonce + 1 })),
 
-      // Rueda de configuración del perfil
       settingsOpen: false,
       openSettings: () => set({ settingsOpen: true }),
       closeSettings: () => set({ settingsOpen: false }),
 
-      // Preferencias del sidebar izquierdo
       sidebarCompact: false,
       hideCommunity: false,
       hideHelp: false,
@@ -160,7 +148,6 @@ export const useUIStore = create<UIState>()(
   )
 )
 
-// ===== Guest store (for guest sessions) =====
 interface GuestState {
   guestUser: { id: string; username: string; isGuest: true } | null
   setGuest: (u: { id: string; username: string } | null) => void

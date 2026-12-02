@@ -27,7 +27,7 @@ export function StreamingView() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+      { }
       <div className="text-center">
         <h1 className="text-2xl sm:text-3xl font-bold gradient-text-mint flex items-center justify-center gap-2">
           <Tv className="h-7 w-7" />
@@ -38,7 +38,7 @@ export function StreamingView() {
         </p>
       </div>
 
-      {/* CTA Dev */}
+      { }
       {canGoLive && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -70,14 +70,14 @@ export function StreamingView() {
         </div>
       )}
 
-      {/* Stats */}
+      { }
       <div className="grid grid-cols-3 gap-3">
         <StatCard icon={Radio} value={streams.length} label="En vivo" color="from-wine-500 to-wine-700" pulse />
         <StatCard icon={Users} value="∞" label="Espectadores" color="from-wine-400 to-wine-500" />
         <StatCard icon={Tv} value="3" label="Plataformas" color="from-olive-400 to-sepia-500" />
       </div>
 
-      {/* Grid de streams */}
+      { }
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[1,2,3,4].map(i => <Skeleton key={i} className="h-64 rounded-md" />)}
@@ -127,7 +127,7 @@ function StreamCard({ post, onOpen, onProfile }: { post: any; onOpen: () => void
       animate={{ opacity: 1, scale: 1 }}
       className="glass-card overflow-hidden"
     >
-      {/* Thumbnail / embed */}
+      { }
       <div className="relative aspect-video bg-black cursor-pointer" onClick={() => setShowEmbed(!showEmbed)}>
         {showEmbed ? (
           <iframe
@@ -153,7 +153,7 @@ function StreamCard({ post, onOpen, onProfile }: { post: any; onOpen: () => void
         </div>
       </div>
 
-      {/* Info */}
+      { }
       <div className="p-4">
         <div className="flex items-start gap-2">
           <button onClick={onProfile}>

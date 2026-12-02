@@ -34,7 +34,7 @@ import {
 import { formatBytes } from '@/components/devplay/shared/shared'
 import { cn } from '@/lib/utils'
 
-const MAX_BETA_SIZE = 50 * 1024 * 1024 // 50 MB
+const MAX_BETA_SIZE = 50 * 1024 * 1024
 
 const GENRES = [
   'Plataformas', 'RPG', 'Puzzle', 'Aventura', 'Shooter',
@@ -69,7 +69,6 @@ export function CreateBetaModal() {
 
   const [step, setStep] = useState(1)
 
-  // Paso 1: Información
   const [title, setTitle] = useState('')
   const [genre, setGenre] = useState('Plataformas')
   const [version, setVersion] = useState('')
@@ -78,13 +77,11 @@ export function CreateBetaModal() {
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(['PC'])
   const [selectedTags, setSelectedTags] = useState<string[]>([])
 
-  // Paso 2: Multimedia
   const [coverImage, setCoverImage] = useState<string>('')
   const [screenshots, setScreenshots] = useState<string[]>([])
   const [uploadingCover, setUploadingCover] = useState(false)
   const [uploadingShots, setUploadingShots] = useState(false)
 
-  // Paso 3: Descarga
   const [downloadType, setDownloadType] = useState<'DIRECT' | 'LINK'>('DIRECT')
   const [file, setFile] = useState<File | null>(null)
   const [fileName, setFileName] = useState<string | null>(null)
@@ -93,7 +90,6 @@ export function CreateBetaModal() {
   const [externalUrl, setExternalUrl] = useState('')
   const [externalPlatform, setExternalPlatform] = useState('Google Drive')
 
-  // Paso 4: Detalles
   const [requirements, setRequirements] = useState('')
   const [installInstructions, setInstallInstructions] = useState('')
   const [changelog, setChangelog] = useState('')
@@ -128,7 +124,6 @@ export function CreateBetaModal() {
     const files = Array.from(e.target.files ?? [])
     if (!files.length) return
 
-    // Validar límite de 10 capturas
     if (screenshots.length + files.length > 10) {
       toast.error(`Máximo 10 capturas. Ya tienes ${screenshots.length}, intentas subir ${files.length}.`)
       e.target.value = ''
@@ -184,7 +179,7 @@ export function CreateBetaModal() {
 
   function canAdvance(): boolean {
     if (step === 1) return title.trim().length >= 3 && description.trim().length > 0
-    if (step === 2) return true // opcional
+    if (step === 2) return true
     if (step === 3) {
       if (downloadType === 'DIRECT') return !!file
       if (downloadType === 'LINK') return externalUrl.trim().length > 0
@@ -210,7 +205,6 @@ export function CreateBetaModal() {
       return
     }
 
-    // Validar URL en el cliente
     if (downloadType === 'LINK' && externalUrl.trim()) {
       try {
         const url = new URL(externalUrl.trim())
@@ -268,7 +262,7 @@ export function CreateBetaModal() {
   function handleClose(open: boolean) {
     if (!open) {
       closeCreateBeta()
-      // reset después de cerrar
+
       setTimeout(resetAll, 300)
     }
   }
@@ -276,7 +270,7 @@ export function CreateBetaModal() {
   return (
     <Dialog open={createBetaOpen} onOpenChange={handleClose}>
       <DialogContent className="glass-strong max-w-2xl max-h-[92vh] p-0 overflow-hidden rounded-lg">
-        {/* Header con pasos */}
+        { }
         <div className="border-b border-border/50 p-4 pb-3">
           <DialogTitle className="flex items-center gap-2 mb-1">
             <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary/10 text-primary">
@@ -288,7 +282,7 @@ export function CreateBetaModal() {
             </div>
           </DialogTitle>
 
-          {/* Stepper */}
+          { }
           <div className="flex items-center gap-1">
             {STEPS.map((s, i) => {
               const Icon = s.icon
@@ -325,10 +319,10 @@ export function CreateBetaModal() {
           </div>
         </div>
 
-        {/* Body con scroll */}
+        { }
         <div className="overflow-y-auto custom-scroll max-h-[60vh] p-4">
           <AnimatePresence mode="wait">
-            {/* ===== Paso 1: Información ===== */}
+            { }
             {step === 1 && (
               <motion.div
                 key="step1"
@@ -378,7 +372,7 @@ export function CreateBetaModal() {
                   </div>
                 </div>
 
-                {/* Estado de la beta */}
+                { }
                 <div className="space-y-2">
                   <Label>Estado de la beta</Label>
                   <div className="flex flex-wrap gap-1.5">
@@ -416,7 +410,7 @@ export function CreateBetaModal() {
                   <p className="text-[11px] text-muted-foreground text-right">{description.length}/2000</p>
                 </div>
 
-                {/* Plataformas */}
+                { }
                 <div className="space-y-2">
                   <Label className="flex items-center gap-1">
                     <Monitor className="h-3.5 w-3.5" /> Plataformas disponibles
@@ -440,7 +434,7 @@ export function CreateBetaModal() {
                   </div>
                 </div>
 
-                {/* Tags */}
+                { }
                 <div className="space-y-2">
                   <Label className="flex items-center gap-1">
                     <Tag className="h-3.5 w-3.5" /> Tags (opcional)
@@ -466,7 +460,7 @@ export function CreateBetaModal() {
               </motion.div>
             )}
 
-            {/* ===== Paso 2: Multimedia ===== */}
+            { }
             {step === 2 && (
               <motion.div
                 key="step2"
@@ -477,7 +471,7 @@ export function CreateBetaModal() {
               >
                 <SectionHeader icon={ImageIcon} title="Multimedia" desc="Portada y capturas del juego (opcional)" />
 
-                {/* Portada */}
+                { }
                 <div className="space-y-2">
                   <Label>Imagen de portada</Label>
                   {coverImage ? (
@@ -506,7 +500,7 @@ export function CreateBetaModal() {
                   )}
                 </div>
 
-                {/* Capturas */}
+                { }
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Label>Capturas de pantalla</Label>
@@ -558,7 +552,7 @@ export function CreateBetaModal() {
               </motion.div>
             )}
 
-            {/* ===== Paso 3: Descarga ===== */}
+            { }
             {step === 3 && (
               <motion.div
                 key="step3"
@@ -569,7 +563,7 @@ export function CreateBetaModal() {
               >
                 <SectionHeader icon={Upload} title="Método de descarga" desc="¿Cómo descargarán los testers tu juego?" />
 
-                {/* Selector de método */}
+                { }
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
@@ -605,7 +599,7 @@ export function CreateBetaModal() {
                   </button>
                 </div>
 
-                {/* Archivo directo */}
+                { }
                 {downloadType === 'DIRECT' && (
                   <div className="space-y-2">
                     {file ? (
@@ -642,10 +636,10 @@ export function CreateBetaModal() {
                   </div>
                 )}
 
-                {/* Enlace externo */}
+                { }
                 {downloadType === 'LINK' && (
                   <div className="space-y-3">
-                    {/* Selector de plataforma externa */}
+                    { }
                     <div className="space-y-2">
                       <Label>¿Dónde está alojado tu juego?</Label>
                       <div className="grid grid-cols-3 gap-2">
@@ -687,7 +681,7 @@ export function CreateBetaModal() {
                         Los testers serán redirigidos a esta URL al hacer clic en "Probar Beta"
                       </p>
 
-                      {/* Alerta de baneo */}
+                      { }
                       <div className="flex items-start gap-2 rounded-md border-2 border-red-500/30 bg-red-500/5 p-3 mt-2">
                         <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-red-500" />
                         <div className="text-[11px] text-red-600 dark:text-red-400">
@@ -706,7 +700,7 @@ export function CreateBetaModal() {
               </motion.div>
             )}
 
-            {/* ===== Paso 4: Detalles ===== */}
+            { }
             {step === 4 && (
               <motion.div
                 key="step4"
@@ -765,7 +759,7 @@ export function CreateBetaModal() {
                   />
                 </div>
 
-                {/* Resumen */}
+                { }
                 <div className="card-rose rounded-md p-3 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold">
                     <Info className="h-3.5 w-3.5 text-wine-500" />
@@ -783,7 +777,7 @@ export function CreateBetaModal() {
           </AnimatePresence>
         </div>
 
-        {/* Footer con navegación */}
+        { }
         <div className="border-t border-border/50 p-3 flex items-center justify-between gap-2">
           <Button
             variant="ghost"

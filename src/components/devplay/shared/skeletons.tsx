@@ -2,12 +2,10 @@
 
 import { cn } from '@/lib/utils'
 
-// ===== Skeleton con animación shimmer =====
 export function Shimmer({ className }: { className?: string }) {
   return <div className={cn('shimmer rounded-lg', className)} />
 }
 
-// Skeleton de PostCard
 export function PostCardSkeleton() {
   return (
     <div className="glass-card p-4 space-y-3">
@@ -30,7 +28,6 @@ export function PostCardSkeleton() {
   )
 }
 
-// Skeleton de grid de videos/betas
 export function GridSkeleton({ count = 4 }: { count?: number }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -47,7 +44,6 @@ export function GridSkeleton({ count = 4 }: { count?: number }) {
   )
 }
 
-// ===== Empty State con ilustración SVG =====
 export function EmptyState({
   icon = 'default',
   title,
@@ -84,7 +80,6 @@ export function EmptyState({
   )
 }
 
-// ===== Ilustraciones SVG (sin emojis, geométricas) =====
 function DefaultIllustration() {
   return (
     <svg viewBox="0 0 96 96" className="h-24 w-24" fill="none">

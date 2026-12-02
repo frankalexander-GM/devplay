@@ -1,9 +1,5 @@
 import { db } from '@/lib/db'
 
-/**
- * Returns the current user based on session or guest token.
- * Returns null if not authenticated.
- */
 export async function getCurrentUser(
   sessionUser: { id?: string } | null | undefined,
   guestId?: string | null
@@ -34,10 +30,6 @@ export function serializeMediaUrls(media: { url: string; kind: 'image' | 'video'
   return JSON.stringify(media)
 }
 
-/**
- * Normaliza un objeto Beta de Prisma para el cliente:
- * - Convierte platforms, tags, screenshots de JSON string a array
- */
 export function normalizeBeta(beta: any) {
   if (!beta) return null
   return {
@@ -73,11 +65,6 @@ function safeParseArray(s: string): string[] {
   }
 }
 
-/**
- * Normaliza un Poll de Prisma para el cliente.
- * Calcula totalVotes y porcentajes. userVotedOptionIds debe pasarse desde el caller
- * (suele venir de una consulta filtrada por userId).
- */
 export function normalizePoll(poll: any, userVotedOptionIds: string[] = []) {
   if (!poll) return null
   const options = (poll.options ?? []).slice().sort((a: any, b: any) =>
@@ -106,9 +93,6 @@ export function normalizePoll(poll: any, userVotedOptionIds: string[] = []) {
   }
 }
 
-/**
- * Normaliza un objeto User de Prisma: convierte tags y socialLinks (JSON string) a objetos.
- */
 export function normalizeUserTags(user: any) {
   if (!user) return null
   return {

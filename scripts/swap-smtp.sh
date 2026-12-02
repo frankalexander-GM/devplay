@@ -1,10 +1,5 @@
 #!/bin/bash
-# ============================================================
-# Cambia el remitente de los correos de DevPlay 📬
-# Uso: bash swap-smtp.sh <correo-nuevo@gmail.com>
-# Reemplaza SMTP_USER, SMTP_PASS y MAIL_FROM en .env,
-# respalda el .env anterior, reinicia y manda correo de prueba.
-# ============================================================
+
 set -euo pipefail
 
 NEW_EMAIL="${1:-}"

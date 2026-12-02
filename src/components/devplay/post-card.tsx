@@ -61,7 +61,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
       openAuth('login')
       return
     }
-    // Open download URL (DIRECT streams file, LINK redirects)
+
     window.open(api.betaDownloadUrl(post.id), '_blank')
     toast.success('Descarga iniciada')
     onChange?.()
@@ -84,7 +84,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
       animate={{ opacity: 1, y: 0 }}
       className="glass-card overflow-hidden"
     >
-      {/* Header */}
+      { }
       <div className="flex items-center gap-3 p-4 pb-2">
         <button onClick={() => openProfile(post.author.id)}>
           <UserAvatar username={post.author.username} avatar={post.author.avatar} size="md" />
@@ -110,14 +110,14 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         )}
       </div>
 
-      {/* Content */}
+      { }
       {post.content && (
         <div className="px-4 pb-3">
           <p className="text-sm whitespace-pre-wrap break-words">{post.content}</p>
         </div>
       )}
 
-      {/* Media */}
+      { }
       {post.mediaUrls.length > 0 && (
         <div className={cn(
           'grid gap-1',
@@ -144,17 +144,17 @@ export function PostCard({ post, onChange }: { post: Post; onChange?: () => void
         </div>
       )}
 
-      {/* Stream embed */}
+      { }
       {post.type === 'STREAM' && post.stream && (
         <StreamEmbed post={post} />
       )}
 
-      {/* Beta section */}
+      { }
       {post.type === 'BETA' && post.beta && (
         <BetaSection post={post} onDownload={handleBetaDownload} canInteract={canInteract} />
       )}
 
-      {/* Actions */}
+      { }
       <div className="flex items-center gap-1 p-2 border-t">
         <Button
           variant="ghost"

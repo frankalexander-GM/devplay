@@ -8,12 +8,6 @@ import { useCurrentUser } from '@/hooks/use-current-user'
 import { toast } from 'sonner'
 import { Loader2, Trash2, AlertTriangle, Mail, ShieldCheck, KeyRound, Check } from 'lucide-react'
 
-/**
- * Flujo de eliminación de cuenta en 3 pasos:
- *  1. Pedir código al correo
- *  2. Escribir el código recibido
- *  3. Confirmar con la contraseña + frase "ELIMINAR MI CUENTA"
- */
 export function DeleteAccountModal({ onClose, onDeleted }: { onClose: () => void; onDeleted: () => void }) {
   const { user } = useCurrentUser()
   const [step, setStep] = useState<1 | 2 | 3>(1)
@@ -102,7 +96,7 @@ export function DeleteAccountModal({ onClose, onDeleted }: { onClose: () => void
           Esta acción es <strong>irreversible</strong>. Se eliminarán tus posts, betas, comentarios, seguidores y datos personales.
         </p>
 
-        {/* Indicador de pasos */}
+        { }
         <div className="flex items-center gap-1.5 mb-5">
           {stepsLabels.map((label, i) => {
             const current = step === i + 1

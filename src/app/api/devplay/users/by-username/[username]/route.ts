@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 
-// GET /api/devplay/users/by-username/[username]
-// Devuelve info mínima de un usuario por su username (para menciones @)
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ username: string }> }

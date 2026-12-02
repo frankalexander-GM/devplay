@@ -1,4 +1,4 @@
-// Prueba rápida del filtro anti-groserías
+
 import { filterProfanity, hasProfanity } from '../src/lib/profanity'
 
 const cases: [string, string][] = [

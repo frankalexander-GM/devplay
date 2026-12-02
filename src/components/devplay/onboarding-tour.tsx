@@ -8,17 +8,6 @@ import { useUIStore } from '@/lib/stores'
 import { useCurrentUser } from '@/hooks/use-current-user'
 import { useT } from '@/lib/i18n'
 
-/**
- * Tour guiado de DevPlay — "Terracota & Crema" 🧡
- *
- * - Solo se lanza SOLO a usuarios NUEVOS y UNA sola vez: la marca vive en la
- *   BD (User.tourCompleted), así que aunque cambien de navegador no se repite.
- * - Los usuarios que ya existían nacen con tourCompleted=true (DDL) → jamás
- *   lo ven de forma automática.
- * - Se puede relanzar a mano desde el sidebar (Ayuda → Tour guiado) con
- *   tourNonce; eso no cambia el estado "una vez".
- * - Último paso centrado en pantalla y botón final "Explorar".
- */
 export function OnboardingTour() {
   const { tourNonce, setOnboardingDone } = useUIStore()
   const { user } = useCurrentUser()
@@ -28,13 +17,13 @@ export function OnboardingTour() {
   const startedRef = useRef(false)
 
   useEffect(() => {
-    // Solo devs registrados (no invitados) y solo si NO ha visto el tour
+
     if (!user || user.isGuest) return
 
     const markTourDone = () => {
       setOnboardingDone(true)
       driverRef.current = null
-      // Persistir en BD: aunque entre desde otro dispositivo, no se repite
+
       fetch('/api/devplay/users/me/profile', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -48,8 +37,7 @@ export function OnboardingTour() {
     const buildAndDrive = () => {
       const header = document.getElementById('devplay-header')
       const sidebar = document.querySelector('aside nav') as HTMLElement | null
-      // El botón Crear existe dos veces (header desktop + dock móvil): usar el VISIBLE
-      // Nota: los elementos fixed tienen offsetParent null → usar rect + checkVisibility
+
       const isVisible = (el: HTMLElement) => {
         if (typeof el.checkVisibility === 'function') return el.checkVisibility()
         const r = el.getBoundingClientRect()
@@ -113,7 +101,7 @@ export function OnboardingTour() {
           },
         },
         {
-          // Sin elemento → driver.js centra el popover en pantalla ✨
+
           popover: {
             title: t('Un último consejo 💛'),
             description:
@@ -126,7 +114,7 @@ export function OnboardingTour() {
       }[]
 
       const drv = driver({
-        popoverClass: 'driverjs-theme', // ← activa el tema crema/terracota
+        popoverClass: 'driverjs-theme',
         showProgress: true,
         allowClose: true,
         progressText: '{{current}} de {{total}}',
@@ -141,20 +129,15 @@ export function OnboardingTour() {
       drv.drive()
     }
 
-    // Modo manual: tourNonce > 0 → lanzar al instante (botón "Tour guiado")
     if (tourNonce > 0) {
       buildAndDrive()
       return
     }
 
-    // Modo automático: solo usuarios NUEVOS (tourCompleted=false en BD), una vez
     if (user.tourCompleted) return
     if (startedRef.current) return
     startedRef.current = true
-    // ⚠️ SIN clearTimeout en el cleanup: cuando user se refresca (React Query
-    // crea un objeto nuevo) el efecto se re-ejecuta y antes MATABA el timer
-    // pendiente sin reprogramarlo → el tour nunca arrancaba 🫠.
-    // startedRef ya evita duplicados, así que el timer vive su vida.
+
     setTimeout(buildAndDrive, 1200)
   }, [user, tourNonce, setOnboardingDone, qc])
 

@@ -1,6 +1,6 @@
-/** Verifica que el último mensaje del chat mundial esté en Supabase. Uso: bun scripts/check-chat.mjs [texto] */
+
 import pg from 'pg'
-const cs = process.env.DATABASE_URL // URL de Supabase — viene del .env (nunca hardcodear)
+const cs = process.env.DATABASE_URL
 const c = new pg.Client({ connectionString: cs, ssl: { rejectUnauthorized: false } })
 await c.connect()
 const q = process.argv[2]

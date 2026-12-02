@@ -1,14 +1,7 @@
-/**
- * DevPlay · Prueba de SMTP 🔬
- * Lee las credenciales del .env y envía un correo de prueba AL REMITENTE
- * mismo (bucle a ti mismo). Sirve para verificar:
- *   1. Que las credenciales Gmail funcionan
- *   2. Qué nombre de remitente ve quien recibe (¿"DevPlay" o el nombre del perfil Google?)
- */
+
 import { readFileSync } from 'node:fs'
 import nodemailer from 'nodemailer'
 
-// Parse mínimo del .env (soporta valores con comillas)
 const envTxt = readFileSync('/home/z/my-project/.env', 'utf8')
 const env = {}
 for (const line of envTxt.split('\n')) {
@@ -43,7 +36,7 @@ try {
 
   const info = await t.sendMail({
     from: FROM,
-    to: process.argv[2] || USER, // por defecto: bucle a ti mismo; o pasa un destino como argv
+    to: process.argv[2] || USER,
     subject: 'Prueba de remitente · DevPlay 🧪',
     text: 'Si lees esto, el SMTP de DevPlay funciona. Revisa el NOMBRE del remitente: debería decir "DevPlay".',
     html: `<div style="font-family:Georgia,serif;background:#FBF3E4;border:3px solid #4A2E21;border-radius:14px;padding:24px;max-width:480px;margin:auto;">

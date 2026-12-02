@@ -32,11 +32,9 @@ export function ShareModal({
   const qc = useQueryClient()
 
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/?post=${postId}` : ''
-  // Corte seguro por puntos de código: un slice normal puede partir un emoji
-  // por la mitad (surrogate suelto) y eso revienta encodeURIComponent (URIError).
+
   const shareText = postContent ? [...postContent].slice(0, 100).join('') + '...' : 'Mira esta publicación en DevPlay'
-  // encodeURIComponent blindado: si aun así llegara un surrogate suelto,
-  // lo limpiamos en vez de tumbar la app.
+
   const enc = (s: string) => {
     try {
       return encodeURIComponent(s)
@@ -108,7 +106,7 @@ export function ShareModal({
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-md glass-strong rounded-lg border border-border/50 shadow-xl overflow-hidden"
           >
-            {/* Header */}
+            { }
             <div className="flex items-center justify-between p-4 border-b border-border/50">
               <div className="flex items-center gap-2">
                 <Share2 className="h-5 w-5 text-primary" />
@@ -119,10 +117,10 @@ export function ShareModal({
               </Button>
             </div>
 
-            {/* Content */}
+            { }
             {!repostMode ? (
               <div className="p-4 space-y-4">
-                {/* Repost destacado */}
+                { }
                 <button
                   onClick={() => setRepostMode(true)}
                   className="flex w-full items-center gap-3 rounded-md border-2 border-primary/30 bg-primary/5 p-3 hover:bg-primary/10 transition"
@@ -136,7 +134,7 @@ export function ShareModal({
                   </div>
                 </button>
 
-                {/* Redes sociales */}
+                { }
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">Redes sociales</p>
                   <div className="grid grid-cols-3 gap-2">
@@ -160,7 +158,7 @@ export function ShareModal({
                   </div>
                 </div>
 
-                {/* Copiar enlace */}
+                { }
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">Enlace</p>
                   <div className="flex items-center gap-2 rounded-md glass p-2">
@@ -175,7 +173,7 @@ export function ShareModal({
                   </div>
                 </div>
 
-                {/* Native share */}
+                { }
                 {typeof navigator !== 'undefined' && navigator.share && (
                   <Button onClick={nativeShare} className="w-full rounded-sm btn-gradient-primary gap-1.5">
                     <Share2 className="h-4 w-4" />
@@ -184,14 +182,14 @@ export function ShareModal({
                 )}
               </div>
             ) : (
-              /* ===== Modo Repost ===== */
+
               <div className="p-4 space-y-3">
                 <div className="flex items-center gap-2 mb-2">
                   <Repeat2 className="h-4 w-4 text-primary" />
                   <h3 className="text-sm font-bold">Repostear</h3>
                 </div>
 
-                {/* Preview del post original */}
+                { }
                 <div className="rounded-md border border-border/50 glass p-3">
                   <p className="text-[10px] text-muted-foreground mb-1">
                     📎 Publicación original de @{authorName}
@@ -199,7 +197,7 @@ export function ShareModal({
                   <p className="text-xs line-clamp-3">{postContent || '(sin texto)'}</p>
                 </div>
 
-                {/* Comentario del repost */}
+                { }
                 <div>
                   <label className="text-xs font-medium">Tu comentario (opcional)</label>
                   <textarea

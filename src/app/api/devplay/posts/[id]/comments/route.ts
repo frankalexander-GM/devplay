@@ -52,7 +52,6 @@ export async function POST(
   const post = await db.post.findUnique({ where: { id }, select: { authorId: true } })
   if (!post) return NextResponse.json({ error: 'Post no encontrado' }, { status: 404 })
 
-  // Verificar que el autor del post no haya bloqueado al usuario (ni viceversa)
   const blockExists = await db.block.findFirst({
     where: {
       OR: [
@@ -76,7 +75,6 @@ export async function POST(
     },
   })
 
-  // notification to post author (if not self)
   if (post.authorId !== userId) {
     const author = await db.user.findUnique({ where: { id: userId }, select: { username: true } })
     if (author) {

@@ -13,19 +13,16 @@ import {
   Tag, type LucideIcon,
 } from 'lucide-react'
 
-// Mapa de iconos para beta statuses
 const BETA_STATUS_ICONS: Record<string, LucideIcon> = {
   FlaskConical, Lock, Unlock, Wrench, Rocket, CircleStop, Clock,
 }
 
-// Mapa de iconos para tags
 const TAG_ICONS: Record<string, LucideIcon> = {
   Layers, Box, Bug, Grid3x3, Shapes, Target, Music, Volume2, PenTool,
   Code, Radio, MessageSquare, Palette, Film, Map, Rewind, Ghost, Sword,
   Footprints, Compass, Skull, BookOpen, Cog, Settings, Zap, Joystick, Brush,
 }
 
-// ===== Avatar =====
 const AVATAR_GRADIENTS = [
   'from-wine-300 to-sepia-400',
   'from-wine-300 to-wine-400',
@@ -72,7 +69,6 @@ export function UserAvatar({
   )
 }
 
-// ===== Tiempo relativo =====
 export function TimeAgo({ date, className }: { date: string | Date; className?: string }) {
   const d = typeof date === 'string' ? new Date(date) : date
   return (
@@ -82,7 +78,6 @@ export function TimeAgo({ date, className }: { date: string | Date; className?: 
   )
 }
 
-// ===== Badge En vivo =====
 export function LiveBadge({ className }: { className?: string }) {
   return (
     <span
@@ -97,7 +92,6 @@ export function LiveBadge({ className }: { className?: string }) {
   )
 }
 
-// ===== Badge de plataforma =====
 export function PlatformBadge({ platform }: { platform: string }) {
   const labels: Record<string, string> = {
     TWITCH: 'Twitch',
@@ -116,11 +110,6 @@ export function PlatformBadge({ platform }: { platform: string }) {
   )
 }
 
-// ===== Tags de usuario (chips gris) =====
-/**
- * Muestra los tags del usuario como chips gris neutro.
- * Tamaño compacto: emoji + label.
- */
 export function UserTags({
   tags,
   size = 'sm',
@@ -171,7 +160,6 @@ export function UserTags({
   )
 }
 
-// ===== Badge de estado de beta =====
 export function BetaStatusBadge({ status, className }: { status: string | null | undefined; className?: string }) {
   const meta = getBetaStatusMeta(status)
   const Icon = BETA_STATUS_ICONS[meta.icon] ?? Unlock
@@ -189,7 +177,6 @@ export function BetaStatusBadge({ status, className }: { status: string | null |
   )
 }
 
-// ===== Formatear bytes =====
 export function formatBytes(bytes: number | null | undefined): string {
   if (!bytes) return '—'
   if (bytes < 1024) return `${bytes} B`
@@ -197,9 +184,8 @@ export function formatBytes(bytes: number | null | undefined): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-// ===== Icono de plataforma =====
 export function PlatformIcon({ platform, className }: { platform: string; className?: string }) {
-  // Iconos simples con SVG
+
   if (platform === 'TWITCH') {
     return (
       <svg viewBox="0 0 24 24" className={className} fill="currentColor">
@@ -221,15 +207,13 @@ export function PlatformIcon({ platform, className }: { platform: string; classN
   )
 }
 
-// ===== Contenido parseado (menciones @ y hashtags #) =====
-// Convierte @username y #hashtag en enlaces clicables
 export function ParsedContent({ text, className, onMention, onHashtag }: {
   text: string
   className?: string
   onMention?: (username: string) => void
   onHashtag?: (tag: string) => void
 }) {
-  // Regex: @username (letras, números, _ , 3-20 chars) o #hashtag (letras, números, _ , 2-30 chars)
+
   const parts = text.split(/(@[a-zA-Z0-9_]{3,20}|#[a-zA-Z0-9_]{2,30})/g)
 
   return (

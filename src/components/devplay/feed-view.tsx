@@ -34,7 +34,7 @@ export function FeedView() {
   const refresh = () => qc.invalidateQueries({ queryKey: ['posts'] })
 
   const posts = data?.posts ?? []
-  // Sort: live streams first, then by date
+
   const sorted = [...posts].sort((a, b) => {
     if (a.type === 'STREAM' && a.stream?.isLive && !(b.type === 'STREAM' && b.stream?.isLive)) return -1
     if (b.type === 'STREAM' && b.stream?.isLive && !(a.type === 'STREAM' && a.stream?.isLive)) return 1
@@ -50,7 +50,7 @@ export function FeedView() {
 
   return (
     <div className="space-y-4">
-      {/* Filter tabs */}
+      { }
       <div id="devplay-feed" className="glass-card flex gap-1 p-1 sticky top-16 z-10">
         {filters.map((f) => {
           const Icon = f.icon
@@ -70,7 +70,7 @@ export function FeedView() {
         })}
       </div>
 
-      {/* Live banner */}
+      { }
       {filter === 'live' && posts.length === 0 && !isLoading && (
         <div className="glass-card p-8 text-center">
           <Radio className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
@@ -81,7 +81,7 @@ export function FeedView() {
         </div>
       )}
 
-      {/* Loading skeletons */}
+      { }
       {isLoading && (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
@@ -100,7 +100,7 @@ export function FeedView() {
         </div>
       )}
 
-      {/* Posts */}
+      { }
       {!isLoading && sorted.length > 0 && (
         <div className="space-y-4">
           {sorted.map((post) => (
@@ -109,7 +109,7 @@ export function FeedView() {
         </div>
       )}
 
-      {/* Empty state */}
+      { }
       {!isLoading && sorted.length === 0 && filter !== 'live' && (
         <div className="glass-card p-12 text-center">
           <Gamepad2 className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
@@ -129,7 +129,7 @@ export function FeedView() {
         </div>
       )}
 
-      {/* End spacer */}
+      { }
       <div className="h-8" />
     </div>
   )

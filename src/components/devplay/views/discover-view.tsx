@@ -21,7 +21,6 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-// Categorías del kiosco — puerta de entrada cuando no hay recomendaciones
 const STARTER_CATEGORIES = [
   { label: 'RPG y aventuras', icon: Swords, hint: 'Mundos por explorar' },
   { label: 'Plataformas', icon: Joystick, hint: 'Saltos y precisión' },
@@ -52,8 +51,6 @@ export function DiscoverView() {
   const popularTags = data?.popularTags ?? []
   const recent = data?.recent ?? []
 
-  // Vitrina de respaldo: betas reales para llenar la página cuando
-  // aún no hay recomendaciones personalizadas (p. ej. cuentas nuevas)
   const { data: vitrinaData } = useQuery({
     queryKey: ['discover-vitrina'],
     queryFn: () => postService.list({ type: 'BETA' }),
@@ -64,7 +61,6 @@ export function DiscoverView() {
     [vitrinaData]
   )
 
-  // ===== Kiosco de juegos 🎪 — parrilla interactiva con filtro por género =====
   const [kioscoGenre, setKioscoGenre] = useState<string>('todos')
   const kioscoGenres = useMemo(
     () => Array.from(new Set(vitrinaBetas.map((p) => p.beta?.genre).filter(Boolean))) as string[],
@@ -80,7 +76,6 @@ export function DiscoverView() {
   )
   const isBlankSlate = trending.length === 0 && recommendedUsers.length === 0 && popularBetas.length === 0
 
-  // Apply filter to recent posts
   const sortedRecent = [...recent].sort((a, b) => {
     switch (filter) {
       case 'popular': return b.likesCount - a.likesCount
@@ -99,7 +94,7 @@ export function DiscoverView() {
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Header */}
+      { }
       <div className="text-center">
         <h1 className="text-2xl sm:text-3xl font-bold gradient-text flex items-center justify-center gap-2">
           <Sparkles className="h-7 w-7" />
@@ -110,7 +105,7 @@ export function DiscoverView() {
         </p>
       </div>
 
-      {/* Refresh button */}
+      { }
       <div className="flex justify-end">
         <Button
           variant="ghost"
@@ -128,7 +123,7 @@ export function DiscoverView() {
         <DiscoverSkeleton />
       ) : (
         <>
-          {/* 🧭 ¿Por dónde empezar? — llena la página cuando no hay recomendaciones */}
+          { }
           {isBlankSlate && (
             <DiscoverSection
               icon={Compass}
@@ -162,7 +157,7 @@ export function DiscoverView() {
             </DiscoverSection>
           )}
 
-          {/* 🎪 Kiosco de juegos — GIF de primeros, luego los de más capturas */}
+          { }
           {vitrinaBetas.length > 0 && (
             <DiscoverSection
               icon={Gamepad2}
@@ -172,7 +167,7 @@ export function DiscoverView() {
               <p className="text-xs text-muted-foreground italic mb-2 -mt-1">
                 Los que traen GIF (mini-video) van de primeros 🎞️ — toca una etiqueta para filtrar
               </p>
-              {/* Chips de género — filtro en vivo */}
+              { }
               <div className="flex gap-1.5 overflow-x-auto custom-scroll pb-2 mb-2">
                 {['todos', ...kioscoGenres].map((g) => {
                   const active = kioscoGenre === g
@@ -228,7 +223,7 @@ export function DiscoverView() {
                             </span>
                           </div>
                         )}
-                        {/* Insignias: GIF (mini-video) y nº de capturas */}
+                        { }
                         <div className="absolute top-1.5 left-1.5 flex gap-1">
                           {gif && (
                             <span className="inline-flex items-center gap-0.5 rounded-full bg-wine-600/90 px-1.5 py-0.5 text-[8px] font-black text-white uppercase tracking-wide shadow">
@@ -276,7 +271,7 @@ export function DiscoverView() {
             </DiscoverSection>
           )}
 
-          {/* Tendencias */}
+          { }
           {trending.length > 0 && (
             <DiscoverSection
               icon={Flame}
@@ -320,7 +315,7 @@ export function DiscoverView() {
             </DiscoverSection>
           )}
 
-          {/* Personas recomendadas */}
+          { }
           {recommendedUsers.length > 0 && (
             <DiscoverSection
               icon={Users}
@@ -335,11 +330,9 @@ export function DiscoverView() {
             </DiscoverSection>
           )}
 
-          {/* (Betas populares retirada: el Kiosco de juegos ya muestra
-              todos los juegos ordenados — evita repetir el mismo juego dos
-              veces en la misma página) */}
+          { }
 
-          {/* 🏷️ Tags populares */}
+          { }
           {popularTags.length > 0 && (
             <DiscoverSection
               icon={Hash}
@@ -367,7 +360,7 @@ export function DiscoverView() {
             </DiscoverSection>
           )}
 
-          {/* 📝 Publicaciones recientes con filtros */}
+          { }
           <DiscoverSection
             icon={Clock}
             title="Explorar publicaciones"
@@ -411,7 +404,7 @@ export function DiscoverView() {
             )}
           </DiscoverSection>
 
-          {/* ===== Cierre ornamental del kiosco ===== */}
+          { }
           <footer className="text-center pt-2 pb-1">
             <div className="rule-ornate w-48 mx-auto opacity-70">
               <span className="text-[9px] leading-none">◆</span>
@@ -427,7 +420,6 @@ export function DiscoverView() {
   )
 }
 
-// ===== Section wrapper =====
 function DiscoverSection({
   icon: Icon, title, gradient, children, action,
 }: {
@@ -447,7 +439,6 @@ function DiscoverSection({
   )
 }
 
-// ===== Recommended user card with follow =====
 function RecommendedUserCard({ user, delay }: { user: any; delay: number }) {
   const { openProfile } = useUIStore()
   const { isAuthed, isGuest } = useCurrentUser()
@@ -508,7 +499,6 @@ function RecommendedUserCard({ user, delay }: { user: any; delay: number }) {
   )
 }
 
-// ===== Skeleton =====
 function DiscoverSkeleton() {
   return (
     <div className="space-y-6">

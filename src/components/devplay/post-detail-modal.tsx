@@ -67,15 +67,15 @@ export function PostDetailModal() {
             <Skeleton className="h-48 w-full" />
           </div>
         ) : data.post.type === 'BETA' ? (
-          /* ===== Beta detail view (estilo tienda de juegos) ===== */
+
           <BetaDetailView postId={postDetailId!} />
         ) : (
           <>
-            {/* Post */}
+            { }
             <div className="overflow-y-auto custom-scroll flex-1">
               <PostCard post={data.post} onChange={() => qc.invalidateQueries({ queryKey: ['post', postDetailId] })} />
 
-              {/* Comments */}
+              { }
               <div className="p-4 border-t">
                 <h3 className="flex items-center gap-2 mb-3 font-semibold text-sm">
                   <MessageCircle className="h-4 w-4" />
@@ -127,7 +127,7 @@ export function PostDetailModal() {
               </div>
             </div>
 
-            {/* Comment input */}
+            { }
             <div className="border-t glass-strong p-3">
               {canComment ? (
                 <form onSubmit={handleComment} className="flex gap-2">

@@ -50,7 +50,6 @@ import type {
   DevCoinTransaction,
 } from '@/types/devplay'
 
-// Mapa de iconos -> componente Lucide
 const ICON_MAP: Record<string, LucideIcon> = {
   Rocket,
   TrendingUp,
@@ -66,10 +65,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Trophy,
 }
 
-// La Tienda está en preparación: se muestra como catálogo, sin compras (cambiar a false cuando abra)
 const STORE_CLOSED = true
 
-// ===== Letrero grande: tienda próximamente =====
 function StoreClosedBanner() {
   return (
     <motion.div
@@ -84,7 +81,7 @@ function StoreClosedBanner() {
           '8px 8px 0 color-mix(in oklch, var(--primary) 25%, transparent), 0 24px 60px rgba(0,0,0,0.22)',
       }}
     >
-      {/* Marco de bombillas arriba y abajo (estilo letrero de neón retro) */}
+      { }
       <div
         aria-hidden
         className="absolute inset-x-6 top-3.5 h-2"
@@ -107,7 +104,7 @@ function StoreClosedBanner() {
           opacity: 0.9,
         }}
       />
-      {/* Destello cálido central */}
+      { }
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full opacity-30 blur-3xl"
@@ -132,9 +129,6 @@ function StoreClosedBanner() {
   )
 }
 
-/**
- * Componente que renderiza un icono por nombre (evita "create components during render").
- */
 function StoreIcon({
   name,
   className,
@@ -185,7 +179,6 @@ export function StoreView() {
   const [activeCategory, setActiveCategory] = useState<StoreCategory | 'all'>('all')
   const [txHistoryOpen, setTxHistoryOpen] = useState(false)
 
-  // Query de artículos
   const { data: itemsData, isLoading: itemsLoading } = useQuery({
     queryKey: ['store-items'],
     queryFn: () => storeService.getItems(),
@@ -193,7 +186,6 @@ export function StoreView() {
     refetchOnWindowFocus: false,
   })
 
-  // Query de balance
   const {
     data: balanceData,
     isLoading: balanceLoading,
@@ -205,7 +197,6 @@ export function StoreView() {
     refetchOnWindowFocus: false,
   })
 
-  // Query de mis items
   const { data: myItemsData, isLoading: myItemsLoading } = useQuery({
     queryKey: ['store-my-items'],
     queryFn: () => storeService.getMyItems(),
@@ -214,14 +205,13 @@ export function StoreView() {
     refetchOnWindowFocus: false,
   })
 
-  // Mutación de compra
   const buyMutation = useMutation({
     mutationFn: (itemId: string) => storeService.buy(itemId),
     onSuccess: (data) => {
       toast.success(`Compra realizada: ${data.purchase.item.name}`, {
         description: `-${data.purchase.pricePaid} DevCoins · Balance: ${data.balance}`,
       })
-      // Invalidar queries relacionadas
+
       qc.invalidateQueries({ queryKey: ['store-balance'] })
       qc.invalidateQueries({ queryKey: ['store-my-items'] })
     },
@@ -257,7 +247,6 @@ export function StoreView() {
     return g
   }, [allItems])
 
-  // Para invitados o no logueados
   if (!user && !isAuthed) {
     return (
       <div className="space-y-6">
@@ -276,7 +265,7 @@ export function StoreView() {
           </Button>
         </div>
 
-        {/* Cómo funciona DevCoins — llena el vacío con guía editorial */}
+        { }
         <div className="glass-card frame-double p-5 sm:p-6">
           <div className="text-center mb-5">
             <p className="label-caps mb-1">La economía de la casa</p>
@@ -318,13 +307,13 @@ export function StoreView() {
 
   return (
     <div className="space-y-6">
-      {/* Header con balance */}
+      { }
       <StoreHeader balance={balance} loading={balanceLoading && !balanceData} />
 
-      {/* Aviso: tienda próximamente */}
+      { }
       <StoreClosedBanner />
 
-      {/* Aviso invitado */}
+      { }
       {isGuest && (
         <div className="glass-card card-rose p-4 text-center">
           <p className="text-sm text-muted-foreground">
@@ -340,7 +329,7 @@ export function StoreView() {
         </div>
       )}
 
-      {/* Tabs de categoría */}
+      { }
       <div className="flex gap-1 border-b border-border/40 sticky top-16 z-10 bg-background/80 backdrop-blur-sm overflow-x-auto custom-scroll">
         <CategoryTab
           id="all"
@@ -363,7 +352,7 @@ export function StoreView() {
         ))}
       </div>
 
-      {/* Contenido */}
+      { }
       {itemsLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -373,7 +362,7 @@ export function StoreView() {
       ) : visibleItems.length === 0 ? (
         <EmptyState />
       ) : activeCategory === 'all' ? (
-        // En "Todos" mostramos agrupado por categoría
+
         <div className="space-y-8">
           {CATEGORY_ORDER.map((cat) => {
             const items = grouped[cat]
@@ -415,7 +404,7 @@ export function StoreView() {
           })}
         </div>
       ) : (
-        // Vista de categoría individual
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {visibleItems.map((item, i) => (
             <StoreCard
@@ -433,7 +422,7 @@ export function StoreView() {
         </div>
       )}
 
-      {/* ===== Mis artículos ===== */}
+      { }
       <section className="pt-4">
         <div className="flex items-center gap-2 mb-3">
           <ShoppingCart className="h-5 w-5 text-primary" />
@@ -468,7 +457,7 @@ export function StoreView() {
         )}
       </section>
 
-      {/* ===== Historial de transacciones (colapsible) ===== */}
+      { }
       <section className="pt-2">
         <Collapsible open={txHistoryOpen} onOpenChange={setTxHistoryOpen}>
           <CollapsibleTrigger asChild>
@@ -511,7 +500,6 @@ export function StoreView() {
   )
 }
 
-// ===== Header con balance =====
 function StoreHeader({ balance, loading }: { balance: number; loading: boolean }) {
   return (
     <motion.div
@@ -527,7 +515,7 @@ function StoreHeader({ balance, loading }: { balance: number; loading: boolean }
         Gasta tus DevCoins en power-ups, items para tu avatar y funciones premium
       </p>
 
-      {/* Card de balance — tarjeta editorial con doble filete */}
+      { }
       <div className="mx-auto max-w-md">
         <div className="frame-double rounded-sm bg-card px-6 py-4">
           <div className="flex items-center justify-center gap-3">
@@ -551,7 +539,6 @@ function StoreHeader({ balance, loading }: { balance: number; loading: boolean }
   )
 }
 
-// ===== Balance animado =====
 function AnimatedBalance({ value }: { value: number }) {
   return (
     <motion.div
@@ -567,7 +554,6 @@ function AnimatedBalance({ value }: { value: number }) {
   )
 }
 
-// ===== Tab de categoría =====
 function CategoryTab({
   label,
   icon: Icon,
@@ -603,7 +589,6 @@ function CategoryTab({
   )
 }
 
-// ===== Card de artículo =====
 function StoreCard({
   item,
   owned,
@@ -635,7 +620,7 @@ function StoreCard({
         owned && 'ring-1 ring-olive-400/40'
       )}
     >
-      {/* Header con icono */}
+      { }
       <div className={cn('relative h-28 bg-gradient-to-br', meta.gradient)}>
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center">
@@ -658,14 +643,14 @@ function StoreCard({
         </div>
       </div>
 
-      {/* Body */}
+      { }
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-bold text-base line-clamp-1">{item.name}</h3>
         <p className="text-xs text-muted-foreground mt-1 line-clamp-3 flex-1">
           {item.description}
         </p>
 
-        {/* Metadata */}
+        { }
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {item.duration ? (
             <Badge variant="secondary" className="rounded-full text-[10px]">
@@ -678,7 +663,7 @@ function StoreCard({
           )}
         </div>
 
-        {/* Precio + botón */}
+        { }
         <div className="mt-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1">
             <Coins className="h-4 w-4 text-amber-500" />
@@ -731,7 +716,6 @@ function StoreCard({
   )
 }
 
-// ===== Card de artículo propio =====
 function OwnedItemCard({
   purchase,
   index,
@@ -778,7 +762,6 @@ function OwnedItemCard({
   )
 }
 
-// ===== Fila de transacción =====
 function TransactionRow({ tx }: { tx: DevCoinTransaction }) {
   const isPositive = tx.amount > 0
   const Icon = isPositive ? ArrowUpRight : ArrowDownRight
@@ -818,7 +801,6 @@ function TransactionRow({ tx }: { tx: DevCoinTransaction }) {
   )
 }
 
-// ===== Empty state =====
 function EmptyState() {
   return (
     <div className="glass-card p-12 text-center">

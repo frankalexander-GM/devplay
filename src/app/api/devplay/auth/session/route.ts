@@ -3,9 +3,6 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { db } from '@/lib/db'
 
-/**
- * Returns the current user (from session or guest cookie).
- */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions)
 
@@ -26,7 +23,6 @@ export async function GET(req: NextRequest) {
     if (user) return NextResponse.json({ user })
   }
 
-  // guest fallback via cookie
   const guestCookie = req.cookies.get('devplay-guest-id')?.value
   if (guestCookie) {
     const guest = await db.user.findUnique({
